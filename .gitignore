@@ -22,3 +22,6 @@ LogBook.Client/appsettings.Production.json
 
 # Compiled TypeScript
 LogBook.Client/wwwroot/Frontend/Scripts/dk/
+
+# Mails written by Mail:Smtp:PickupDirectory in development; they hold reset links
+LogBook.Client/App_Data/Mail/

@@ -280,10 +280,9 @@ Flow:
 6. Administrators set or clear another member's password from `Members/Edit` as today, except the page
    now hashes it.
 
-`IMailService` exists in Core but is commented out in `Program.cs`; the reset flow is the first real
-consumer and is the reason to wire it up (SMTP settings under `Mail:` in configuration). The SMTP
-credentials are added later; until then `ForgotPassword` is not linked from the login page and an
-administrator sets a new password from `Members/Edit` (step 6).
+`IMailService` sends through the SMTP server under `Mail:` in configuration (`Docs/Configuration.md`).
+While that is not filled in, `ForgotPassword` is not linked from the login page and an administrator
+sets a new password from `Members/Edit` (step 6).
 
 #### 5.1.1 Password rules
 
@@ -462,8 +461,8 @@ then grant the first `Admin`.
 `ClientSecret`, `BootstrapPassword` and `Mail:Smtp:Password` are empty in the committed file and
 supplied through `dotnet user-secrets` in development and environment variables
 (`Auth__Oidc__ClientSecret`, …) in production, as the import document already prescribes for the
-Conventus key. The `Mail` section is shown for completeness; the SMTP credentials are added in a later
-stage, and until then the password-reset mail is simply not sent (section 5.1).
+Conventus key. While `Mail:From` or `Mail:Smtp:Host` is empty the password-reset mail is not sent
+(section 5.1).
 
 Registration follows the `Import:Source` switch: one call, fail fast.
 
@@ -641,9 +640,9 @@ text above:
   step 1). `LegacyPasswordMigrationHostedService` hashes every non-empty `Password` into `PasswordHash` on
   startup and blanks it; the column is dropped in a later migration (step 5). `SiteLog.Kodeord` went with the
   `SiteLog` table (migration `DropSiteLog`).
-- **Mail.** `IMailService` is new in Core; the registered implementation is `NoMailService`, which only
-  logs. `ForgotPassword`/`ResetPassword` exist and work, but the login page links to them only once
-  `IMailService.IsConfigured` is true.
+- **Mail.** `IMailService` is new in Core, implemented by `SmtpMailService` since December 2026 (before that,
+  a stub that only logged). The login page links to `ForgotPassword` only when `IMailService.IsConfigured` is
+  true. A failed send is logged and the page answers as usual, so it does not reveal who is an administrator.
 - **Login name.** The Local login accepts the member number as well as `Username` and `Email`, so a configured
   `SuperAdmin` can log in before anyone has given the row a username or mail.
 - **Password rules** take the club name from `Auth:ClubName`.

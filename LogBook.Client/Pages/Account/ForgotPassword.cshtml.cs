@@ -70,8 +70,16 @@ public class ForgotPasswordModel : PageModel
                 var signIn = _services.GetRequiredService<LocalSignInService>();
                 var token = signIn.CreateResetToken(member);
                 var link = Url.Page("ResetPassword", null, new { token }, Request.Scheme)!;
-                await _mail.SendAsync(member.Email!, _l["Auth_ResetMailSubject"], _l["Auth_ResetMailBody", link, _local.Value.ResetTokenHours], cancellationToken);
-                _logger.LogInformation(LogStatusKoder.PasswordReset.ToEventId(), "Password reset mail sent to {MemberNumber}", member.MemberNumber);
+                try
+                {
+                    await _mail.SendAsync(member.Email!, _l["Auth_ResetMailSubject"], _l["Auth_ResetMailBody", link, _local.Value.ResetTokenHours], cancellationToken);
+                    _logger.LogInformation(LogStatusKoder.PasswordReset.ToEventId(), "Password reset mail sent to {MemberNumber}", member.MemberNumber);
+                }
+                catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+                {
+                    // An error page here would reveal that the address belongs to an administrator.
+                    _logger.LogError(ex, "Sending the password reset mail failed for {MemberNumber}", member.MemberNumber);
+                }
             }
         }
 

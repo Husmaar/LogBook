@@ -1237,4 +1237,10 @@
   <data name="BoatCategoryDeleteBlocked" xml:space="preserve">
     <value>Bådkategorien kan ikke slettes, fordi der stadig findes bådtyper i den.</value>
   </data>
+  <data name="DamageMail_Subject" xml:space="preserve">
+    <value>{0} er meldt skadet</value>
+  </data>
+  <data name="DamageMail_Body" xml:space="preserve">
+    <value>&lt;p&gt;{0} har meldt {1} skadet. Tilstand: {2}.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Beskrivelse af skaden&lt;/strong&gt;&lt;br/&gt;{3}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Besked til kommende brugere&lt;/strong&gt;&lt;br/&gt;{4}&lt;/p&gt;</value>
+  </data>
 </root>

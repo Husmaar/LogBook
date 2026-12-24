@@ -336,8 +336,8 @@ and club name:
 2. Open yourself under **Medlemmer** (members) and change the password.
 3. Remove `BootstrapPassword` from `appsettings.Production.json` on the web host, and restart the site.
 
-LogBook cannot send e-mail yet, so there is no "forgot password" function. An administrator sets a new password
-under **Medlemmer**. If nobody can log in, and the database allows external access, you can do it from your own
+The "forgot password" function needs an SMTP server; see *Mail* in [Configuration.md](Configuration.md). Without it, an
+administrator sets a new password under **Medlemmer**. If nobody can log in, and the database allows external access, you can do it from your own
 computer:
 
 ```powershell

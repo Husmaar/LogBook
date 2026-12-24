@@ -1,6 +1,7 @@
 ﻿using LogBook.Core.Data;
 using LogBook.Core.Enums;
 using LogBook.Core.Models;
+using LogBook.Core.Services;
 using LogBook.Core.Services.Interfaces;
 using LogBook.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -10,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace LogBook.Controllers.Client
 {
@@ -19,12 +21,14 @@ namespace LogBook.Controllers.Client
         private readonly ILogger<BoatsController> _logger;
         private readonly ILogbookService _logbook;
         private readonly LogBookContext _db;
+        private readonly IBoatDamageNotifier _damageNotifier;
 
-        public BoatsController(ILogger<BoatsController> logger, ILogbookService logbook, IMemoryCache cache, LogBookContext db)
+        public BoatsController(ILogger<BoatsController> logger, ILogbookService logbook, IMemoryCache cache, LogBookContext db, IBoatDamageNotifier damageNotifier)
         {
             _logger = logger;
             _logbook = logbook;
             _db = db;
+            _damageNotifier = damageNotifier;
         }
 
         // GET api/baade (route kept for the TypeScript client)
@@ -112,7 +116,7 @@ namespace LogBook.Controllers.Client
 
 
         [HttpPost("SkadetBaad")] // URL kept for the TypeScript client
-        public JSONResponse ReportDamage([FromBody] JSONData<APIDamage> skade)
+        public async Task<JSONResponse> ReportDamage([FromBody] JSONData<APIDamage> skade)
         {
             JSONResponse js = new JSONResponse();
             try
@@ -132,15 +136,8 @@ namespace LogBook.Controllers.Client
                 //_cache.Remove("Baadeklient");
                 //_cache.Remove("Baadeadmin");
 
-                //string modtagere = "romateriel@arok.dk";
-
-                //if (baad.BoatTypes.baadKategoriID == 2)
-                //{
-                //    modtagere = "kajakmateriel@arok.dk";
-                //}
-                //string body = "<a href=\"https://" + ConfigurationManager.AppSettings["DefaultDomain"] + "/Medlemmer/Medlemoversigt/Se/" + medlem.Medlemsnr + "\"> " + medlem.Fornavn + "</a> har meldt <a href=\"https://" + ConfigurationManager.AppSettings["DefaultDomain"] + "/Medlemmer/LogBook/Baadliste/Baad/" + baad.BoatId + "\">" + baad.Name + "</a> skadet, med følgende beskrivelse:<br/><br/>" + skade.data.Beskrivelse + "<br/><br/>Og følgende besked til kommende brugere:<br/><br/>" + skade.data.Besked + "";
-
-                //_mails.Send(ConfigurationManager.AppSettings["AfsenderEmail"], modtagere, body, "", baad.Name + " er meldt skadet!", false);
+                var kategoriId = _db.BoatTypes.Where(t => t.BoatTypeId == baad.BoatTypeId).Select(t => t.BoatCategoryId).FirstOrDefault();
+                await _damageNotifier.NotifyAsync(baad, kategoriId, medlem, skade.data.Description, skade.data.Message);
             }
             catch (Exception exp)
             {

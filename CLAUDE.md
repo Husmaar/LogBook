@@ -48,7 +48,7 @@ dotnet ef migrations add <Name> --project ./LogBook.Core --startup-project ./Log
   the login name). Set or reset its password from `LogBook.Client/`:
   `dotnet bin/net11.0/LogBook.Client.dll --set-password 985814` (stop the dev server first).
 - Never put real passwords or API keys in chat, commits or docs. Local config secrets
-  (`Auth:Local:BootstrapPassword`, `Auth:Oidc:ClientSecret`, `Import:Conventus:Key`) stay out of git.
+  (`Auth:Local:BootstrapPassword`, `Auth:Oidc:ClientSecret`, `Import:Conventus:Key`, `Mail:Smtp:Password`) stay out of git.
 
 ## Configuration (`LogBook.Client/appsettings.json`)
 

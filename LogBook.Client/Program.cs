@@ -114,8 +114,15 @@ builder.Services.AddDbContext<LogBookContext>(options =>
     }
 });
 
-// No SMTP settings yet (Docs/Concepts/Authorization.md, section 12): the password-reset mail is logged, not sent.
-builder.Services.AddSingleton<IMailService, NoMailService>();
+// Outgoing mail (password reset, damaged boats) through the SMTP server in Mail:Smtp; off until it is filled in.
+builder.Services.Configure<MailOptions>(builder.Configuration.GetSection(MailOptions.SectionName));
+builder.Services.PostConfigure<MailOptions>(options =>
+{
+    if (!string.IsNullOrWhiteSpace(options.Smtp.PickupDirectory))
+        options.Smtp.PickupDirectory = Path.Combine(builder.Environment.ContentRootPath, options.Smtp.PickupDirectory);
+});
+builder.Services.AddSingleton<IMailService, SmtpMailService>();
+builder.Services.AddSingleton<IBoatDamageNotifier, BoatDamageMail>();
 builder.Services.AddScoped<ILogbookService, LogbookService>();
 
 // Member import from the club's member system (Docs/Import_architecture.md). The active source is Import:Source.

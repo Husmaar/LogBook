@@ -1237,4 +1237,10 @@
   <data name="BoatCategoryDeleteBlocked" xml:space="preserve">
     <value>The boat category cannot be deleted because boat types still belong to it.</value>
   </data>
+  <data name="DamageMail_Subject" xml:space="preserve">
+    <value>{0} has been reported damaged</value>
+  </data>
+  <data name="DamageMail_Body" xml:space="preserve">
+    <value>&lt;p&gt;{0} has reported {1} damaged. State: {2}.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Description of the damage&lt;/strong&gt;&lt;br/&gt;{3}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Message to other users&lt;/strong&gt;&lt;br/&gt;{4}&lt;/p&gt;</value>
+  </data>
 </root>

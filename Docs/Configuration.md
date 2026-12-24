@@ -22,6 +22,7 @@ Keep these out of version control:
 - `Auth:Local:BootstrapPassword`
 - `Auth:Oidc:ClientSecret`
 - `Import:Conventus:Key`
+- `Mail:Smtp:Password`
 - `StatisticsApi:ApiKeys`
 
 Git ignores `appsettings.Development.json`, but **not** `appsettings.Production.json`. Create the production file
@@ -52,6 +53,39 @@ See [Concepts/Authorization.md](Concepts/Authorization.md) for the design.
 | `Auth:Local:MaxFailedAttempts`, `Auth:Local:LockoutMinutes` | When an account is locked, and for how long |
 | `Auth:Local:BootstrapPassword` | First password for SuperAdmins that have none. Remove it after the first login. |
 | `Auth:Oidc:*` | Identity provider settings, used when `Auth:Provider` is `Oidc` |
+
+## Mail
+
+LogBook sends two mails: the link for a forgotten password (only with `Auth:Provider` `Local`), and a message when a boat
+is reported damaged in the kiosk. While `Mail:From` is empty, or both `Mail:Smtp:Host` and
+`Mail:Smtp:PickupDirectory` are, nothing is sent, and the login page does not show the "forgot password" link.
+
+| Setting | Purpose |
+|---|---|
+| `Mail:From`, `Mail:FromName` | Sender address and name. The SMTP server must allow the address. |
+| `Mail:Smtp:Host`, `Mail:Smtp:Port` | The SMTP server. Port `587` is the default; port `465` (implicit TLS) is not supported. |
+| `Mail:Smtp:User`, `Mail:Smtp:Password` | Login for the server. Leave `User` empty if it needs none. |
+| `Mail:Smtp:EnableSsl` | Encrypt the connection with STARTTLS (default `true`) |
+| `Mail:Smtp:TimeoutSeconds` | Give up after this long (default `15`) |
+| `Mail:Smtp:PickupDirectory` | For development: write mails as `.eml` files in this folder (relative to `LogBook.Client`) instead of sending them, for example `App_Data/Mail`. Leave it empty in production. |
+| `Mail:BoatDamage:Recipients` | Addresses that are told about damaged boats. Empty means nobody. |
+| `Mail:BoatDamage:RecipientsByCategory` | Addresses for one boat category, used instead of `Recipients`. The key is the `BoatCategoryId`. |
+
+```json
+"Mail": {
+  "From": "logbook@example.dk",
+  "Smtp": { "Host": "smtp.example.dk", "User": "logbook@example.dk", "Password": "..." },
+  "BoatDamage": {
+    "Recipients": [ "boats@example.dk" ],
+    "RecipientsByCategory": { "2": [ "kayaks@example.dk" ] }
+  }
+}
+```
+
+Set `AllowedHosts` to the site's own domain when mail is on. The reset link is built from the address of the request, and
+with `*` somebody could request a link that points to another domain.
+
+A mail that cannot be sent is logged as an error in the system log. The damage report is saved either way.
 
 ## Member import
 

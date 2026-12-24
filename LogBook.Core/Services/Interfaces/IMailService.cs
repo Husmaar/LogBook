@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 namespace LogBook.Core.Services
 {
     /// <summary>
-    /// Outgoing mail. The password-reset flow is the first consumer (Docs/Concepts/Authorization.md, section 5.1); until SMTP
-    /// is configured the registered implementation is <see cref="NoMailService"/>, which only logs.
+    /// Outgoing mail: the password-reset flow (Docs/Concepts/Authorization.md, section 5.1) and reports of damaged boats.
+    /// Implemented by <see cref="SmtpMailService"/>, which sends nothing until the Mail section is filled in.
     /// </summary>
     public interface IMailService
     {
