@@ -60,6 +60,7 @@ present), `Auth:Provider` (`Local` or OIDC SSO), `Auth:SuperAdmins` (member numb
 
 ## Docs
 
+- `Docs/Configuration.md`: settings, secrets and the CSV import format. `Docs/Technical.md`: solution layout and build.
 - `Docs/Concepts/Authorization.md`: auth design (cookie auth, `SuperAdmin`/`Admin` roles, Local vs SSO).
   Implemented; section 13 lists where code departs from the text.
 - `Docs/Concepts/Import_architecture.md`: member import design.

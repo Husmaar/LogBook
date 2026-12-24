@@ -18,6 +18,7 @@ node_modules/
 
 # Local settings (may contain secrets)
 LogBook.Client/appsettings.Development.json
+LogBook.Client/appsettings.Production.json
 
 # Compiled TypeScript
 LogBook.Client/wwwroot/Frontend/Scripts/dk/
