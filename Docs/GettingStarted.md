@@ -8,6 +8,7 @@ This guide takes you from nothing to a logbook running in your club. It has two 
   [Choose a web host](#1-choose-a-web-host) **before** you buy anything.
 
 You need to be able to open a terminal and paste commands into it. You do not need to know how to program.
+If you would like help along the way, [let an AI assistant guide you](GettingStartedUsingAI.md).
 
 The LogBook user interface is in Danish. Menu names are therefore given in Danish, with the English meaning in
 parentheses.

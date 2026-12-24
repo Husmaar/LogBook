@@ -64,7 +64,8 @@ A read-only API lets the club's own website show statistics such as kilometres p
 
 ## Documentation
 
-- [Docs/GettingStarted.md](Docs/GettingStarted.md): build, run and deploy LogBook (in Danish)
+- [Docs/GettingStarted.md](Docs/GettingStarted.md): build, run and deploy LogBook
+- [Docs/GettingStartedUsingAI.md](Docs/GettingStartedUsingAI.md): a prompt that lets your AI assistant guide you through it
 - [Docs/Configuration.md](Docs/Configuration.md): settings, secrets and the CSV file format
 - [Docs/Technical.md](Docs/Technical.md): technology, solution layout and build
 - [Docs/Concepts/Authorization.md](Docs/Concepts/Authorization.md): authentication and authorization design
