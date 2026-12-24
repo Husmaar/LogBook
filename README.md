@@ -62,6 +62,12 @@ LogBook first shows a preview of who will be created, updated or marked as resig
 
 A read-only API lets the club's own website show statistics such as kilometres per member, destination and year, the latest trips, and who has improved the most. It requires an API key. See [Docs/StatisticsApi.md](Docs/StatisticsApi.md).
 
+## Languages
+
+LogBook supports Danish (default) and English. The language is chosen in the configuration with `Localization:UICulture` (`da-DK` or `en-US`) and applies to the whole site.
+
+Other languages can be added: translate the texts in a new resource file, e.g. `SharedResource.de.resx`, in [LogBook.Client/Resources](LogBook.Client/Resources), and add the culture to the supported cultures in [Program.cs](LogBook.Client/Program.cs).
+
 ## Documentation
 
 - [Docs/GettingStarted.md](Docs/GettingStarted.md): build, run and deploy LogBook
