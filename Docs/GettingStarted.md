@@ -1,67 +1,71 @@
-# Kom godt i gang
+# Getting started
 
-Denne guide fører dig fra ingenting til en logbog i drift i klubben. Den har to spor:
+This guide takes you from nothing to a logbook running in your club. It has two tracks:
 
-- **Del A: prøv LogBook på din egen computer.** Start her, også selv om målet er et webhotel. Du lærer
-  delene at kende, og fejl er gratis.
-- **Del B: sæt LogBook i drift på et webhotel.** Kræver en Windows-hosting med .NET. Læs
-  [Vælg webhotel](#1-vælg-webhotel), **før** du køber noget.
+- **Part A: try LogBook on your own computer.** Start here, even if your goal is a web host. You get to know
+  the parts, and mistakes are free.
+- **Part B: put LogBook into production on a web host.** Requires Windows hosting with .NET. Read
+  [Choose a web host](#1-choose-a-web-host) **before** you buy anything.
 
-Du skal kunne åbne en terminal og kopiere kommandoer ind. Du behøver ikke kunne programmere.
+You need to be able to open a terminal and paste commands into it. You do not need to know how to program.
 
-## Overblik: hvad består LogBook af?
+The LogBook user interface is in Danish. Menu names are therefore given in Danish, with the English meaning in
+parentheses.
+
+## Overview: what is LogBook made of?
 
 ```
- Kiosk i bådehuset ──┐
+ Boathouse kiosk ────┐
    (browser)         │  HTTPS + WebSocket   ┌──────────────┐        ┌────────────┐
                      ├─────────────────────►│   LogBook    │───────►│ SQL Server │
- Administrator ──────┘                      │ (.NET-app)   │        │ (database) │
+ Administrator ──────┘                      │  (.NET app)  │        │ (database) │
    (browser, /Admin)                        └──────────────┘        └────────────┘
 ```
 
-| Del | Hvad den gør |
+| Part | What it does |
 |---|---|
-| **Kiosken** (`/`) | Den skærm, medlemmerne bruger til at skrive ture ind. Kræver ikke login. |
-| **Administrationen** (`/Admin`) | Medlemmer, både, destinationer og reservationer. Kræver login. |
-| **Databasen** | Her ligger alle data. Det er den, du skal tage backup af. |
+| **The kiosk** (`/`) | The screen members use to register trips. No login required. |
+| **The admin area** (`/Admin`) | Members, boats, destinations and reservations. Login required. |
+| **The database** | Holds all the data. This is what you need to back up. |
 
-Ord, du møder undervejs:
+Terms you will meet along the way:
 
-| Ord | Betydning |
+| Term | Meaning |
 |---|---|
-| **.NET** | Microsofts platform, som LogBook er skrevet til. LogBook bruger version 11. |
-| **SDK / runtime** | *SDK* bygger programmet (din computer). *Runtime* kører det færdige program (webhotellet). |
-| **IIS** | Webserveren i Windows, som et Windows-webhotel bruger. |
-| **WebSocket** | En åben forbindelse, der holder kioskens liste over igangværende ture opdateret. |
-| **Connection string** | En linje tekst, der fortæller LogBook, hvor databasen er, og hvordan der logges ind. |
-| **Publicere** | At samle det færdige program i én mappe, der kan kopieres til webhotellet. |
+| **.NET** | The Microsoft platform LogBook is written for. LogBook uses version 11. |
+| **SDK / runtime** | The *SDK* builds the program (your computer). The *runtime* runs the finished program (the web host). |
+| **IIS** | The web server in Windows, used by Windows web hosts. |
+| **WebSocket** | An open connection that keeps the kiosk's list of trips in progress up to date. |
+| **Connection string** | A line of text that tells LogBook where the database is and how to log in to it. |
+| **Publish** | To collect the finished program in one folder that can be copied to the web host. |
 
 ---
 
-# Del A: Prøv LogBook på din egen computer
+# Part A: Try LogBook on your own computer
 
-Kommandoerne er skrevet til PowerShell på Windows og køres fra projektets rodmappe, medmindre andet står.
+The commands are written for PowerShell on Windows and are run from the project's root folder unless stated
+otherwise.
 
-## 1. Installer værktøjerne
+## 1. Install the tools
 
-| Værktøj | Bruges til | Tjek i terminalen |
+| Tool | Used for | Check in the terminal |
 |---|---|---|
-| [.NET 11 SDK](https://dotnet.microsoft.com/download) | Bygge og køre LogBook | `dotnet --list-sdks` viser en linje med `11.` |
-| [Node.js](https://nodejs.org/) (LTS) | Oversætte kioskens TypeScript | `node -v` |
-| [Git](https://git-scm.com/) | Hente koden | `git --version` |
-| [SQL Server Express eller Developer](https://www.microsoft.com/sql-server/sql-server-downloads) | Databasen (begge er gratis) | |
-| [SQL Server Management Studio](https://learn.microsoft.com/ssms/) (SSMS) | Se og rette i databasen | |
+| [.NET 11 SDK](https://dotnet.microsoft.com/download) | Building and running LogBook | `dotnet --list-sdks` shows a line starting with `11.` |
+| [Node.js](https://nodejs.org/) (LTS) | Compiling the kiosk's TypeScript | `node -v` |
+| [Git](https://git-scm.com/) | Downloading the code | `git --version` |
+| [SQL Server Express or Developer](https://www.microsoft.com/sql-server/sql-server-downloads) | The database (both are free) | |
+| [SQL Server Management Studio](https://learn.microsoft.com/ssms/) (SSMS) | Viewing and editing the database | |
 
-Installer til sidst værktøjet, der opretter databasens tabeller:
+Finally, install the tool that creates the database tables:
 
 ```powershell
 dotnet tool install --global dotnet-ef --version "10.*"
 ```
 
-Version 10 er rigtig, selv om LogBook bruger .NET 11: databasepakkerne er endnu på version 10
-(se [DB.md](DB.md)).
+Version 10 is correct even though LogBook uses .NET 11: the database packages are still on version 10
+(see [DB.md](DB.md)).
 
-## 2. Hent og byg koden
+## 2. Download and build the code
 
 ```powershell
 git clone https://github.com/Husmaar/LogBook.git
@@ -71,20 +75,20 @@ npm run build:ts --prefix LogBook.Client
 dotnet build LogBook.slnx
 ```
 
-`build:ts` er let at glemme. De oversatte scripts ligger ikke i Git, og uden dem åbner kiosken som en side,
-der ikke reagerer.
+`build:ts` is easy to forget. The compiled scripts are not in Git, and without them the kiosk opens as a page
+that does not respond.
 
-**Tjek:** Den sidste kommando slutter uden fejl (`0 Error(s)`). Advarsler (*warnings*) stopper ikke bygningen.
+**Check:** The last command finishes without errors (`0 Error(s)`). Warnings do not stop the build.
 
-## 3. Lav din lokale konfiguration
+## 3. Create your local configuration
 
-Indstillinger læses fra flere steder, og det sidste vinder:
+Settings are read from several places, and the last one wins:
 
-1. `appsettings.json`: fælles standardværdier. Ligger i Git, så der må **aldrig** stå kodeord i den.
-2. `appsettings.Development.json` på din computer, eller `appsettings.Production.json` på webhotellet.
-3. Miljøvariabler. `:` skrives som `__`, for eksempel `Database__Provider`.
+1. `appsettings.json`: shared defaults. It is in Git, so it must **never** contain passwords.
+2. `appsettings.Development.json` on your computer, or `appsettings.Production.json` on the web host.
+3. Environment variables. `:` is written as `__`, for example `Database__Provider`.
 
-Opret `LogBook.Client/appsettings.Development.json` (Git ignorerer filen):
+Create `LogBook.Client/appsettings.Development.json` (Git ignores the file):
 
 ```json
 {
@@ -102,21 +106,22 @@ Opret `LogBook.Client/appsettings.Development.json` (Git ignorerer filen):
 }
 ```
 
-- `Server` skal passe til din SQL Server. `localhost\SQLEXPRESS` er standard for Express. I JSON skrives `\`
-  som `\\`.
-- `SuperAdmins` er medlemsnumre, der altid er administratorer. 1001 er et medlem fra testdataene i næste trin.
+- `Server` must match your SQL Server. `localhost\SQLEXPRESS` is the default for Express. In JSON, `\` is
+  written as `\\`.
+- `SuperAdmins` lists member numbers that are always administrators. 1001 is a member from the test data in the
+  next step.
 
-## 4. Opret databasen
+## 4. Create the database
 
 ```powershell
 dotnet ef database update --project ./LogBook.Core --startup-project ./LogBook.Client
 ```
 
-Kommandoen opretter databasen og tabellerne, som er tomme. Åbn derefter
-[`Docs/TestDatabaseData.sql`](TestDatabaseData.sql) i SSMS, vælg databasen `LogBook` øverst, og kør filen
-(F5). Den opretter bådtyper, destinationer og en række opdigtede medlemmer.
+The command creates the database and its tables, which are empty. Then open
+[`Docs/TestDatabaseData.sql`](TestDatabaseData.sql) in SSMS, select the `LogBook` database at the top, and run
+the file (F5). It creates boat types, destinations and a number of fictitious members.
 
-Kør så dette i samme database:
+Then run this in the same database:
 
 ```sql
 SET IDENTITY_INSERT Destinations ON;
@@ -124,17 +129,17 @@ INSERT INTO Destinations (DestinationId, Name, DistanceKm) VALUES (-1, N'Ukendt'
 SET IDENTITY_INSERT Destinations OFF;
 ```
 
-De to rækker bruger LogBook selv: `-2` er en destination, som medlemmet skriver frit, og `-1` er standardværdien.
-Mangler `-2`, kan ture med en fritskrevet destination ikke gemmes.
+LogBook uses these two rows itself: `-2` ("other destination") is a destination the member types in freely, and
+`-1` ("unknown") is the default value. If `-2` is missing, trips with a typed-in destination cannot be saved.
 
-## 5. Sæt et kodeord til administratoren
+## 5. Set a password for the administrator
 
 ```powershell
 dotnet run --no-build --project LogBook.Client -- --set-password 1001
 ```
 
-Skriv et kodeord på mindst 12 tegn. Det må ikke indeholde medlemmets eller klubbens navn. Tegnene vises
-ikke, mens du skriver. **Tjek:** Der står `Password set.`
+Type a password of at least 12 characters. It must not contain the member's name or the club's name. The
+characters are not shown as you type. **Check:** It says `Password set.`
 
 ## 6. Start LogBook
 
@@ -142,87 +147,90 @@ ikke, mens du skriver. **Tjek:** Der står `Password set.`
 dotnet run --no-build --project LogBook.Client
 ```
 
-| Adresse | Det skal du se |
+| Address | What you should see |
 |---|---|
-| http://localhost:60441 | Kiosken |
-| http://localhost:60441/Admin | Login. Brug medlemsnummeret `1001` og dit kodeord. |
+| http://localhost:60441 | The kiosk |
+| http://localhost:60441/Admin | Login. Use the member number `1001` and your password. |
 
-Testdataene indeholder ingen både. Opret én under **Bådliste** med et vilkårligt medlem som ejer, og prøv så
-at skrive en tur ind i kiosken.
-Stop LogBook med `Ctrl+C`; det skal du også gøre, før du bygger igen.
+The test data contains no boats. Create one under **Bådliste** (boats) with any member as the owner, and then
+try registering a trip in the kiosk.
+Stop LogBook with `Ctrl+C`; you also need to do this before building again.
 
-Vil du køre de automatiske test: `dotnet test LogBook.Tests`.
+To run the automated tests: `dotnet test LogBook.Tests`.
 
 ---
 
-# Del B: Sæt LogBook i drift på et webhotel
+# Part B: Put LogBook into production on a web host
 
-## 1. Vælg webhotel
+## 1. Choose a web host
 
-**Et almindeligt webhotel er sjældent nok.** De fleste billige webhoteller kører Linux og er lavet til PHP og
-WordPress. De kan vise filer og køre PHP, men ikke et .NET-program som LogBook. Du skal bruge et
-**Windows-webhotel med ASP.NET Core**.
+**An ordinary web hosting plan is rarely enough.** Most cheap plans run Linux and are made for PHP and
+WordPress. They can serve files and run PHP, but not a .NET program such as LogBook. You need
+**Windows hosting with ASP.NET Core**.
 
-| Krav | Hvorfor |
+| Requirement | Why |
 |---|---|
-| **Windows med IIS og ASP.NET Core** | Kører selve programmet. "ASP.NET 4.x" alene er den gamle udgave og er **ikke** nok. |
-| **.NET 11** | LogBook er bygget til .NET 11. Ellers skal udbyderen tillade *self-contained* programmer, se nedenfor. |
-| **SQL Server (MSSQL)** | Databasen. Få hundrede MB er et fint udgangspunkt for en klub. |
-| **WebSocket** | Uden den kan kiosken hverken gemme ture eller vise dem, der er på vandet. |
-| **HTTPS-certifikat** | Uden for udviklingsmiljøet virker administratorlogin kun over HTTPS. |
-| **FTPS eller Web Deploy** | Til at lægge filerne op. |
-| **Backup af databasen** | Spørg, hvor ofte den tages, og hvordan du får data tilbage. |
+| **Windows with IIS and ASP.NET Core** | Runs the program itself. "ASP.NET 4.x" alone is the old version and is **not** enough. |
+| **.NET 11** | LogBook is built for .NET 11. Otherwise the provider must allow *self-contained* programs, see below. |
+| **SQL Server (MSSQL)** | The database. A few hundred MB is a good starting point for a club. |
+| **WebSocket** | Without it, the kiosk can neither save trips nor show who is on the water. |
+| **HTTPS certificate** | Outside the development environment, admin login only works over HTTPS. |
+| **FTPS or Web Deploy** | For uploading the files. |
+| **Database backup** | Ask how often it is taken and how you get data back. |
 
-LogBook kan indstilles til MySQL, men vejledningen til nye databaser virker kun med SQL Server. Vælg derfor MSSQL.
+LogBook can be configured for MySQL, but the instructions for new databases only work with SQL Server. Choose
+MSSQL.
 
-### Spørg udbyderen, før du køber
+### Ask the provider before you buy
 
-> Hej. Vi vil køre en ASP.NET Core-applikation på .NET 11 på et Windows-webhotel.
+> Hello. We want to run an ASP.NET Core application on .NET 11 on a Windows hosting plan.
 >
-> 1. Er ASP.NET Core 11 Hosting Bundle installeret? Hvis ikke, må vi køre en self-contained applikation?
-> 2. Er WebSocket Protocol slået til i IIS?
-> 3. Er der en MSSQL-database med, og kan vi forbinde til den udefra med SQL Server Management Studio?
-> 4. Er et HTTPS-certifikat inkluderet?
-> 5. Hvor ofte tages der backup af databasen, og hvordan gendanner vi den?
-> 6. Kan vi begrænse adgangen til siden efter IP-adresse?
+> 1. Is the ASP.NET Core 11 Hosting Bundle installed? If not, may we run a self-contained application?
+> 2. Is WebSocket Protocol enabled in IIS?
+> 3. Is an MSSQL database included, and can we connect to it externally with SQL Server Management Studio?
+> 4. Is an HTTPS certificate included?
+> 5. How often is the database backed up, and how do we restore it?
+> 6. Can we restrict access to the site by IP address?
 
-### Hvilken type hosting?
+### Which type of hosting?
 
-| Type | Fordele | Ulemper | Passer til |
+| Type | Advantages | Disadvantages | Suited to |
 |---|---|---|---|
-| **Windows-webhotel** | Udbyderen passer serveren. Overskuelig fast pris. | Du er afhængig af udbyderens .NET-version. | **De fleste klubber** |
-| **Azure App Service + Azure SQL** | Microsofts egen platform. | Mere at sætte op, og prisen følger forbruget. | Klubber med en it-kyndig |
-| **Windows-server (VPS)** | Fuld kontrol. | Du står selv for opdateringer, sikkerhed og backup. | Kun hvis I har en, der vil passe den |
-| **PC i klubben** | Ingen månedlig udgift. | Strømsvigt, tyveri og backup er jeres eget problem. | Test |
+| **Windows web hosting** | The provider maintains the server. Predictable fixed price. | You depend on the provider's .NET version. | **Most clubs** |
+| **Azure App Service + Azure SQL** | Microsoft's own platform. | More to set up, and the price follows usage. | Clubs with someone skilled in IT |
+| **Windows server (VPS)** | Full control. | You handle updates, security and backup yourself. | Only if you have someone who will maintain it |
+| **PC at the club** | No monthly cost. | Power cuts, theft and backup are your own problem. | Testing |
 
-.NET kan også køre på Linux, men det er ikke afprøvet med LogBook og er ikke beskrevet her.
+.NET can also run on Linux, but this has not been tested with LogBook and is not described here.
 
-I Danmark sælger blandt andre [aspnethotel.dk](https://www.aspnethotel.dk/) og
-[ScanNet](https://www.scannet.dk/webhotel/) Windows-webhoteller med ASP.NET Core og MSSQL. Da siderne blev læst
-i december 2026, nævnte ingen af dem .NET 11, og kun aspnethotel.dk nævnte WebSocket. Det er eksempler og ikke
-anbefalinger, så stil spørgsmålene ovenfor.
+In Denmark, [aspnethotel.dk](https://www.aspnethotel.dk/) and [ScanNet](https://www.scannet.dk/webhotel/), among
+others, sell Windows hosting with ASP.NET Core and MSSQL. When their pages were read in December 2026, neither
+mentioned .NET 11, and only aspnethotel.dk mentioned WebSocket. They are examples, not recommendations, so ask
+the questions above.
 
-### Hvis webhotellet ikke har .NET 11
+### If the web host does not have .NET 11
 
-Så kan du lægge .NET med op sammen med programmet. Det kaldes *self-contained* og fylder mere. Webhotellet skal
-stadig have IIS med ASP.NET Core-modulet og tillade, at programmet starter. Med denne løsning er det dig, der
-skal publicere igen for at få sikkerhedsopdateringer til .NET.
+You can then upload .NET together with the program. This is called *self-contained* and takes up more space. The
+web host must still have IIS with the ASP.NET Core module and allow the program to start. With this solution, it
+is up to you to publish again to get security updates for .NET.
 
-Microsoft understøtter .NET 11 til **14. november 2028**
-([oversigt](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)). Inden da skal LogBook opgraderes.
+Microsoft supports .NET 11 until **14 November 2028**
+([overview](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)). LogBook must be upgraded before
+then.
 
-## 2. Opret databasen
+## 2. Create the database
 
-1. Opret en MSSQL-database i webhotellets kontrolpanel. Notér server, databasenavn, brugernavn og kodeord.
-2. Lav et script med alle tabellerne på din egen computer:
+1. Create an MSSQL database in the web host's control panel. Note the server, database name, username and
+   password.
+2. Generate a script with all the tables on your own computer:
 
    ```powershell
    dotnet ef migrations script --idempotent --project ./LogBook.Core --startup-project ./LogBook.Client -o schema.sql
    ```
 
-3. Forbind til databasen med SSMS (eller udbyderens værktøj), vælg den rigtige database, og kør `schema.sql`.
-   *Idempotent* betyder, at scriptet springer over det, der allerede er udført.
-4. Opret systemdestinationerne og dig selv som det første medlem. Ret nummer, navn og mail:
+3. Connect to the database with SSMS (or the provider's tool), select the right database, and run `schema.sql`.
+   *Idempotent* means that the script skips whatever has already been done.
+4. Create the system destinations and yourself as the first member. Change the number, name and e-mail:
 
    ```sql
    SET IDENTITY_INSERT Destinations ON;
@@ -230,13 +238,13 @@ Microsoft understøtter .NET 11 til **14. november 2028**
    SET IDENTITY_INSERT Destinations OFF;
 
    INSERT INTO Rowers (MemberNumber, FirstName, LastName, Email, CreatedAt, UpdatedAt)
-   VALUES (1234, N'Fornavn', N'Efternavn', N'mail@example.dk', GETDATE(), GETDATE());
+   VALUES (1234, N'FirstName', N'LastName', N'mail@example.dk', GETDATE(), GETDATE());
    ```
 
-   Brug dit rigtige medlemsnummer fra klubbens medlemssystem, så en senere import genkender dig.
+   Use your real member number from the club's member system, so that a later import recognises you.
 
-5. Opret grunddata, som ikke alle kan oprettes i administrationen. Alle både skal have en **sværhedsgrad**, og en
-   sværhedsgrad hører til en bådtype:
+5. Create basic data, not all of which can be created in the admin area. Every boat must have a **difficulty**,
+   and a difficulty belongs to a boat type:
 
    ```sql
    INSERT INTO BoatCategories (BoatCategoryId, Title) VALUES (1, N'Ikke angivet');
@@ -248,51 +256,52 @@ Microsoft understøtter .NET 11 til **14. november 2028**
    SET IDENTITY_INSERT PermissionTypes OFF;
    ```
 
-   Tilladelsestype `1` og `2` er dem, kiosken regner som styrmænd. Flere sværhedsgrader og tilladelser tilføjes
-   på samme måde.
+   The names are in Danish because they are shown in the user interface (*Ikke angivet*: not specified, *Ukendt*:
+   unknown, *Korttursstyrmand* and *Langtursstyrmand*: coxswain for short and long trips). The kiosk treats
+   members with permission type `1` or `2` as coxswains. Add more difficulties and permissions in the same way.
 
-> Kør **ikke** `TestDatabaseData.sql` her. Den opretter opdigtede medlemmer med et kendt kodeord.
+> Do **not** run `TestDatabaseData.sql` here. It creates fictitious members with a known password.
 
-## 3. Publicer programmet
+## 3. Publish the program
 
-På din egen computer:
+On your own computer:
 
 ```powershell
 npm run build:ts --prefix LogBook.Client
 dotnet publish LogBook.Client -c Release -o C:\LogBookPublish
 ```
 
-Har webhotellet ikke .NET 11, bruger du i stedet denne til sidste linje:
+If the web host does not have .NET 11, use this as the last line instead:
 
 ```powershell
 dotnet publish LogBook.Client -c Release -r win-x64 --self-contained -o C:\LogBookPublish
 ```
 
-> **Vigtigt:** Slet `appsettings.Development.json` fra `C:\LogBookPublish`, før du lægger noget op.
-> `dotnet publish` tager filen med, og den kan indeholde dine lokale kodeord.
+> **Important:** Delete `appsettings.Development.json` from `C:\LogBookPublish` before you upload anything.
+> `dotnet publish` includes the file, and it may contain your local passwords.
 
-**Tjek:** Mappen indeholder `LogBook.Client.dll`, `web.config` og
-`wwwroot\Frontend\Scripts\dk`. Mangler `dk`, er `build:ts` ikke kørt.
+**Check:** The folder contains `LogBook.Client.dll`, `web.config` and
+`wwwroot\Frontend\Scripts\dk`. If `dk` is missing, `build:ts` has not been run.
 
-## 4. Lav konfigurationen til drift
+## 4. Create the production configuration
 
-Opret `appsettings.Production.json` i `C:\LogBookPublish`. Erstat domænet, databaseoplysningerne, medlemsnummeret
-og klubnavnet:
+Create `appsettings.Production.json` in `C:\LogBookPublish`. Replace the domain, database details, member number
+and club name:
 
 ```json
 {
   "Database": { "Provider": "SqlServer" },
   "ConnectionStrings": {
-    "LogBook": "Server=SERVER;Database=DATABASE;User ID=BRUGER;Password=KODEORD;Encrypt=True"
+    "LogBook": "Server=SERVER;Database=DATABASE;User ID=USERNAME;Password=PASSWORD;Encrypt=True"
   },
   "AppSettings": {
     "ApiBaseUrl": "/api",
-    "LogbogSocketUrl": "wss://logbog.ditdomæne.dk/ws/logbog"
+    "LogbogSocketUrl": "wss://logbook.yourdomain.dk/ws/logbog"
   },
   "Auth": {
-    "ClubName": "Klubbens navn",
+    "ClubName": "Your club's name",
     "SuperAdmins": [ 1234 ],
-    "Local": { "BootstrapPassword": "ET-LANGT-MIDLERTIDIGT-KODEORD" }
+    "Local": { "BootstrapPassword": "A-LONG-TEMPORARY-PASSWORD" }
   },
   "Import": {
     "Source": "None",
@@ -301,121 +310,126 @@ og klubnavnet:
 }
 ```
 
-- `Database:Provider` skal med, fordi `appsettings.json` ellers vælger MySQL.
-- `ApiBaseUrl` og `LogbogSocketUrl` skal med, ellers kan kiosken ikke hente data. Adressen skal begynde med
-  `wss://` (den krypterede udgave af `ws://`) og slutte på `/ws/logbog`.
-- `BootstrapPassword` giver administratoren sit første kodeord, når LogBook starter. Du fjerner det igen i trin 6.
-- Får du en certifikatfejl fra databasen, så spørg udbyderen om den rette connection string.
-  `TrustServerCertificate=True` får fejlen væk, men så kontrolleres det ikke, at det er den rigtige server.
+- `Database:Provider` must be included, because `appsettings.json` otherwise selects MySQL.
+- `ApiBaseUrl` and `LogbogSocketUrl` must be included, otherwise the kiosk cannot fetch data. The socket address
+  must start with `wss://` (the encrypted version of `ws://`) and end with `/ws/logbog`.
+- `BootstrapPassword` gives the administrator a first password when LogBook starts. You remove it again in
+  step 6.
+- If you get a certificate error from the database, ask the provider for the right connection string.
+  `TrustServerCertificate=True` makes the error go away, but then nothing verifies that it is the right server.
 
-> Filen indeholder hemmeligheder. Læg den aldrig i Git, og send den ikke på mail. Gem kodeordene i klubbens
+> The file contains secrets. Never put it in Git, and do not send it by e-mail. Keep the passwords in the club's
 > password manager.
 
-## 5. Læg filerne op
+## 5. Upload the files
 
-1. Slå HTTPS til for domænet i kontrolpanelet.
-2. Vælg .NET Core / "No Managed Code" for webstedet, hvis kontrolpanelet spørger.
-3. Kopiér **indholdet** af `C:\LogBookPublish` til webstedets rodmappe med FTPS eller Web Deploy. `web.config` skal
-   ligge direkte i roden.
-4. Genstart webstedet (*application pool*).
+1. Enable HTTPS for the domain in the control panel.
+2. Select .NET Core / "No Managed Code" for the site if the control panel asks.
+3. Copy the **contents** of `C:\LogBookPublish` to the site's root folder with FTPS or Web Deploy. `web.config`
+   must be directly in the root.
+4. Restart the site (*application pool*).
 
-## 6. Første login
+## 6. First login
 
-1. Åbn `https://logbog.ditdomæne.dk/Admin`, og log ind med dit medlemsnummer og det midlertidige kodeord.
-2. Åbn dig selv under **Medlemmer**, og skift kodeordet.
-3. Fjern `BootstrapPassword` fra `appsettings.Production.json` på webhotellet, og genstart webstedet.
+1. Open `https://logbook.yourdomain.dk/Admin` and log in with your member number and the temporary password.
+2. Open yourself under **Medlemmer** (members) and change the password.
+3. Remove `BootstrapPassword` from `appsettings.Production.json` on the web host, and restart the site.
 
-LogBook kan endnu ikke sende mail, så der er ingen "glemt kodeord"-funktion. En administrator sætter et nyt
-kodeord under **Medlemmer**. Kan ingen logge ind, og tillader databasen adgang udefra, kan du gøre det fra din egen
+LogBook cannot send e-mail yet, so there is no "forgot password" function. An administrator sets a new password
+under **Medlemmer**. If nobody can log in, and the database allows external access, you can do it from your own
 computer:
 
 ```powershell
-$env:ConnectionStrings__LogBook = "<connection string til driftsdatabasen>"
+$env:ConnectionStrings__LogBook = "<connection string for the production database>"
 dotnet run --no-build --project LogBook.Client -- --set-password 1234
 Remove-Item Env:ConnectionStrings__LogBook
 ```
 
-## 7. Fyld klubbens data i
+## 7. Enter the club's data
 
-Følg rækkefølgen, da de senere trin bruger de tidligere:
+Follow the order, since later steps use the earlier ones:
 
-1. **Bådkategorier**, for eksempel kajak og inrigger.
-2. **Bådtyper**, for eksempel havkajak. Hver type hører til en kategori.
-3. **Destinationer** med afstand i km.
-4. **Medlemmer**: opret dem i hånden, eller importér dem. Sæt `Import:Source` til `Conventus` (kræver
-   foreningsnummer og API-nøgle) eller `Csv`. Se [Import_architecture.md](Concepts/Import_architecture.md).
-5. **Bådliste**: klubbens både. Hver båd skal have en ejer, så opret et medlem med klubbens navn til klubbens
-   egne både. Vælg sværhedsgraden *Ukendt*, hvis I ikke bruger sværhedsgrader.
-6. **Administratorer**: giv de rette personer adgang.
+1. **Bådkategorier** (boat categories), for example kayak and inrigger.
+2. **Bådtyper** (boat types), for example sea kayak. Each type belongs to a category.
+3. **Destinationer** (destinations) with the distance in km.
+4. **Medlemmer** (members): create them by hand or import them. Set `Import:Source` to `Conventus` (requires an
+   association number and API key) or `Csv`. See [Import_architecture.md](Concepts/Import_architecture.md).
+5. **Bådliste** (boats): the club's boats. Every boat must have an owner, so create a member with the club's name
+   for the club's own boats. Choose the difficulty *Ukendt* (unknown) if you do not use difficulties.
+6. **Administratorer** (administrators): give the right people access.
 
-Vil I bruge login med Microsoft 365 eller lignende, så se [Authorization.md](Concepts/Authorization.md).
+If you want to log in with Microsoft 365 or similar, see [Authorization.md](Concepts/Authorization.md).
 
-## 8. Beskyt medlemmernes oplysninger
+## 8. Protect the members' data
 
-**Kiosken kræver ikke login.** Alle, der kan åbne adressen, kan se medlemmernes navne og oprette, afslutte og
-slette ture. Det er bevidst, for det skal være let i bådehuset, men så bør siden ikke være åben for hele verden:
+**The kiosk does not require a login.** Anyone who can open the address can see the members' names and create,
+finish and delete trips. This is deliberate, because it has to be easy in the boathouse, but it means the site
+should not be open to the whole world:
 
-- Begræns adgangen til klubbens faste IP-adresse på webhotellet. Vil I bruge `/Admin` hjemmefra, skal de
-  adresser også tillades. Et hemmeligt domænenavn er ikke beskyttelse.
-- Medlemsdata er personoplysninger. Få en databehandleraftale med udbyderen, og afklar GDPR med bestyrelsen.
+- Restrict access to the club's static IP address on the web host. If you want to use `/Admin` from home, those
+  addresses must be allowed too. A secret domain name is not protection.
+- Member data is personal data. Get a data processing agreement with the provider, and settle GDPR matters with
+  the board.
 
-## 9. Sæt kiosken op
+## 9. Set up the kiosk
 
-Brug en pc eller tablet i bådehuset med en opdateret browser. Med Edge på Windows kan du starte i fuld skærm:
+Use a PC or tablet in the boathouse with an up-to-date browser. With Edge on Windows, you can start in full
+screen:
 
 ```powershell
-Start-Process msedge "--kiosk https://logbog.ditdomæne.dk --edge-kiosk-type=fullscreen"
+Start-Process msedge "--kiosk https://logbook.yourdomain.dk --edge-kiosk-type=fullscreen"
 ```
 
-Luk med `Alt+F4`. Giv kiosken sin egen Windows-bruger uden administratorrettigheder.
+Close it with `Alt+F4`. Give the kiosk its own Windows user without administrator rights.
 
-**Sluttest:** Opret en tur i kiosken, se at den står som igangværende også på en anden skærm, og afslut den igen.
+**Final test:** Create a trip in the kiosk, see that it is also shown as in progress on another screen, and
+finish it again.
 
 ---
 
-# Drift
+# Operation
 
-## Opdatér til en ny version
+## Update to a new version
 
-1. Tag backup af databasen.
-2. Hent koden med `git pull`, og publicér som i [Del B, trin 3](#3-publicer-programmet). Husk at slette
+1. Back up the database.
+2. Get the code with `git pull`, and publish as in [Part B, step 3](#3-publish-the-program). Remember to delete
    `appsettings.Development.json`.
-3. Stop webstedet, da filerne ellers kan være låst.
-4. Lav og kør `schema.sql` igen, som i [Del B, trin 2](#2-opret-databasen).
-5. Kopiér filerne op, men **behold** `appsettings.Production.json` på webhotellet.
-6. Start webstedet, og gentag sluttesten.
+3. Stop the site, since the files may otherwise be locked.
+4. Generate and run `schema.sql` again, as in [Part B, step 2](#2-create-the-database) (items 2 and 3 only).
+5. Upload the files, but **keep** `appsettings.Production.json` on the web host.
+6. Start the site, and repeat the final test.
 
 ## Backup
 
-Backup er først en backup, når I har prøvet at gendanne den. Gør det én gang, inden sæsonen starter. Gem også en
-sikker kopi af `appsettings.Production.json`.
+A backup is not a backup until you have tried restoring it. Do so once before the season starts. Also keep a
+secure copy of `appsettings.Production.json`.
 
-# Fejlfinding
+# Troubleshooting
 
-| Symptom | Sandsynlig årsag |
+| Symptom | Likely cause |
 |---|---|
-| **HTTP 500.19** | ASP.NET Core-modulet mangler på webhotellet. Kontakt udbyderen. |
-| **HTTP 500.30 / 500.31** | Programmet kan ikke starte, eller .NET 11 mangler. Se loggen (nedenfor). |
-| **Filliste eller HTTP 403** | `web.config` ligger ikke i roden, eller webhotellet kører ikke ASP.NET Core. |
-| **Kiosken vises, men reagerer ikke** | `build:ts` blev ikke kørt før publicering. |
-| **Kiosken har ingen både eller medlemmer** | `ApiBaseUrl` mangler, eller databasen kan ikke nås. |
-| **Ture gemmes ikke** | WebSocket er slået fra, eller `LogbogSocketUrl` er forkert. Tryk F12, og se efter fejl under *Console*. |
-| **Kun ture med fritskrevet destination fejler** | Destination `-2` mangler i databasen. |
-| **Login virker ikke, uden at der står hvorfor** | Er medlemsnummeret i `SuperAdmins`, og findes medlemmet? Bruger du HTTPS? Efter 5 forkerte forsøg er kontoen låst i 15 minutter. |
-| **`Unsupported database provider`** | `Database:Provider` skal være `SqlServer`. |
-| **`Member ... does not exist`** | Medlemmet er ikke oprettet, eller du er forbundet til en forkert database. |
-| **Bygningen fejler, fordi en fil er i brug** | LogBook kører stadig. Stop den med `Ctrl+C`. |
+| **HTTP 500.19** | The ASP.NET Core module is missing on the web host. Contact the provider. |
+| **HTTP 500.30 / 500.31** | The program cannot start, or .NET 11 is missing. See the log (below). |
+| **File listing or HTTP 403** | `web.config` is not in the root, or the web host does not run ASP.NET Core. |
+| **The kiosk is shown but does not respond** | `build:ts` was not run before publishing. |
+| **The kiosk has no boats or members** | `ApiBaseUrl` is missing, or the database cannot be reached. |
+| **Trips are not saved** | WebSocket is disabled, or `LogbogSocketUrl` is wrong. Press F12 and look for errors under *Console*. |
+| **Only trips with a typed-in destination fail** | Destination `-2` is missing from the database. |
+| **Login fails without saying why** | Is the member number in `SuperAdmins`, and does the member exist? Are you using HTTPS? After 5 failed attempts the account is locked for 15 minutes. |
+| **`Unsupported database provider`** | `Database:Provider` must be `SqlServer`. |
+| **`Member ... does not exist`** | The member has not been created, or you are connected to the wrong database. |
+| **The build fails because a file is in use** | LogBook is still running. Stop it with `Ctrl+C`. |
 
-**Log ved opstartsfejl:** Opret en mappe `logs` ved siden af `web.config`, ret `stdoutLogEnabled` til `"true"` i
-`web.config`, og genstart. Fejlen står nu i en fil i `logs`. Slå det fra igen bagefter, for filen bliver ved med at
-vokse.
+**Log for startup errors:** Create a folder `logs` next to `web.config`, change `stdoutLogEnabled` to `"true"` in
+`web.config`, and restart. The error is now in a file in `logs`. Turn it off again afterwards, because the file
+keeps growing.
 
-**Når LogBook kører**, kan en SuperAdmin se hændelser under **Systemlog** i administrationen.
+**Once LogBook is running**, a SuperAdmin can see events under **Systemlog** (system log) in the admin area.
 
-# Læs videre
+# Read more
 
-- [DB.md](DB.md): databasen og migrationer
-- [Authorization.md](Concepts/Authorization.md): login, roller og single sign-on
-- [Import_architecture.md](Concepts/Import_architecture.md): import af medlemmer
-- [Logging.md](Concepts/Logging.md): hvad der logges
-- [StatisticsApi.md](StatisticsApi.md): vis klubbens statistik på hjemmesiden
+- [DB.md](DB.md): the database and migrations
+- [Authorization.md](Concepts/Authorization.md): login, roles and single sign-on
+- [Import_architecture.md](Concepts/Import_architecture.md): importing members
+- [Logging.md](Concepts/Logging.md): what is logged
+- [StatisticsApi.md](StatisticsApi.md): show the club's statistics on its website
