@@ -228,18 +228,9 @@ their names. `ExternalGroup` is the import's external group key (the Conventus g
 | `Permissions` | `tilladelsesTypeID_idx` | `IDX_PermissionTypeId` |
 | `Permissions` | `medlemsNr_idx` | `IDX_MemberNumber` |
 
-## MySQL clone of the legacy database
+## MySQL
 
-The migrations are generated for SQL Server and cannot be run against MySQL. To use a MySQL clone of the
-original Logbogen database, back it up and run `Docs/MySqlUpgradeFromLegacy.sql` once. It adds the columns and
-the `Admins` table from the later migrations, drops `klubID`, renames the tables and the `Rowers`, `Trips`,
-`Destinations`, `BoatReservations`, `BoatCategories`, `BoatTypes`, `BoatDifficulties`, `TripParticipants`, `Boats`,
-`PermissionTypes` and `Permissions` columns to English and marks all migrations as applied in `__EFMigrationsHistory`. Set
-`Database:Provider` to `MySql`. A MySQL database that ran an earlier version of the script only needs the
-sections after the last migration it recorded (`RenameTablesToEnglish`, `RenameRowerColumnsToEnglish`,
-`RenameTripColumnsToEnglish`, `RenameDestinationColumnsToEnglish`, `RenameReservationColumnsToEnglish`,
-`RenameBoatTypeAndParticipantColumnsToEnglish`, `RenameBoatColumnsToEnglish`,
-`RenamePermissionColumnsToEnglish`, `SystemLog`, `DropSiteLog`).
+The migrations are generated for SQL Server and cannot be run against MySQL.
 
 `appsettings.Development.json` selects MySQL, so `dotnet ef migrations add` would scaffold against the MySQL
 provider. Generate migrations for SQL Server: `$env:Database__Provider = "SqlServer"` first.
