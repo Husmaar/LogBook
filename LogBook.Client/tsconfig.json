@@ -1,0 +1,23 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "target": "es6",
+    "lib": [
+      "es6",
+      "dom"
+    ],
+    "rootDir": "TypeScript",
+    "outDir": "wwwroot/Frontend/Scripts",
+    "sourceMap": false,
+    "declaration": false,
+    "removeComments": true,
+    "newLine": "crlf",
+    "strict": false,
+    "skipLibCheck": true,
+    "noCheck": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "TypeScript/**/*.ts"
+  ]
+}

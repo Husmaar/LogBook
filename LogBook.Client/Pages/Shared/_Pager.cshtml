@@ -1,0 +1,35 @@
+@model LogBook.Client.Infrastructure.IPaged
+@{
+    // Keep the page's filters (q, code, …) when paging.
+    Microsoft.AspNetCore.Routing.RouteValueDictionary PageRoute(int page)
+    {
+        var values = new Microsoft.AspNetCore.Routing.RouteValueDictionary();
+        foreach (var (key, value) in Context.Request.Query)
+        {
+            if (!string.Equals(key, "p", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(value)) values[key] = value.ToString();
+        }
+        values["p"] = page;
+        return values;
+    }
+}
+<div class="pager">
+    <div>@L["Pager_Showing", Model.From, Model.To, Model.Total]</div>
+    <div class="pager__nav">
+        @if (Model.HasPrev)
+        {
+            <a class="btn btn--outline btn--sm" href="@Url.Page(null, PageRoute(Model.Page - 1))">@L["Previous"]</a>
+        }
+        else
+        {
+            <span class="btn btn--outline btn--sm is-disabled" aria-disabled="true">@L["Previous"]</span>
+        }
+        @if (Model.HasNext)
+        {
+            <a class="btn btn--red btn--sm" href="@Url.Page(null, PageRoute(Model.Page + 1))">@L["Next"]</a>
+        }
+        else
+        {
+            <span class="btn btn--red btn--sm is-disabled" aria-disabled="true">@L["Next"]</span>
+        }
+    </div>
+</div>

@@ -1,0 +1,9 @@
+﻿{
+  "name": "LogBook",
+
+  "start_url": "",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#f5f6f9",
+  "Theme_color": "#b00b00"
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<conventus>
+  <medlemmer>
+    <medlem>
+      <id>546345</id>
+      <alt_id>1001</alt_id>
+      <type>medlem</type>
+      <koen>mand</koen>
+      <navn>Peter Hansen Jensen</navn>
+      <adresse1>Strandvejen 1</adresse1>
+      <adresse2/>
+      <postnr>2300</postnr>
+      <postnr_by>København S</postnr_by>
+      <kommune/>
+      <kommune_navn/>
+      <tlf/>
+      <mobil>12345678</mobil>
+      <email>Peter@Jensen.dk</email>
+      <birth>1972-07-24</birth>
+      <individuel1>EPP-4711</individuel1>
+      <individuel2/>
+      <individuel3/>
+      <individuel4/>
+      <individuel5/>
+      <off_navn/>
+      <off_email/>
+      <mangler_bekraeftelse>false</mangler_bekraeftelse>
+      <slettet>false</slettet>
+      <relationer>
+        <leder>
+          <gruppe>654</gruppe>
+        </leder>
+        <medlem>
+          <gruppe>789</gruppe>
+          <gruppe>321</gruppe>
+        </medlem>
+        <venteliste>
+          <gruppe>987</gruppe>
+        </venteliste>
+      </relationer>
+    </medlem>
+    <medlem>
+      <id>546346</id>
+      <alt_id/>
+      <type>medlem</type>
+      <koen>kvinde</koen>
+      <navn>Madonna</navn>
+      <adresse1/>
+      <postnr/>
+      <email/>
+      <birth>24/07/1972</birth>
+      <individuel1/>
+      <mangler_bekraeftelse>false</mangler_bekraeftelse>
+      <slettet>false</slettet>
+      <relationer>
+        <medlem>
+          <gruppe>789</gruppe>
+        </medlem>
+      </relationer>
+    </medlem>
+    <medlem>
+      <id>546347</id>
+      <alt_id>1003</alt_id>
+      <type>medlem</type>
+      <koen>kvinde</koen>
+      <navn>Anne Sofie Kjær-Larsen</navn>
+      <email>Anne@Example.dk</email>
+      <birth/>
+      <individuel1/>
+      <mangler_bekraeftelse>false</mangler_bekraeftelse>
+      <slettet>true</slettet>
+      <relationer/>
+    </medlem>
+    <medlem>
+      <id/>
+      <alt_id/>
+      <type>medlem</type>
+      <navn>Uden Id</navn>
+      <slettet>false</slettet>
+    </medlem>
+  </medlemmer>
+</conventus>

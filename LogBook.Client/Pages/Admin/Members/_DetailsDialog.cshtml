@@ -1,0 +1,34 @@
+@* The content of the list page's details modal. Index?handler=Details&id=… (IndexModel.OnGetDetailsAsync) renders it
+   and TypeScript/dk/arok/logbog/admin/Modal.ts shows it in the layout's <dialog>; data-modal-close closes it. *@
+@model LogBook.Client.Pages.Admin.Members.MemberDetails
+@{
+    var age = Model.Item.BirthDate is { } f ? (int)Math.Floor((DateTime.Today - f).TotalDays / 365.25) : (int?)null;
+}
+<section class="dialog">
+    <div class="dialog__head">
+        <div>
+            <h2 id="dlgTitle">@Model.DisplayName</h2>
+            <div class="dialog__sub">@L["MemberSince"] @Model.Item.CreatedAt.Year · @EnumText.Name(L, Model.Item.MemberStatus) · @L["TripsInLogbook", Model.TripCount]</div>
+        </div>
+        <button type="button" class="icon-btn icon-btn--plain" aria-label="@L["Close"]" data-modal-close><partial name="_Icon" model="@("close-lg")" /></button>
+    </div>
+
+    <dl class="dl">
+        <div><dt>@L["MemberNumber"]</dt><dd>@Model.Item.MemberNumber</dd></div>
+        <div><dt>@L["EppLicenseNumber"]</dt><dd>@Fmt.Text(Model.Item.EppLicenseNumber)</dd></div>
+        <div><dt>@L["FirstName"]</dt><dd class="strong">@Model.Item.FirstName</dd></div>
+        <div><dt>@L["LastName"]</dt><dd class="strong">@Model.Item.LastName</dd></div>
+        <div><dt>@L["Mail"]</dt><dd>@Fmt.Text(Model.Item.Email)</dd></div>
+        <div><dt>@L["Birthday"]</dt><dd>@Fmt.Date(Model.Item.BirthDate) @if (age is not null) { <span class="hint">(@L["YearsOld", age])</span> }</dd></div>
+        <div><dt>@L["Status"]</dt><dd>@EnumText.Name(L, Model.Item.MemberStatus)</dd></div>
+        <div><dt>@L["PrivacyLevel"]</dt><dd>@EnumText.Name(L, Model.Item.PrivacyLevel)</dd></div>
+        <div><dt>@L["MailReceptionLevel"]</dt><dd>@Model.Item.EmailOptInLevel</dd></div>
+        <div><dt>@L["Username"]</dt><dd>@Fmt.Text(Model.Item.Username)</dd></div>
+        <div><dt>@L["OwnerOfBoats"]</dt><dd>@Model.BoatCount</dd></div>
+        <div><dt>@L["ExternalSource"]</dt><dd>@Fmt.Text(Model.Item.ExternalSource)</dd></div>
+        <div><dt>@L["ExternalId"]</dt><dd>@Fmt.Text(Model.Item.ExternalId)</dd></div>
+        <div class="dl--full"><dt>@L["Comment"]</dt><dd class="pre">@Fmt.Text(Model.Item.Comment)</dd></div>
+    </dl>
+
+    <div class="meta">@L["Created"] @Fmt.DateTime(Model.Item.CreatedAt) · @L["LastModified"] @Fmt.DateTime(Model.Item.UpdatedAt)</div>
+</section>

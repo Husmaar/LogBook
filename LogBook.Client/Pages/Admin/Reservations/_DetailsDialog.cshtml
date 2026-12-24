@@ -1,0 +1,26 @@
+@* The content of the list page's details modal. Index?handler=Details&id=… (IndexModel.OnGetDetailsAsync) renders it
+   and TypeScript/dk/arok/logbog/admin/Modal.ts shows it in the layout's <dialog>; data-modal-close closes it. *@
+@model LogBook.Client.Pages.Admin.Reservations.ReservationDetails
+@{
+    var r = Model.Item;
+    var duration = r.EndTime - r.StartTime;
+}
+<section class="dialog">
+    <div class="dialog__head">
+        <div>
+            <h2 id="dlgTitle">@Model.DisplayName</h2>
+            <div class="dialog__sub">@Fmt.Text(r.Boats?.Name) · @Fmt.DateTime(r.StartTime) – @Fmt.DateTime(r.EndTime)</div>
+        </div>
+        <button type="button" class="icon-btn icon-btn--plain" aria-label="@L["Close"]" data-modal-close><partial name="_Icon" model="@("close-lg")" /></button>
+    </div>
+
+    <dl class="dl">
+        <div><dt>@L["Boat"]</dt><dd class="strong">@Fmt.Text(r.Boats?.Name)</dd></div>
+        <div><dt>@L["Start"]</dt><dd>@Fmt.DateTime(r.StartTime)</dd></div>
+        <div><dt>@L["End"]</dt><dd>@Fmt.DateTime(r.EndTime)</dd></div>
+        <div><dt>@L["Duration"]</dt><dd>@(duration.TotalDays >= 1 ? L["DurationDaysHours", (int)duration.TotalDays, duration.Hours].Value : L["DurationHoursMinutes", (int)duration.TotalHours, duration.Minutes].Value)</dd></div>
+        <div><dt>@L["Display"]</dt><dd>@r.Display</dd></div>
+        <div><dt>@L["Title"]</dt><dd>@Fmt.Text(r.Title)</dd></div>
+        <div class="dl--full"><dt>@L["Message"]</dt><dd class="pre">@Fmt.Text(r.Message)</dd></div>
+    </dl>
+</section>

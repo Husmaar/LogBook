@@ -1,0 +1,38 @@
+@page "{id:long}"
+@model LogBook.Client.Pages.Admin.Members.EditModel
+@{
+    ViewData["Title"] = L["EditMember"];
+}
+<div class="titlebar">
+    <a asp-page="Index" class="crumb">@L["Members"]</a>
+    <span class="crumb-sep">/</span>
+    <h1>@L["EditMember"] <span class="title-sub">· @Model.Item.MemberNumber @Model.DisplayName</span></h1>
+</div>
+
+<form method="post" class="panel" autocomplete="off">
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <div class="grid2">
+        <div class="field">
+            <label for="nr">@L["MemberNumber"]</label>
+            <input id="nr" type="number" value="@Model.Item.MemberNumber" readonly>
+        </div>
+        <partial name="_Fields" for="Item" />
+        <div class="field">
+            <label asp-for="NewPassword">@L["NewPassword"]</label>
+            <input asp-for="NewPassword" type="password" autocomplete="new-password">
+            <div class="hint">@(Model.HasPassword ? L["KeepPasswordHint"] : L["NoPasswordHint"]) @L["PasswordHint", LogBook.Core.Validation.PasswordValidation.MinLength]</div>
+            <span asp-validation-for="NewPassword" class="field-error"></span>
+            @if (Model.HasPassword)
+            {
+                <label class="check"><input asp-for="ClearPassword"> @L["ClearPassword"]</label>
+            }
+        </div>
+    </div>
+    <div class="meta">@L["Created"] @Fmt.DateTime(Model.Item.CreatedAt) · @L["LastModified"] @Fmt.DateTime(Model.Item.UpdatedAt)</div>
+    <div class="actions">
+        <button type="submit" class="btn btn--teal">@L["Save"]</button>
+        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+        <div class="spacer"></div>
+        <a asp-page="Delete" asp-route-id="@Model.Item.MemberNumber" class="btn btn--red"><partial name="_Icon" model="@("close")" /> @L["Delete"]</a>
+    </div>
+</form>

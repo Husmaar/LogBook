@@ -1,0 +1,21 @@
+@* Layout of the login, logout, password and access-denied pages (Pages/Account). Same stylesheet as the admin area,
+   one centered card instead of the menu + content shell. *@
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] – @L["AdminTitle"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="~/css/Admin/Main.css" asp-append-version="true">
+</head>
+<body class="account">
+<div class="account__bar">
+    <a asp-page="/Logbook/Client" class="account__brand">@L["Logbook"]</a>
+    <span class="account__section">@L["Administration"]</span>
+</div>
+<main class="account__main">
+    @RenderBody()
+</main>
+</body>
+</html>

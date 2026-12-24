@@ -1,0 +1,6 @@
+@* View + Edit buttons for a list row. Model = the row's key. Index/Edit are relative to the current folder.
+   data-modal-url makes Modal.ts open the list page's Details handler in the layout's <dialog>. *@
+@model object
+<div class="row__actions">
+    <a asp-page="Edit" asp-route-id="@Model" class="icon-btn icon-btn--teal" aria-label="@L["Edit"]"><partial name="_Icon" model="@("pencil")" /></a>
+</div>

@@ -1,0 +1,183 @@
+﻿@page "{id?}"
+@model LogBook.Client.Pages.Logbook.ClientModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+@{
+    var version = Guid.NewGuid().ToString();
+}
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@L["Logbook"]</title>
+    <link href="/css/Logbook/Main.css" rel="stylesheet" />
+    <link href="/css/Logbook/Mobile.css" rel="stylesheet" />
+</head>
+<body>
+    @* <body oncontextmenu="return false"> *@
+
+    <div id="Logbog">
+
+        <div id="NyTurKnap" class="js-ny-tur-toggle">@L["Js_NewTrip"]</div>
+
+        <div id="NyTur">
+
+            <div id="BaadValg" class="valgElement current">
+                <div class="valgHeader">@L["ChooseBoat"]</div>
+                <div id="BaadListe">
+                    <gruppe-template>
+                        <div id="BaadListeHeader_{{GruppeId}}" class="listeKategori js-baad-toggle" data-gruppe-id="{{GruppeId}}">
+                            {{GruppeNavn}}
+                        </div>
+                        <div id="BaadGruppeListe_{{GruppeId}}" class="gruppeListe">
+                            <input id="BaadFilter_{{GruppeId}}" placeholder="@L["Search"]" type="text" class="filterText js-baad-filter" data-gruppe-id="{{GruppeId}}" />
+                            <div class="toggleListe">
+                                <input type="hidden" />
+                                <element-template>
+                                    <div class="listeElement baad_{{BaadId}} tilstand_{{Tilstand}} js-baad-select" data-baad-id="{{BaadId}}">
+                                        {{Navn}}
+                                    </div>
+                                </element-template>
+                            </div>
+                        </div>
+                    </gruppe-template>
+                </div>
+            </div>
+
+            <div id="DeltagereValg" class="valgElement next">
+                <header-template>
+                    <div class="valgLevel3 js-set-view" data-view-id="0">{{Baad}}</div>
+                    <div class="valgHeader">@L["ChooseCrew"]</div>
+                </header-template>
+                <div id="DeltagereListe">
+                    <gruppe-template>
+                        <div id="DeltagereListeHeader_{{GruppeId}}" class="listeKategori js-deltagere-toggle" data-gruppe-id="{{GruppeId}}">
+                            {{GruppeNavn}}
+                        </div>
+
+                        <div id="DeltagereGruppeListe_{{GruppeId}}" class="gruppeListe">
+                            <input id="DeltagereFilter_{{GruppeId}}" placeholder="@L["Search"]" type="text" class="filterText js-deltagere-filter" data-gruppe-id="{{GruppeId}}" />
+                            <div class="toggleListe">
+                                <input type="hidden" />
+                                <element-template>
+                                    <div class="listeElement deltager_{{MedlemsNr}} {{SenesteCss}} js-deltager-select" data-medlems-nr="{{MedlemsNr}}" data-gruppe-id="{{GruppeId}}">
+                                        <span>{{Navn}} </span>
+                                        <span class="medlemsnr">{{VistMedlemsNr}}</span>
+                                    
+                                    </div>
+                                </element-template>
+                            </div>
+                        </div>
+                    </gruppe-template>
+                </div>
+            </div>
+
+            <div id="DestinationValg" class="valgElement next">
+                <header-template>
+                    <div class="valgLevel2 js-set-view" data-view-id="0">{{Baad}}</div>
+                    <div class="valgLevel3 js-set-view" data-view-id="1">{{Deltagere}}</div>
+                    <div class="valgHeader">@L["ChooseDestination"]</div>
+                </header-template>
+                <div id="DestinationListe">
+
+                    <div id="DestinationGruppeListe_0" class="gruppeListe">
+                        <input id="DestinationFilter_0" placeholder="@L["SearchOrEnter"]" type="text" class="filterText js-destination-filter js-destination-enter" />
+
+                        <svg class="input-ok js-destination-custom" version="1.1" width="10px" height="15px">
+                            <rect x="-0.5" y="3.3" transform="matrix(0.7071 0.7071 -0.7071 0.7071 4.705 -1.9487)" width="10.5" height="2.8" />
+                            <rect x="-0.5" y="8.7" transform="matrix(-0.7072 0.707 -0.707 -0.7072 15.1754 13.9206)" width="10.5" height="2.8" />
+                        </svg>
+
+                        <div class="toggleListe">
+                            <input type="hidden" />
+                            <element-template>
+                                <div class="listeElement destination_{{DestinationID}} js-destination-select" data-destination-id="{{DestinationID}}">
+                                    {{Navn}}
+                                </div>
+                            </element-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="StartTidValg" class="valgElement next">
+                <header-template>
+                    <div class="valgLevel1 js-set-view" data-view-id="0">{{Baad}}</div>
+                    <div class="valgLevel2 js-set-view" data-view-id="1">{{Deltagere}}</div>
+                    <div class="valgLevel3 js-set-view" data-view-id="2">{{Destination}}</div>
+                    <div class="valgHeader">@L["ChooseStartTime"]</div>
+                </header-template>
+                <div id="TidListe">
+                    <div id="DateTimePicker">
+                        <div class="top">
+                            <span class="js-starttid-month-shift" data-direction="-1">
+                                <svg version="1.1" width="10px" height="15px">
+                                    <rect x="-0.5" y="8.7" transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 0.8886 20.5751)" width="10.5" height="2.8" />
+                                    <rect x="-0.5" y="3.3" transform="matrix(0.7072 -0.707 0.707 0.7072 -1.9494 4.7046)" width="10.5" height="2.8" />
+                                </svg>
+                            </span>
+                            <span class="datetimeHeader"></span>
+                            <span class="js-starttid-month-shift" data-direction="1">
+                                <svg version="1.1" width="10px" height="15px">
+                                    <rect x="-0.5" y="3.3" transform="matrix(0.7071 0.7071 -0.7071 0.7071 4.705 -1.9487)" width="10.5" height="2.8" />
+                                    <rect x="-0.5" y="8.7" transform="matrix(-0.7072 0.707 -0.707 -0.7072 15.1754 13.9206)" width="10.5" height="2.8" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="dato">
+                        </div>
+                        <div class="tid">
+                            <select dir="rtl" id="Hour"></select><span> : </span><select id="Minute"></select>
+                        </div>
+                    </div>
+
+
+                    <div class="startTur js-start-tur">
+                        @L["StartTrip"] <svg version="1.1" width="10px" height="15px">
+                        <rect x="-0.5" y="3.3" transform="matrix(0.7071 0.7071 -0.7071 0.7071 4.705 -1.9487)" width="10.5" height="2.8" />
+                        <rect x="-0.5" y="8.7" transform="matrix(-0.7072 0.707 -0.707 -0.7072 15.1754 13.9206)" width="10.5" height="2.8" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="TurListe">
+        <tur-template>
+            <div class="tur tur_{{TurID}} afsendt">
+                <div class="turHeader">
+                    {{HeaderData}}<input type="text" class="turDestination" value="{{Destination}}" />
+                </div>
+                <br class="clear" />
+                <div class="turDeltager">
+                    {{Deltagere}}
+                </div>
+                <input type="text" class="turDistance js-tur-distance" data-tur-id="{{TurID}}" value="{{Distance}}" />
+                <div class="afslutTur js-tur-afslut" data-tur-id="{{TurID}}">
+                    <svg version="1.1">
+                        <polygon fill="#FFFFFF" points="23.965,34.884 19.022,40.259 40.71,60.295 62.978,25.67 56.689,21.705 39.275,48.598 " />
+                    </svg>
+                </div>
+                <div class="sletTur js-tur-slet" data-tur-id="{{TurID}}">
+                    <img src="/Frontend/Images/Slet.svg" />
+                </div>
+                <div class="skade js-tur-skade" data-tur-id="{{TurID}}">
+                    <img src="/Frontend/Images/Skade.svg" />
+                </div>
+            </div>
+        </tur-template>
+    </div>
+</div>
+
+<script type="text/javascript">
+    window.logbogConfig = {
+        socketUrl: "@Configuration["AppSettings:LogbogSocketUrl"]",
+        apiBaseUrl: "@Configuration["AppSettings:ApiBaseUrl"]",
+        language: "@CultureInfo.CurrentUICulture.Name",
+        strings: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ScriptStrings))
+    };
+</script>
+<script type="module" src="/Frontend/Scripts/dk/arok/logbog/klient/logbog-client-entry.js?v=@version"></script>
+
+</body>
+</html>

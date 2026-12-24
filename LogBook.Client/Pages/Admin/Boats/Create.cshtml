@@ -1,0 +1,26 @@
+@page
+@model LogBook.Client.Pages.Admin.Boats.CreateModel
+@{
+    ViewData["Title"] = L["NewBoat"];
+}
+<div class="titlebar">
+    <a asp-page="Index" class="crumb">@L["Boats"]</a>
+    <span class="crumb-sep">/</span>
+    <h1>@L["NewBoat"]</h1>
+</div>
+
+<form method="post" class="panel" autocomplete="off">
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <div class="grid2">
+        <div class="field">
+            <label for="id">@L["Id"]</label>
+            <input id="id" type="text" value="–" readonly>
+            <div class="hint">@L["AssignedWhenBoatSaved"]</div>
+        </div>
+        <partial name="_Fields" for="Item" />
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn--teal">@L["Save"]</button>
+        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+    </div>
+</form>

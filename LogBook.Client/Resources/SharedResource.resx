@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdminTitle" xml:space="preserve">
+    <value>Logbook administration</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Logbook" xml:space="preserve">
+    <value>Logbook</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Boats" xml:space="preserve">
+    <value>Boats</value>
+  </data>
+  <data name="BoatTypes" xml:space="preserve">
+    <value>Boat types</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Destinations" xml:space="preserve">
+    <value>Destinations</value>
+  </data>
+  <data name="Reservations" xml:space="preserve">
+    <value>Reservations</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DetailsLoadFailed" xml:space="preserve">
+    <value>The details could not be loaded. Please try again.</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>View details</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value>End time</value>
+  </data>
+  <data name="Boat" xml:space="preserve">
+    <value>Boat</value>
+  </data>
+  <data name="BoatType" xml:space="preserve">
+    <value>Boat type</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="Difficulties" xml:space="preserve">
+    <value>Difficulty levels</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="Distance" xml:space="preserve">
+    <value>Distance</value>
+  </data>
+  <data name="DistanceKm" xml:space="preserve">
+    <value>Distance (km)</value>
+  </data>
+  <data name="Trips" xml:space="preserve">
+    <value>Trips</value>
+  </data>
+  <data name="Pager_Showing" xml:space="preserve">
+    <value>Showing {0}–{1} of {2}</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="SelectPlaceholder" xml:space="preserve">
+    <value>– select –</value>
+  </data>
+  <data name="NonePlaceholder" xml:space="preserve">
+    <value>– none –</value>
+  </data>
+  <data name="AboutToDelete" xml:space="preserve">
+    <value>You are about to delete</value>
+  </data>
+  <data name="CannotBeUndone" xml:space="preserve">
+    <value>This cannot be undone.</value>
+  </data>
+  <data name="YesDelete" xml:space="preserve">
+    <value>Yes, delete</value>
+  </data>
+  <data name="DeleteBlocked" xml:space="preserve">
+    <value>The record cannot be deleted because other data still refers to it.</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>{0} must be filled in.</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>At most {0} characters.</value>
+  </data>
+  <data name="ChooseBoatType" xml:space="preserve">
+    <value>Choose a boat type.</value>
+  </data>
+  <data name="ChooseDifficulty" xml:space="preserve">
+    <value>Choose a difficulty level.</value>
+  </data>
+  <data name="ChooseOwner" xml:space="preserve">
+    <value>Choose an owner.</value>
+  </data>
+  <data name="ChooseBoatValidation" xml:space="preserve">
+    <value>Choose a boat.</value>
+  </data>
+  <data name="MaxWeightGreaterThanMin" xml:space="preserve">
+    <value>Max. weight must be greater than min. weight.</value>
+  </data>
+  <data name="DistanceNotNegative" xml:space="preserve">
+    <value>Distance cannot be negative.</value>
+  </data>
+  <data name="EndAfterStart" xml:space="preserve">
+    <value>End must be after start.</value>
+  </data>
+  <data name="Binding_AttemptedValueIsInvalid" xml:space="preserve">
+    <value>The value '{0}' is not valid for {1}.</value>
+  </data>
+  <data name="Binding_ValueIsInvalid" xml:space="preserve">
+    <value>The value '{0}' is not valid.</value>
+  </data>
+  <data name="Binding_UnknownValueIsInvalid" xml:space="preserve">
+    <value>The supplied value is not valid for {0}.</value>
+  </data>
+  <data name="Binding_NonPropertyUnknownValueIsInvalid" xml:space="preserve">
+    <value>The supplied value is not valid.</value>
+  </data>
+  <data name="Binding_ValueMustBeANumber" xml:space="preserve">
+    <value>The field {0} must be a number.</value>
+  </data>
+  <data name="Binding_NonPropertyValueMustBeANumber" xml:space="preserve">
+    <value>The field must be a number.</value>
+  </data>
+  <data name="Binding_ValueMustNotBeNull" xml:space="preserve">
+    <value>A value is required for '{0}'.</value>
+  </data>
+  <data name="Binding_MissingBindRequiredValue" xml:space="preserve">
+    <value>A value for the '{0}' parameter or property was not provided.</value>
+  </data>
+  <data name="Binding_MissingKeyOrValue" xml:space="preserve">
+    <value>A value is required.</value>
+  </data>
+  <data name="Binding_MissingRequestBodyRequiredValue" xml:space="preserve">
+    <value>A non-empty request body is required.</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="NewMember" xml:space="preserve">
+    <value>New member</value>
+  </data>
+  <data name="EditMember" xml:space="preserve">
+    <value>Edit member</value>
+  </data>
+  <data name="DeleteMember" xml:space="preserve">
+    <value>Delete member</value>
+  </data>
+  <data name="DeleteMemberQuestion" xml:space="preserve">
+    <value>Delete member?</value>
+  </data>
+  <data name="SearchMember" xml:space="preserve">
+    <value>Search member</value>
+  </data>
+  <data name="SearchMemberPlaceholder" xml:space="preserve">
+    <value>Search name, mail or member no.</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="MemberNumber" xml:space="preserve">
+    <value>Member no.</value>
+  </data>
+  <data name="Mail" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="MailPlaceholder" xml:space="preserve">
+    <value>name@example.com</value>
+  </data>
+  <data name="NoMembersFound" xml:space="preserve">
+    <value>No members found.</value>
+  </data>
+  <data name="AssignedNextFreeNumber" xml:space="preserve">
+    <value>Assigned automatically – next free number</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="KeepPasswordHint" xml:space="preserve">
+    <value>Leave the field empty to keep the current password</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="LastModified" xml:space="preserve">
+    <value>Last modified</value>
+  </data>
+  <data name="MemberSince" xml:space="preserve">
+    <value>Member since</value>
+  </data>
+  <data name="TripsInLogbook" xml:space="preserve">
+    <value>{0} trips in the log book</value>
+  </data>
+  <data name="EppLicenseNumber" xml:space="preserve">
+    <value>EPP licence number</value>
+  </data>
+  <data name="EppLicensePlaceholder" xml:space="preserve">
+    <value>e.g. EPP-2-04418</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Birthday" xml:space="preserve">
+    <value>Birthday</value>
+  </data>
+  <data name="PrivacyLevel" xml:space="preserve">
+    <value>Privacy level</value>
+  </data>
+  <data name="MailReceptionLevel" xml:space="preserve">
+    <value>Mail reception</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="MemberCommentPlaceholder" xml:space="preserve">
+    <value>Internal notes about the member</value>
+  </data>
+  <data name="YearsOld" xml:space="preserve">
+    <value>{0} years</value>
+  </data>
+  <data name="OwnerOfBoats" xml:space="preserve">
+    <value>Owner of boats</value>
+  </data>
+  <data name="MemberDeleteBlocked" xml:space="preserve">
+    <value>The member cannot be deleted because trips, permissions or boats are still linked to it.</value>
+  </data>
+  <data name="NewBoat" xml:space="preserve">
+    <value>New boat</value>
+  </data>
+  <data name="EditBoat" xml:space="preserve">
+    <value>Edit boat</value>
+  </data>
+  <data name="DeleteBoat" xml:space="preserve">
+    <value>Delete boat</value>
+  </data>
+  <data name="DeleteBoatQuestion" xml:space="preserve">
+    <value>Delete boat?</value>
+  </data>
+  <data name="SearchBoat" xml:space="preserve">
+    <value>Search boat</value>
+  </data>
+  <data name="SearchBoatPlaceholder" xml:space="preserve">
+    <value>Search name, boat type or location</value>
+  </data>
+  <data name="NoBoatsFound" xml:space="preserve">
+    <value>No boats found.</value>
+  </data>
+  <data name="AssignedWhenBoatSaved" xml:space="preserve">
+    <value>Assigned automatically when the boat is saved</value>
+  </data>
+  <data name="Persons" xml:space="preserve">
+    <value>Persons</value>
+  </data>
+  <data name="Coxswain" xml:space="preserve">
+    <value>Coxswain</value>
+  </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Permission</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Length" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="LengthM" xml:space="preserve">
+    <value>Length (m)</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="MinWeightKg" xml:space="preserve">
+    <value>Min. weight (kg)</value>
+  </data>
+  <data name="MaxWeightKg" xml:space="preserve">
+    <value>Max. weight (kg)</value>
+  </data>
+  <data name="AcquisitionYear" xml:space="preserve">
+    <value>Year acquired</value>
+  </data>
+  <data name="Lifetime" xml:space="preserve">
+    <value>Lifetime</value>
+  </data>
+  <data name="LifetimeYears" xml:space="preserve">
+    <value>Lifetime (years)</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="PriceCurrency" xml:space="preserve">
+    <value>Price (DKK)</value>
+  </data>
+  <data name="CurrencySuffix" xml:space="preserve">
+    <value>DKK</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="Manufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="BoatMessagePlaceholder" xml:space="preserve">
+    <value>Short message shown in the log book</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="BoatDeleteBlocked" xml:space="preserve">
+    <value>The boat cannot be deleted because trips or reservations are still linked to it.</value>
+  </data>
+  <data name="BoatFallbackName" xml:space="preserve">
+    <value>Boat {0}</value>
+  </data>
+  <data name="NewBoatType" xml:space="preserve">
+    <value>New boat type</value>
+  </data>
+  <data name="EditBoatType" xml:space="preserve">
+    <value>Edit boat type</value>
+  </data>
+  <data name="DeleteBoatType" xml:space="preserve">
+    <value>Delete boat type</value>
+  </data>
+  <data name="DeleteBoatTypeQuestion" xml:space="preserve">
+    <value>Delete boat type?</value>
+  </data>
+  <data name="SearchBoatType" xml:space="preserve">
+    <value>Search boat type</value>
+  </data>
+  <data name="SearchBoatTypePlaceholder" xml:space="preserve">
+    <value>Search title or category</value>
+  </data>
+  <data name="NoBoatTypesFound" xml:space="preserve">
+    <value>No boat types found.</value>
+  </data>
+  <data name="BoatsOfThisType" xml:space="preserve">
+    <value>{0} boats of this type</value>
+  </data>
+  <data name="BoatTypeDeleteBlocked" xml:space="preserve">
+    <value>The boat type cannot be deleted because boats or difficulty levels are still linked to it.</value>
+  </data>
+  <data name="BoatTypeFallbackName" xml:space="preserve">
+    <value>Boat type {0}</value>
+  </data>
+  <data name="CategoryFallbackName" xml:space="preserve">
+    <value>Category {0}</value>
+  </data>
+  <data name="DifficultyFallbackName" xml:space="preserve">
+    <value>Difficulty {0}</value>
+  </data>
+  <data name="NewDestination" xml:space="preserve">
+    <value>New destination</value>
+  </data>
+  <data name="EditDestination" xml:space="preserve">
+    <value>Edit destination</value>
+  </data>
+  <data name="DeleteDestination" xml:space="preserve">
+    <value>Delete destination</value>
+  </data>
+  <data name="DeleteDestinationQuestion" xml:space="preserve">
+    <value>Delete destination?</value>
+  </data>
+  <data name="SearchDestination" xml:space="preserve">
+    <value>Search destination</value>
+  </data>
+  <data name="SearchDestinationPlaceholder" xml:space="preserve">
+    <value>Search name</value>
+  </data>
+  <data name="NoDestinationsFound" xml:space="preserve">
+    <value>No destinations found.</value>
+  </data>
+  <data name="AssignedWhenDestinationSaved" xml:space="preserve">
+    <value>Assigned automatically when the destination is saved</value>
+  </data>
+  <data name="DestinationDeleteBlocked" xml:space="preserve">
+    <value>The destination cannot be deleted because trips to it still exist.</value>
+  </data>
+  <data name="DestinationFallbackName" xml:space="preserve">
+    <value>Destination {0}</value>
+  </data>
+  <data name="NewReservation" xml:space="preserve">
+    <value>New reservation</value>
+  </data>
+  <data name="EditReservation" xml:space="preserve">
+    <value>Edit reservation</value>
+  </data>
+  <data name="DeleteReservation" xml:space="preserve">
+    <value>Delete reservation</value>
+  </data>
+  <data name="DeleteReservationQuestion" xml:space="preserve">
+    <value>Delete reservation?</value>
+  </data>
+  <data name="SearchReservation" xml:space="preserve">
+    <value>Search reservation</value>
+  </data>
+  <data name="SearchReservationPlaceholder" xml:space="preserve">
+    <value>Search title or boat</value>
+  </data>
+  <data name="NoReservationsFound" xml:space="preserve">
+    <value>No reservations found.</value>
+  </data>
+  <data name="AssignedWhenReservationSaved" xml:space="preserve">
+    <value>Assigned automatically when the reservation is saved</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="DurationDaysHours" xml:space="preserve">
+    <value>{0} days {1} h</value>
+  </data>
+  <data name="DurationHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="ReservationTitlePlaceholder" xml:space="preserve">
+    <value>e.g. Club trip to Hvidovre</value>
+  </data>
+  <data name="ReservationFallbackName" xml:space="preserve">
+    <value>Reservation {0}</value>
+  </data>
+  <data name="MedlemsStatus_Ukendt" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="MedlemsStatus_Medlem" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="MedlemsStatus_Udmeldt" xml:space="preserve">
+    <value>Resigned</value>
+  </data>
+  <data name="MedlemsStatus_Passiv" xml:space="preserve">
+    <value>Passive</value>
+  </data>
+  <data name="PrivatlivsNiveau_VisAlt" xml:space="preserve">
+    <value>Show everything</value>
+  </data>
+  <data name="PrivatlivsNiveau_SkjulAlt" xml:space="preserve">
+    <value>Hide everything</value>
+  </data>
+  <data name="PrivatlivsNiveau_SkjulPersonData" xml:space="preserve">
+    <value>Hide personal data</value>
+  </data>
+  <data name="BaadTilstand_Ukendt" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="BaadTilstand_Funktionsdygtig" xml:space="preserve">
+    <value>Operational</value>
+  </data>
+  <data name="BaadTilstand_Skadet" xml:space="preserve">
+    <value>Damaged</value>
+  </data>
+  <data name="BaadTilstand_Ubrugbar" xml:space="preserve">
+    <value>Unusable</value>
+  </data>
+  <data name="BaadTilstand_Afskaffet" xml:space="preserve">
+    <value>Retired</value>
+  </data>
+  <data name="ChooseBoat" xml:space="preserve">
+    <value>Choose boat</value>
+  </data>
+  <data name="ChooseCrew" xml:space="preserve">
+    <value>Choose crew</value>
+  </data>
+  <data name="ChooseDestination" xml:space="preserve">
+    <value>Choose destination</value>
+  </data>
+  <data name="ChooseStartTime" xml:space="preserve">
+    <value>Choose start time</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchOrEnter" xml:space="preserve">
+    <value>Search or enter</value>
+  </data>
+  <data name="StartTrip" xml:space="preserve">
+    <value>Start trip</value>
+  </data>
+  <data name="Js_LoadingBoats" xml:space="preserve">
+    <value>Loading boat data</value>
+  </data>
+  <data name="Js_LoadingBoatCategories" xml:space="preserve">
+    <value>Loading boat category data</value>
+  </data>
+  <data name="Js_LoadingDestinations" xml:space="preserve">
+    <value>Loading destination data</value>
+  </data>
+  <data name="Js_LoadingMembers" xml:space="preserve">
+    <value>Loading member data</value>
+  </data>
+  <data name="Js_SystemCheck" xml:space="preserve">
+    <value>Checking the system</value>
+  </data>
+  <data name="Js_NewTrip" xml:space="preserve">
+    <value>New trip</value>
+  </data>
+  <data name="Js_BackToList" xml:space="preserve">
+    <value>Back to the list</value>
+  </data>
+  <data name="Js_Rower" xml:space="preserve">
+    <value>Rower</value>
+  </data>
+  <data name="Js_Coxswain" xml:space="preserve">
+    <value>Coxswain</value>
+  </data>
+  <data name="Js_LoadFailedTitle" xml:space="preserve">
+    <value>NO, NO, NO!</value>
+  </data>
+  <data name="Js_LoadFailed" xml:space="preserve">
+    <value>Something went wrong while loading data. Go for a row and try again afterwards.</value>
+  </data>
+  <data name="Js_DestinationsFailedTitle" xml:space="preserve">
+    <value>DAMN!</value>
+  </data>
+  <data name="Js_DestinationsFailed" xml:space="preserve">
+    <value>The list of destinations could not be loaded from the server. Go for a row and try again afterwards.</value>
+  </data>
+  <data name="Js_MembersFailedTitle" xml:space="preserve">
+    <value>ARGHH!</value>
+  </data>
+  <data name="Js_MembersFailed" xml:space="preserve">
+    <value>The list of members could not be loaded from the server. Go for a row and try again afterwards.</value>
+  </data>
+  <data name="Js_BoatCategoriesFailedTitle" xml:space="preserve">
+    <value>F#¤*!</value>
+  </data>
+  <data name="Js_BoatCategoriesFailed" xml:space="preserve">
+    <value>The list of boat categories could not be loaded from the server. Go for a row and try again afterwards.</value>
+  </data>
+  <data name="Js_BoatsFailedTitle" xml:space="preserve">
+    <value>DAMN!</value>
+  </data>
+  <data name="Js_BoatsFailed" xml:space="preserve">
+    <value>The list of boats could not be loaded from the server. Go for a row and try again afterwards.</value>
+  </data>
+  <data name="Js_SomethingWentWrong" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Js_SocketFailed" xml:space="preserve">
+    <value>The socket connection cannot be established. Maybe the internet connection dropped again.</value>
+  </data>
+  <data name="Js_SendFailed" xml:space="preserve">
+    <value>The data cannot be sent. Maybe the internet connection dropped again.</value>
+  </data>
+  <data name="Js_NoParticipantsTitle" xml:space="preserve">
+    <value>No participants</value>
+  </data>
+  <data name="Js_NoParticipants" xml:space="preserve">
+    <value>The trip cannot be created because no participants were chosen. Go back and add participants (at the top). You probably double-clicked the boat.</value>
+  </data>
+  <data name="Js_ZeroKmTitle" xml:space="preserve">
+    <value>0 km?</value>
+  </data>
+  <data name="Js_ZeroKm" xml:space="preserve">
+    <value>If you did not row any kilometres, click the cross instead of deleting the trip.</value>
+  </data>
+  <data name="Js_LongTripTitle" xml:space="preserve">
+    <value>{0} km!</value>
+  </data>
+  <data name="Js_LongTrip" xml:space="preserve">
+    <value>Is that right? Did you really row that far?</value>
+  </data>
+  <data name="Js_YesSure" xml:space="preserve">
+    <value>YES, SURE</value>
+  </data>
+  <data name="Js_OopsNo" xml:space="preserve">
+    <value>OOPS, NO</value>
+  </data>
+  <data name="Js_Save" xml:space="preserve">
+    <value>SAVE</value>
+  </data>
+  <data name="Js_Cancel" xml:space="preserve">
+    <value>CANCEL</value>
+  </data>
+  <data name="Js_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Js_DamagedBoat" xml:space="preserve">
+    <value>Damaged boat</value>
+  </data>
+  <data name="Js_DamageDetails" xml:space="preserve">
+    <value>Enter details about the damage</value>
+  </data>
+  <data name="Js_BoatDefect" xml:space="preserve">
+    <value>{0} is out of order</value>
+  </data>
+  <data name="Js_BoatReserved" xml:space="preserve">
+    <value>{0} is reserved</value>
+  </data>
+  <data name="Js_ReservationPeriod" xml:space="preserve">
+    <value>The reservation starts {0} and ends {1}</value>
+  </data>
+  <data name="Js_PleaseNote" xml:space="preserve">
+    <value>Please note</value>
+  </data>
+  <data name="Js_Boat" xml:space="preserve">
+    <value>Boat</value>
+  </data>
+  <data name="Js_State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Js_DamagedUsable" xml:space="preserve">
+    <value>Damaged, but usable</value>
+  </data>
+  <data name="Js_Unusable" xml:space="preserve">
+    <value>Unusable</value>
+  </data>
+  <data name="Js_MessageToOthers" xml:space="preserve">
+    <value>Message to other users</value>
+  </data>
+  <data name="Js_DamageDescription" xml:space="preserve">
+    <value>Description of the damage</value>
+  </data>
+  <data name="Js_ReportedBy" xml:space="preserve">
+    <value>Reported by</value>
+  </data>
+  <data name="Js_At" xml:space="preserve">
+    <value>at</value>
+  </data>
+  <data name="ImportTitle" xml:space="preserve">
+    <value>Import members</value>
+  </data>
+  <data name="ImportSource" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="ImportLastRun" xml:space="preserve">
+    <value>Last import</value>
+  </data>
+  <data name="ImportNever" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="ImportNotConfigured" xml:space="preserve">
+    <value>No member system is configured. Set Import:Source in appsettings.json.</value>
+  </data>
+  <data name="ImportIntro" xml:space="preserve">
+    <value>Fetches the member list from {0} and shows what would change. Nothing is written until you confirm.</value>
+  </data>
+  <data name="ImportChooseFile" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="ImportShowChanges" xml:space="preserve">
+    <value>Show changes</value>
+  </data>
+  <data name="ImportNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="ImportChanged" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="ImportResigned" xml:space="preserve">
+    <value>Resigned</value>
+  </data>
+  <data name="ImportUnchanged" xml:space="preserve">
+    <value>Unchanged</value>
+  </data>
+  <data name="ImportSkipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="ImportWarnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="ImportChanges" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="ImportReason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="ImportFetchedAt" xml:space="preserve">
+    <value>Fetched {0}</value>
+  </data>
+  <data name="ImportIncludeRow" xml:space="preserve">
+    <value>Include {0}</value>
+  </data>
+  <data name="ImportNothingToDo" xml:space="preserve">
+    <value>Everything is up to date.</value>
+  </data>
+  <data name="ImportExpired" xml:space="preserve">
+    <value>The preview has expired. Fetch the changes again.</value>
+  </data>
+  <data name="ImportRunning" xml:space="preserve">
+    <value>An import is already running. Try again in a moment.</value>
+  </data>
+  <data name="ImportDone" xml:space="preserve">
+    <value>Import finished</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Import failed</value>
+  </data>
+  <data name="ImportFetchFailed" xml:space="preserve">
+    <value>Could not fetch members from {0}: {1}</value>
+  </data>
+  <data name="ImportCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="ImportUpdated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="ImportPermissionsAdded" xml:space="preserve">
+    <value>Permissions added</value>
+  </data>
+  <data name="ImportPermissionsRemoved" xml:space="preserve">
+    <value>Permissions removed</value>
+  </data>
+  <data name="ImportErrors" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="ImportReason_Protected" xml:space="preserve">
+    <value>Protected member number</value>
+  </data>
+  <data name="ImportReason_MissingExternalId" xml:space="preserve">
+    <value>No id in the source</value>
+  </data>
+  <data name="ImportReason_DuplicateExternalId" xml:space="preserve">
+    <value>Same id more than once in the source</value>
+  </data>
+  <data name="ImportReason_DuplicateMemberNumber" xml:space="preserve">
+    <value>Same member number more than once in the source</value>
+  </data>
+  <data name="ImportReason_AlreadyResigned" xml:space="preserve">
+    <value>Not a member any more; nothing to create</value>
+  </data>
+  <data name="ImportReason_FornavnMangler" xml:space="preserve">
+    <value>First name missing</value>
+  </data>
+  <data name="ImportReason_EfternavnMangler" xml:space="preserve">
+    <value>Last name missing</value>
+  </data>
+  <data name="ImportReason_FornavnForLang" xml:space="preserve">
+    <value>First name too long</value>
+  </data>
+  <data name="ImportReason_EfternavnForLang" xml:space="preserve">
+    <value>Last name too long</value>
+  </data>
+  <data name="ImportReason_MailForLang" xml:space="preserve">
+    <value>Mail too long</value>
+  </data>
+  <data name="ImportReason_EPPLicensNummerForLang" xml:space="preserve">
+    <value>EPP licence number too long</value>
+  </data>
+  <data name="ExternalSource" xml:space="preserve">
+    <value>Imported from</value>
+  </data>
+  <data name="ExternalId" xml:space="preserve">
+    <value>External id</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="Auth_LoginIntro" xml:space="preserve">
+    <value>The administration of the log book requires a login.</value>
+  </data>
+  <data name="Auth_Username" xml:space="preserve">
+    <value>Username, e-mail or member number</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Auth_LoginButton" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="Auth_LoginFailed" xml:space="preserve">
+    <value>The username or password is wrong.</value>
+  </data>
+  <data name="Auth_LockedOut" xml:space="preserve">
+    <value>The account is temporarily locked after too many attempts. Try again in a little while.</value>
+  </data>
+  <data name="Auth_LoginWith" xml:space="preserve">
+    <value>Log in with {0}</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve">
+    <value>Forgot password</value>
+  </data>
+  <data name="Auth_ForgotPasswordIntro" xml:space="preserve">
+    <value>Enter your e-mail address and we will send you a link to choose a new password.</value>
+  </data>
+  <data name="Auth_SendResetLink" xml:space="preserve">
+    <value>Send link</value>
+  </data>
+  <data name="Auth_ResetMailSent" xml:space="preserve">
+    <value>If the address belongs to an administrator, a link has been sent to it.</value>
+  </data>
+  <data name="Auth_ResetMailUnavailable" xml:space="preserve">
+    <value>Resetting by e-mail is not set up yet. Ask an administrator for a new password.</value>
+  </data>
+  <data name="Auth_ResetMailSubject" xml:space="preserve">
+    <value>New password for the log book</value>
+  </data>
+  <data name="Auth_ResetMailBody" xml:space="preserve">
+    <value>&lt;p&gt;Follow the link to choose a new password for the log book: &lt;a href="{0}"&gt;{0}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;The link works for {1} hours.&lt;/p&gt;</value>
+  </data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Auth_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Auth_RepeatPassword" xml:space="preserve">
+    <value>Repeat password</value>
+  </data>
+  <data name="Auth_PasswordsDiffer" xml:space="preserve">
+    <value>The two passwords are not the same.</value>
+  </data>
+  <data name="Auth_ResetLinkInvalid" xml:space="preserve">
+    <value>The link is invalid or has expired.</value>
+  </data>
+  <data name="Auth_PasswordChanged" xml:space="preserve">
+    <value>The password has been changed. Log in with the new password.</value>
+  </data>
+  <data name="Auth_SetPassword" xml:space="preserve">
+    <value>Save password</value>
+  </data>
+  <data name="Auth_Logout" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="Auth_LogoutQuestion" xml:space="preserve">
+    <value>Do you want to log out?</value>
+  </data>
+  <data name="Auth_BackToLogin" xml:space="preserve">
+    <value>Back to login</value>
+  </data>
+  <data name="Auth_SignedInAs" xml:space="preserve">
+    <value>Logged in as</value>
+  </data>
+  <data name="Auth_AccessDeniedIntro" xml:space="preserve">
+    <value>You are logged in but do not have access to the administration.</value>
+  </data>
+  <data name="Auth_AccessDeniedAnonymous" xml:space="preserve">
+    <value>This page requires an administrator login.</value>
+  </data>
+  <data name="Auth_AccessDeniedEmail" xml:space="preserve">
+    <value>The login with {0} was rejected: no member has that e-mail address, or the member is not an administrator. Ask an administrator to check the member's e-mail.</value>
+  </data>
+  <data name="Auth_AccessDeniedOidc" xml:space="preserve">
+    <value>The login could not be matched to a member. Ask an administrator.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>The password must be at least {0} characters.</value>
+  </data>
+  <data name="PasswordContainsName" xml:space="preserve">
+    <value>The password must not contain the name, the username or the club's name.</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>At least {0} characters.</value>
+  </data>
+  <data name="NoPasswordHint" xml:space="preserve">
+    <value>The member has no password.</value>
+  </data>
+  <data name="ClearPassword" xml:space="preserve">
+    <value>Remove the password</value>
+  </data>
+  <data name="Admins_Title" xml:space="preserve">
+    <value>Administrators</value>
+  </data>
+  <data name="Admins_Intro" xml:space="preserve">
+    <value>Administrators may use everything in the administration. SuperAdmin is set in the configuration (Auth:SuperAdmins) and cannot be changed here; Admin is granted and revoked below and is recorded in the site log.</value>
+  </data>
+  <data name="Admins_Grant" xml:space="preserve">
+    <value>Grant access</value>
+  </data>
+  <data name="Admins_Revoke" xml:space="preserve">
+    <value>Remove access</value>
+  </data>
+  <data name="Admins_ChooseMember" xml:space="preserve">
+    <value>Choose a member</value>
+  </data>
+  <data name="Admins_GrantedAt" xml:space="preserve">
+    <value>Granted</value>
+  </data>
+  <data name="Admins_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Admins_FromConfiguration" xml:space="preserve">
+    <value>configuration</value>
+  </data>
+  <data name="Admins_Redundant" xml:space="preserve">
+    <value>Also has an Admin row, which is ignored.</value>
+  </data>
+  <data name="Admins_MissingMember" xml:space="preserve">
+    <value>The member does not exist.</value>
+  </data>
+  <data name="Admins_AlreadyAdmin" xml:space="preserve">
+    <value>The member is already an administrator.</value>
+  </data>
+  <data name="Admins_CannotRevokeSelf" xml:space="preserve">
+    <value>You cannot remove your own access.</value>
+  </data>
+  <data name="Admins_None" xml:space="preserve">
+    <value>No administrators.</value>
+  </data>
+  <data name="Admins_NoSuperAdmins" xml:space="preserve">
+    <value>No SuperAdmin is configured (Auth:SuperAdmins). Add the operator's member number to appsettings.json.</value>
+  </data>
+  <data name="Admins_Granted" xml:space="preserve">
+    <value>The member is now an administrator.</value>
+  </data>
+  <data name="Admins_Revoked" xml:space="preserve">
+    <value>The administrator access has been removed.</value>
+  </data>
+  <data name="AdminRole_Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="AdminRole_SuperAdmin" xml:space="preserve">
+    <value>SuperAdmin</value>
+  </data>
+  <data name="SystemLog_Title" xml:space="preserve">
+    <value>Site log</value>
+  </data>
+  <data name="SystemLog_Search" xml:space="preserve">
+    <value>Search the log</value>
+  </data>
+  <data name="SystemLog_SearchPlaceholder" xml:space="preserve">
+    <value>Text, class or member no.</value>
+  </data>
+  <data name="SystemLog_Event" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="SystemLog_AllEvents" xml:space="preserve">
+    <value>All events</value>
+  </data>
+  <data name="SystemLog_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="SystemLog_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="SystemLog_Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="SystemLog_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="LogLevel_Trace" xml:space="preserve">
+    <value>Trace</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="LogLevel_Critical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="SystemLog_None" xml:space="preserve">
+    <value>No log entries found.</value>
+  </data>
+  <data name="LogStatusKoder_UnKnown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="LogStatusKoder_ForkertPWUSR" xml:space="preserve">
+    <value>Wrong user name or password</value>
+  </data>
+  <data name="LogStatusKoder_Udmeldt" xml:space="preserve">
+    <value>Member resigned</value>
+  </data>
+  <data name="LogStatusKoder_PWMail" xml:space="preserve">
+    <value>Password mail sent</value>
+  </data>
+  <data name="LogStatusKoder_PWManglendeMail" xml:space="preserve">
+    <value>Password mail: no e-mail</value>
+  </data>
+  <data name="LogStatusKoder_PWDupletMail" xml:space="preserve">
+    <value>Password mail: duplicate e-mail</value>
+  </data>
+  <data name="LogStatusKoder_NytMedlem" xml:space="preserve">
+    <value>New member</value>
+  </data>
+  <data name="LogStatusKoder_StatusSkift" xml:space="preserve">
+    <value>Status changed</value>
+  </data>
+  <data name="LogStatusKoder_NytBillede" xml:space="preserve">
+    <value>New picture</value>
+  </data>
+  <data name="LogStatusKoder_DataRedigeret" xml:space="preserve">
+    <value>Data edited</value>
+  </data>
+  <data name="LogStatusKoder_OptagelsesAnsogning" xml:space="preserve">
+    <value>Membership application</value>
+  </data>
+  <data name="LogStatusKoder_Indmeldelse" xml:space="preserve">
+    <value>Enrolment</value>
+  </data>
+  <data name="LogStatusKoder_StatusMail" xml:space="preserve">
+    <value>Status mail</value>
+  </data>
+  <data name="LogStatusKoder_NyhedsbrevSendt" xml:space="preserve">
+    <value>Newsletter sent</value>
+  </data>
+  <data name="LogStatusKoder_EksternMailSendt" xml:space="preserve">
+    <value>External mail sent</value>
+  </data>
+  <data name="LogStatusKoder_EventOprettet" xml:space="preserve">
+    <value>Event created</value>
+  </data>
+  <data name="LogStatusKoder_EventRedigeret" xml:space="preserve">
+    <value>Event edited</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingOprettet" xml:space="preserve">
+    <value>Sauna booking created</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingRedigeret" xml:space="preserve">
+    <value>Sauna booking edited</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingSlettet" xml:space="preserve">
+    <value>Sauna booking deleted</value>
+  </data>
+  <data name="LogStatusKoder_NyKommentar" xml:space="preserve">
+    <value>New comment</value>
+  </data>
+  <data name="LogStatusKoder_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="LogStatusKoder_NyFil" xml:space="preserve">
+    <value>New file</value>
+  </data>
+  <data name="LogStatusKoder_FilHentet" xml:space="preserve">
+    <value>File downloaded</value>
+  </data>
+  <data name="LogStatusKoder_FilHentningFejlede" xml:space="preserve">
+    <value>File download failed</value>
+  </data>
+  <data name="LogStatusKoder_FilSlettet" xml:space="preserve">
+    <value>File deleted</value>
+  </data>
+  <data name="LogStatusKoder_NyMappe" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="LogStatusKoder_MappeSlettet" xml:space="preserve">
+    <value>Folder deleted</value>
+  </data>
+  <data name="LogStatusKoder_PasswordReset" xml:space="preserve">
+    <value>Password reset</value>
+  </data>
+  <data name="LogStatusKoder_FacebookLogin" xml:space="preserve">
+    <value>Facebook login</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportStartet" xml:space="preserve">
+    <value>Member import started</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportAfsluttet" xml:space="preserve">
+    <value>Member import finished</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportFejlede" xml:space="preserve">
+    <value>Member import failed</value>
+  </data>
+  <data name="LogStatusKoder_LoginSucceeded" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LogStatusKoder_LoginFailed" xml:space="preserve">
+    <value>Login failed</value>
+  </data>
+  <data name="LogStatusKoder_LoginRejected" xml:space="preserve">
+    <value>Login rejected</value>
+  </data>
+  <data name="LogStatusKoder_LoginLockedOut" xml:space="preserve">
+    <value>Locked out</value>
+  </data>
+  <data name="LogStatusKoder_Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="LogStatusKoder_AdminChanged" xml:space="preserve">
+    <value>Administrators changed</value>
+  </data>
+  <data name="BoatCategories" xml:space="preserve">
+    <value>Boat categories</value>
+  </data>
+  <data name="NewBoatCategory" xml:space="preserve">
+    <value>New boat category</value>
+  </data>
+  <data name="EditBoatCategory" xml:space="preserve">
+    <value>Edit boat category</value>
+  </data>
+  <data name="DeleteBoatCategory" xml:space="preserve">
+    <value>Delete boat category</value>
+  </data>
+  <data name="DeleteBoatCategoryQuestion" xml:space="preserve">
+    <value>Delete boat category?</value>
+  </data>
+  <data name="SearchBoatCategory" xml:space="preserve">
+    <value>Search boat category</value>
+  </data>
+  <data name="SearchBoatCategoryPlaceholder" xml:space="preserve">
+    <value>Search title</value>
+  </data>
+  <data name="NoBoatCategoriesFound" xml:space="preserve">
+    <value>No boat categories found.</value>
+  </data>
+  <data name="BoatTypesInCategory" xml:space="preserve">
+    <value>{0} boat types</value>
+  </data>
+  <data name="BoatCategoryDeleteBlocked" xml:space="preserve">
+    <value>The boat category cannot be deleted because boat types still belong to it.</value>
+  </data>
+</root>

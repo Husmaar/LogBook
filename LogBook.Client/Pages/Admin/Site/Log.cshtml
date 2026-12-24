@@ -1,0 +1,68 @@
+@page
+@using LogBook.Core.Enums
+@model LogBook.Client.Pages.Admin.Site.LogModel
+@{
+    ViewData["Title"] = L["SystemLog_Title"];
+}
+<div class="titlebar">
+    <h1>@L["SystemLog_Title"]</h1>
+    <form method="get" class="log-filter" role="search">
+        <div class="search">
+            <partial name="_Icon" model="@("search")" />
+            <label for="q" class="visually-hidden">@L["SystemLog_Search"]</label>
+            <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SystemLog_SearchPlaceholder"]">
+        </div>
+        <label for="code" class="visually-hidden">@L["SystemLog_Event"]</label>
+        <select id="code" name="code" class="log-filter__code">
+            <option value="">@L["SystemLog_AllEvents"]</option>
+            @foreach (var o in Model.CodeOptions)
+            {
+                <option value="@o.Value" selected="@(Model.Code is { } c && ((int)c).ToString() == o.Value)">@o.Text</option>
+            }
+        </select>
+        <button type="submit" class="btn btn--outline btn--sm">@L["SystemLog_Filter"]</button>
+    </form>
+</div>
+
+<div class="list-wrap" style="--cols: 130px 96px minmax(0, 1fr) 80px minmax(0, 2fr)">
+    <div class="list-head">
+        <div>@L["SystemLog_Time"]</div>
+        <div>@L["SystemLog_Level"]</div>
+        <div>@L["SystemLog_Event"]</div>
+        <div>@L["Member"]</div>
+        <div>@L["SystemLog_Message"]</div>
+    </div>
+    <div class="list">
+        @foreach (var e in Model.Entries.Items)
+        {
+            <div class="row">
+                <div class="row__wrap">@Fmt.DateTime(e.CreatedAt)</div>
+                <div class="row__wrap">@EnumText.Name(L, e.Level)</div>
+                <div class="row__wrap log-message">@Model.EventText(e)</div>
+                <div class="row__wrap">
+                    @if (e.MemberNumber is > 0)
+                    {
+                        <a asp-page="/Admin/Members/Edit" asp-route-id="@e.MemberNumber" class="row__link">@e.MemberNumber</a>
+                    }
+                    else
+                    {
+                        @Fmt.Dash
+                    }
+                </div>
+                <div class="row__wrap log-message">
+                    @e.Message
+                    @if (LogBook.Client.Pages.Admin.Site.LogModel.ExceptionType(e) is { } exceptionType)
+                    {
+                        <div class="hint">@exceptionType</div>
+                    }
+                </div>
+            </div>
+        }
+        @if (Model.Entries.Total == 0)
+        {
+            <div class="empty">@L["SystemLog_None"]</div>
+        }
+    </div>
+</div>
+
+<partial name="_Pager" model="Model.Entries" />

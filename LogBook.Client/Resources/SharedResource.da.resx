@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdminTitle" xml:space="preserve">
+    <value>LogBook administration</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Logbook" xml:space="preserve">
+    <value>LogBook</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Adgang nægtet</value>
+  </data>
+  <data name="Boats" xml:space="preserve">
+    <value>Bådliste</value>
+  </data>
+  <data name="BoatTypes" xml:space="preserve">
+    <value>Bådtyper</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Medlemmer</value>
+  </data>
+  <data name="Destinations" xml:space="preserve">
+    <value>Destinationer</value>
+  </data>
+  <data name="Reservations" xml:space="preserve">
+    <value>Reservationer</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Slet</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="DetailsLoadFailed" xml:space="preserve">
+    <value>Detaljerne kunne ikke hentes. Prøv igen.</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>Vis detaljer</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Handling</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Beskrivelse</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Kommentar</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Besked</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Rækkefølge</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>Tilstand</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Slut</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Starttidspunkt</value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value>Sluttidspunkt</value>
+  </data>
+  <data name="Boat" xml:space="preserve">
+    <value>Båd</value>
+  </data>
+  <data name="BoatType" xml:space="preserve">
+    <value>Bådtype</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Sværhedsgrad</value>
+  </data>
+  <data name="Difficulties" xml:space="preserve">
+    <value>Sværhedsgrader</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Ejer</value>
+  </data>
+  <data name="Distance" xml:space="preserve">
+    <value>Afstand</value>
+  </data>
+  <data name="DistanceKm" xml:space="preserve">
+    <value>Afstand (km)</value>
+  </data>
+  <data name="Trips" xml:space="preserve">
+    <value>Ture</value>
+  </data>
+  <data name="Pager_Showing" xml:space="preserve">
+    <value>Viser {0}–{1} af {2}</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Forrige</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Næste</value>
+  </data>
+  <data name="SelectPlaceholder" xml:space="preserve">
+    <value>– vælg –</value>
+  </data>
+  <data name="NonePlaceholder" xml:space="preserve">
+    <value>– ingen –</value>
+  </data>
+  <data name="AboutToDelete" xml:space="preserve">
+    <value>Du er ved at slette</value>
+  </data>
+  <data name="CannotBeUndone" xml:space="preserve">
+    <value>Handlingen kan ikke fortrydes.</value>
+  </data>
+  <data name="YesDelete" xml:space="preserve">
+    <value>Ja, slet</value>
+  </data>
+  <data name="DeleteBlocked" xml:space="preserve">
+    <value>Posten kan ikke slettes, fordi andre data stadig henviser til den.</value>
+  </data>
+  <data name="FieldRequired" xml:space="preserve">
+    <value>{0} skal udfyldes.</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>Højst {0} tegn.</value>
+  </data>
+  <data name="ChooseBoatType" xml:space="preserve">
+    <value>Vælg en bådtype.</value>
+  </data>
+  <data name="ChooseDifficulty" xml:space="preserve">
+    <value>Vælg en sværhedsgrad.</value>
+  </data>
+  <data name="ChooseOwner" xml:space="preserve">
+    <value>Vælg en ejer.</value>
+  </data>
+  <data name="ChooseBoatValidation" xml:space="preserve">
+    <value>Vælg en båd.</value>
+  </data>
+  <data name="MaxWeightGreaterThanMin" xml:space="preserve">
+    <value>Maks. vægt skal være større end min. vægt.</value>
+  </data>
+  <data name="DistanceNotNegative" xml:space="preserve">
+    <value>Afstand kan ikke være negativ.</value>
+  </data>
+  <data name="EndAfterStart" xml:space="preserve">
+    <value>Slut skal være efter start.</value>
+  </data>
+  <data name="Binding_AttemptedValueIsInvalid" xml:space="preserve">
+    <value>Værdien '{0}' er ikke gyldig for {1}.</value>
+  </data>
+  <data name="Binding_ValueIsInvalid" xml:space="preserve">
+    <value>Værdien '{0}' er ikke gyldig.</value>
+  </data>
+  <data name="Binding_UnknownValueIsInvalid" xml:space="preserve">
+    <value>Den angivne værdi er ikke gyldig for {0}.</value>
+  </data>
+  <data name="Binding_NonPropertyUnknownValueIsInvalid" xml:space="preserve">
+    <value>Den angivne værdi er ikke gyldig.</value>
+  </data>
+  <data name="Binding_ValueMustBeANumber" xml:space="preserve">
+    <value>Feltet {0} skal være et tal.</value>
+  </data>
+  <data name="Binding_NonPropertyValueMustBeANumber" xml:space="preserve">
+    <value>Feltet skal være et tal.</value>
+  </data>
+  <data name="Binding_ValueMustNotBeNull" xml:space="preserve">
+    <value>Der skal angives en værdi for '{0}'.</value>
+  </data>
+  <data name="Binding_MissingBindRequiredValue" xml:space="preserve">
+    <value>Der blev ikke angivet en værdi for '{0}'.</value>
+  </data>
+  <data name="Binding_MissingKeyOrValue" xml:space="preserve">
+    <value>Der skal angives en værdi.</value>
+  </data>
+  <data name="Binding_MissingRequestBodyRequiredValue" xml:space="preserve">
+    <value>Forespørgslen skal have et indhold.</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Medlem</value>
+  </data>
+  <data name="NewMember" xml:space="preserve">
+    <value>Nyt medlem</value>
+  </data>
+  <data name="EditMember" xml:space="preserve">
+    <value>Rediger medlem</value>
+  </data>
+  <data name="DeleteMember" xml:space="preserve">
+    <value>Slet medlem</value>
+  </data>
+  <data name="DeleteMemberQuestion" xml:space="preserve">
+    <value>Slet medlem?</value>
+  </data>
+  <data name="SearchMember" xml:space="preserve">
+    <value>Søg medlem</value>
+  </data>
+  <data name="SearchMemberPlaceholder" xml:space="preserve">
+    <value>Søg navn, mail eller medlemsnr</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importér</value>
+  </data>
+  <data name="MemberNumber" xml:space="preserve">
+    <value>Medlemsnr</value>
+  </data>
+  <data name="Mail" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="MailPlaceholder" xml:space="preserve">
+    <value>navn@eksempel.dk</value>
+  </data>
+  <data name="NoMembersFound" xml:space="preserve">
+    <value>Ingen medlemmer fundet.</value>
+  </data>
+  <data name="AssignedNextFreeNumber" xml:space="preserve">
+    <value>Tildeles automatisk – næste ledige nummer</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Kodeord</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Nyt kodeord</value>
+  </data>
+  <data name="KeepPasswordHint" xml:space="preserve">
+    <value>Lad feltet stå tomt for at beholde det nuværende kodeord</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="LastModified" xml:space="preserve">
+    <value>Sidst ændret</value>
+  </data>
+  <data name="MemberSince" xml:space="preserve">
+    <value>Medlem siden</value>
+  </data>
+  <data name="TripsInLogbook" xml:space="preserve">
+    <value>{0} ture i LogBook</value>
+  </data>
+  <data name="EppLicenseNumber" xml:space="preserve">
+    <value>EPP-licensnummer</value>
+  </data>
+  <data name="EppLicensePlaceholder" xml:space="preserve">
+    <value>fx EPP-2-04418</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Fornavn</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Efternavn</value>
+  </data>
+  <data name="Birthday" xml:space="preserve">
+    <value>Fødselsdag</value>
+  </data>
+  <data name="PrivacyLevel" xml:space="preserve">
+    <value>Privatlivsniveau</value>
+  </data>
+  <data name="MailReceptionLevel" xml:space="preserve">
+    <value>Mailmodtagelse</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="MemberCommentPlaceholder" xml:space="preserve">
+    <value>Interne noter om medlemmet</value>
+  </data>
+  <data name="YearsOld" xml:space="preserve">
+    <value>{0} år</value>
+  </data>
+  <data name="OwnerOfBoats" xml:space="preserve">
+    <value>Ejer af både</value>
+  </data>
+  <data name="MemberDeleteBlocked" xml:space="preserve">
+    <value>Medlemmet kan ikke slettes, fordi der stadig findes ture, tilladelser eller både knyttet til det.</value>
+  </data>
+  <data name="NewBoat" xml:space="preserve">
+    <value>Ny båd</value>
+  </data>
+  <data name="EditBoat" xml:space="preserve">
+    <value>Rediger båd</value>
+  </data>
+  <data name="DeleteBoat" xml:space="preserve">
+    <value>Slet båd</value>
+  </data>
+  <data name="DeleteBoatQuestion" xml:space="preserve">
+    <value>Slet båd?</value>
+  </data>
+  <data name="SearchBoat" xml:space="preserve">
+    <value>Søg båd</value>
+  </data>
+  <data name="SearchBoatPlaceholder" xml:space="preserve">
+    <value>Søg navn, bådtype eller placering</value>
+  </data>
+  <data name="NoBoatsFound" xml:space="preserve">
+    <value>Ingen både fundet.</value>
+  </data>
+  <data name="AssignedWhenBoatSaved" xml:space="preserve">
+    <value>Tildeles automatisk når båden gemmes</value>
+  </data>
+  <data name="Persons" xml:space="preserve">
+    <value>Antal personer</value>
+  </data>
+  <data name="Coxswain" xml:space="preserve">
+    <value>Styrmand</value>
+  </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Rettighed</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Placering</value>
+  </data>
+  <data name="Length" xml:space="preserve">
+    <value>Længde</value>
+  </data>
+  <data name="LengthM" xml:space="preserve">
+    <value>Længde (m)</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Vægt</value>
+  </data>
+  <data name="MinWeightKg" xml:space="preserve">
+    <value>Min. vægt (kg)</value>
+  </data>
+  <data name="MaxWeightKg" xml:space="preserve">
+    <value>Maks. vægt (kg)</value>
+  </data>
+  <data name="AcquisitionYear" xml:space="preserve">
+    <value>Anskaffelsesår</value>
+  </data>
+  <data name="Lifetime" xml:space="preserve">
+    <value>Levetid</value>
+  </data>
+  <data name="LifetimeYears" xml:space="preserve">
+    <value>Levetid (år)</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Pris</value>
+  </data>
+  <data name="PriceCurrency" xml:space="preserve">
+    <value>Pris (kr.)</value>
+  </data>
+  <data name="CurrencySuffix" xml:space="preserve">
+    <value>kr.</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>Leverandør</value>
+  </data>
+  <data name="Manufacturer" xml:space="preserve">
+    <value>Producent</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="BoatMessagePlaceholder" xml:space="preserve">
+    <value>Kort besked som vises i LogBook</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="BoatDeleteBlocked" xml:space="preserve">
+    <value>Båden kan ikke slettes, fordi der stadig findes ture eller reservationer knyttet til den.</value>
+  </data>
+  <data name="BoatFallbackName" xml:space="preserve">
+    <value>Båd {0}</value>
+  </data>
+  <data name="NewBoatType" xml:space="preserve">
+    <value>Ny bådtype</value>
+  </data>
+  <data name="EditBoatType" xml:space="preserve">
+    <value>Rediger bådtype</value>
+  </data>
+  <data name="DeleteBoatType" xml:space="preserve">
+    <value>Slet bådtype</value>
+  </data>
+  <data name="DeleteBoatTypeQuestion" xml:space="preserve">
+    <value>Slet bådtype?</value>
+  </data>
+  <data name="SearchBoatType" xml:space="preserve">
+    <value>Søg bådtype</value>
+  </data>
+  <data name="SearchBoatTypePlaceholder" xml:space="preserve">
+    <value>Søg titel eller kategori</value>
+  </data>
+  <data name="NoBoatTypesFound" xml:space="preserve">
+    <value>Ingen bådtyper fundet.</value>
+  </data>
+  <data name="BoatsOfThisType" xml:space="preserve">
+    <value>{0} både af denne type</value>
+  </data>
+  <data name="BoatTypeDeleteBlocked" xml:space="preserve">
+    <value>Bådtypen kan ikke slettes, fordi der stadig findes både eller sværhedsgrader knyttet til den.</value>
+  </data>
+  <data name="BoatTypeFallbackName" xml:space="preserve">
+    <value>Bådtype {0}</value>
+  </data>
+  <data name="CategoryFallbackName" xml:space="preserve">
+    <value>Kategori {0}</value>
+  </data>
+  <data name="DifficultyFallbackName" xml:space="preserve">
+    <value>Sværhed {0}</value>
+  </data>
+  <data name="NewDestination" xml:space="preserve">
+    <value>Ny destination</value>
+  </data>
+  <data name="EditDestination" xml:space="preserve">
+    <value>Rediger destination</value>
+  </data>
+  <data name="DeleteDestination" xml:space="preserve">
+    <value>Slet destination</value>
+  </data>
+  <data name="DeleteDestinationQuestion" xml:space="preserve">
+    <value>Slet destination?</value>
+  </data>
+  <data name="SearchDestination" xml:space="preserve">
+    <value>Søg destination</value>
+  </data>
+  <data name="SearchDestinationPlaceholder" xml:space="preserve">
+    <value>Søg navn</value>
+  </data>
+  <data name="NoDestinationsFound" xml:space="preserve">
+    <value>Ingen destinationer fundet.</value>
+  </data>
+  <data name="AssignedWhenDestinationSaved" xml:space="preserve">
+    <value>Tildeles automatisk når destinationen gemmes</value>
+  </data>
+  <data name="DestinationDeleteBlocked" xml:space="preserve">
+    <value>Destinationen kan ikke slettes, fordi der stadig findes ture til den.</value>
+  </data>
+  <data name="DestinationFallbackName" xml:space="preserve">
+    <value>Destination {0}</value>
+  </data>
+  <data name="NewReservation" xml:space="preserve">
+    <value>Ny reservation</value>
+  </data>
+  <data name="EditReservation" xml:space="preserve">
+    <value>Rediger reservation</value>
+  </data>
+  <data name="DeleteReservation" xml:space="preserve">
+    <value>Slet reservation</value>
+  </data>
+  <data name="DeleteReservationQuestion" xml:space="preserve">
+    <value>Slet reservation?</value>
+  </data>
+  <data name="SearchReservation" xml:space="preserve">
+    <value>Søg reservation</value>
+  </data>
+  <data name="SearchReservationPlaceholder" xml:space="preserve">
+    <value>Søg titel eller båd</value>
+  </data>
+  <data name="NoReservationsFound" xml:space="preserve">
+    <value>Ingen reservationer fundet.</value>
+  </data>
+  <data name="AssignedWhenReservationSaved" xml:space="preserve">
+    <value>Tildeles automatisk når reservationen gemmes</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Varighed</value>
+  </data>
+  <data name="DurationDaysHours" xml:space="preserve">
+    <value>{0} dage {1} t</value>
+  </data>
+  <data name="DurationHoursMinutes" xml:space="preserve">
+    <value>{0} t {1} min</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Visning</value>
+  </data>
+  <data name="ReservationTitlePlaceholder" xml:space="preserve">
+    <value>fx Klubtur til Hvidovre</value>
+  </data>
+  <data name="ReservationFallbackName" xml:space="preserve">
+    <value>Reservation {0}</value>
+  </data>
+  <data name="MedlemsStatus_Ukendt" xml:space="preserve">
+    <value>Ukendt</value>
+  </data>
+  <data name="MedlemsStatus_Medlem" xml:space="preserve">
+    <value>Medlem</value>
+  </data>
+  <data name="MedlemsStatus_Udmeldt" xml:space="preserve">
+    <value>Udmeldt</value>
+  </data>
+  <data name="MedlemsStatus_Passiv" xml:space="preserve">
+    <value>Passiv</value>
+  </data>
+  <data name="PrivatlivsNiveau_VisAlt" xml:space="preserve">
+    <value>Vis alt</value>
+  </data>
+  <data name="PrivatlivsNiveau_SkjulAlt" xml:space="preserve">
+    <value>Skjul alt</value>
+  </data>
+  <data name="PrivatlivsNiveau_SkjulPersonData" xml:space="preserve">
+    <value>Skjul persondata</value>
+  </data>
+  <data name="BaadTilstand_Ukendt" xml:space="preserve">
+    <value>Ukendt</value>
+  </data>
+  <data name="BaadTilstand_Funktionsdygtig" xml:space="preserve">
+    <value>Funktionsdygtig</value>
+  </data>
+  <data name="BaadTilstand_Skadet" xml:space="preserve">
+    <value>Skadet</value>
+  </data>
+  <data name="BaadTilstand_Ubrugbar" xml:space="preserve">
+    <value>Ubrugbar</value>
+  </data>
+  <data name="BaadTilstand_Afskaffet" xml:space="preserve">
+    <value>Afskaffet</value>
+  </data>
+  <data name="ChooseBoat" xml:space="preserve">
+    <value>Vælg båd</value>
+  </data>
+  <data name="ChooseCrew" xml:space="preserve">
+    <value>Vælg mandskab</value>
+  </data>
+  <data name="ChooseDestination" xml:space="preserve">
+    <value>Vælg mål</value>
+  </data>
+  <data name="ChooseStartTime" xml:space="preserve">
+    <value>Vælg starttid</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Søg</value>
+  </data>
+  <data name="SearchOrEnter" xml:space="preserve">
+    <value>Søg eller angiv</value>
+  </data>
+  <data name="StartTrip" xml:space="preserve">
+    <value>Start tur</value>
+  </data>
+  <data name="Js_LoadingBoats" xml:space="preserve">
+    <value>Henter båddata</value>
+  </data>
+  <data name="Js_LoadingBoatCategories" xml:space="preserve">
+    <value>Henter bådkategoridata</value>
+  </data>
+  <data name="Js_LoadingDestinations" xml:space="preserve">
+    <value>Henter destinationsdata</value>
+  </data>
+  <data name="Js_LoadingMembers" xml:space="preserve">
+    <value>Henter medlemsdata</value>
+  </data>
+  <data name="Js_SystemCheck" xml:space="preserve">
+    <value>Systemet testes</value>
+  </data>
+  <data name="Js_NewTrip" xml:space="preserve">
+    <value>Opret ny tur</value>
+  </data>
+  <data name="Js_BackToList" xml:space="preserve">
+    <value>Tilbage til listen</value>
+  </data>
+  <data name="Js_Rower" xml:space="preserve">
+    <value>Roer</value>
+  </data>
+  <data name="Js_Coxswain" xml:space="preserve">
+    <value>Styrmand</value>
+  </data>
+  <data name="Js_LoadFailedTitle" xml:space="preserve">
+    <value>NEJ, NEJ, NEJ!</value>
+  </data>
+  <data name="Js_LoadFailed" xml:space="preserve">
+    <value>Der gik noget galt i forsøget på at hente data. Tag ud og ro en tur og prøv igen bagefter.</value>
+  </data>
+  <data name="Js_DestinationsFailedTitle" xml:space="preserve">
+    <value>PIS!</value>
+  </data>
+  <data name="Js_DestinationsFailed" xml:space="preserve">
+    <value>Listen med destinationer kunne ikke hentes fra serveren. Tag ud og ro en tur og prøv igen bagefter.</value>
+  </data>
+  <data name="Js_MembersFailedTitle" xml:space="preserve">
+    <value>ARGHH!</value>
+  </data>
+  <data name="Js_MembersFailed" xml:space="preserve">
+    <value>Listen med medlemmer kunne ikke hentes fra serveren. Tag ud og ro en tur og prøv igen bagefter.</value>
+  </data>
+  <data name="Js_BoatCategoriesFailedTitle" xml:space="preserve">
+    <value>F#¤*!</value>
+  </data>
+  <data name="Js_BoatCategoriesFailed" xml:space="preserve">
+    <value>Listen med bådkategorier kunne ikke hentes fra serveren. Tag ud og ro en tur og prøv igen bagefter.</value>
+  </data>
+  <data name="Js_BoatsFailedTitle" xml:space="preserve">
+    <value>PIS!</value>
+  </data>
+  <data name="Js_BoatsFailed" xml:space="preserve">
+    <value>Listen med både kunne ikke hentes fra serveren. Tag ud og ro en tur og prøv igen bagefter.</value>
+  </data>
+  <data name="Js_SomethingWentWrong" xml:space="preserve">
+    <value>Noget gik galt</value>
+  </data>
+  <data name="Js_SocketFailed" xml:space="preserve">
+    <value>Socket-forbindelsen kan ikke oprettes. Måske er det internetforbindelsen, der er røget igen.</value>
+  </data>
+  <data name="Js_SendFailed" xml:space="preserve">
+    <value>Data kan ikke sendes. Måske er det internetforbindelsen, der er røget igen.</value>
+  </data>
+  <data name="Js_NoParticipantsTitle" xml:space="preserve">
+    <value>Ingen deltager</value>
+  </data>
+  <data name="Js_NoParticipants" xml:space="preserve">
+    <value>Turen kan ikke oprettes, da der ikke er valgt nogen deltagere. Gå tilbage og tilføj deltagere (øverst). Det skyldes sandsynligvis, at du har dobbeltklikket på båden.</value>
+  </data>
+  <data name="Js_ZeroKmTitle" xml:space="preserve">
+    <value>0 km?</value>
+  </data>
+  <data name="Js_ZeroKm" xml:space="preserve">
+    <value>Hvis du ikke har roet nogen kilometer, skal du klikke på krydset i stedet for at slette turen.</value>
+  </data>
+  <data name="Js_LongTripTitle" xml:space="preserve">
+    <value>{0} km!</value>
+  </data>
+  <data name="Js_LongTrip" xml:space="preserve">
+    <value>Er det rigtigt? Har du virkelig roet så langt?</value>
+  </data>
+  <data name="Js_YesSure" xml:space="preserve">
+    <value>JA, KLART</value>
+  </data>
+  <data name="Js_OopsNo" xml:space="preserve">
+    <value>UPS, NEJ</value>
+  </data>
+  <data name="Js_Save" xml:space="preserve">
+    <value>GEM</value>
+  </data>
+  <data name="Js_Cancel" xml:space="preserve">
+    <value>ANNULLER</value>
+  </data>
+  <data name="Js_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Js_DamagedBoat" xml:space="preserve">
+    <value>Skadet båd</value>
+  </data>
+  <data name="Js_DamageDetails" xml:space="preserve">
+    <value>Angiv detaljer om skaden</value>
+  </data>
+  <data name="Js_BoatDefect" xml:space="preserve">
+    <value>{0} er defekt</value>
+  </data>
+  <data name="Js_BoatReserved" xml:space="preserve">
+    <value>{0} er reserveret</value>
+  </data>
+  <data name="Js_ReservationPeriod" xml:space="preserve">
+    <value>Reservationen starter {0} og slutter {1}</value>
+  </data>
+  <data name="Js_PleaseNote" xml:space="preserve">
+    <value>Vær lige opmærksom på at</value>
+  </data>
+  <data name="Js_Boat" xml:space="preserve">
+    <value>Båd</value>
+  </data>
+  <data name="Js_State" xml:space="preserve">
+    <value>Tilstand</value>
+  </data>
+  <data name="Js_DamagedUsable" xml:space="preserve">
+    <value>Skadet, men brugbar</value>
+  </data>
+  <data name="Js_Unusable" xml:space="preserve">
+    <value>Ubrugbar</value>
+  </data>
+  <data name="Js_MessageToOthers" xml:space="preserve">
+    <value>Besked til andre brugere</value>
+  </data>
+  <data name="Js_DamageDescription" xml:space="preserve">
+    <value>Beskrivelse af skaden</value>
+  </data>
+  <data name="Js_ReportedBy" xml:space="preserve">
+    <value>Anmeldt af</value>
+  </data>
+  <data name="Js_At" xml:space="preserve">
+    <value>kl.</value>
+  </data>
+  <data name="ImportTitle" xml:space="preserve">
+    <value>Importér medlemmer</value>
+  </data>
+  <data name="ImportSource" xml:space="preserve">
+    <value>Kilde</value>
+  </data>
+  <data name="ImportLastRun" xml:space="preserve">
+    <value>Sidste import</value>
+  </data>
+  <data name="ImportNever" xml:space="preserve">
+    <value>Aldrig</value>
+  </data>
+  <data name="ImportNotConfigured" xml:space="preserve">
+    <value>Der er ikke sat et medlemssystem op. Angiv Import:Source i appsettings.json.</value>
+  </data>
+  <data name="ImportIntro" xml:space="preserve">
+    <value>Henter medlemslisten fra {0} og viser hvad der vil blive ændret. Der skrives ikke noget, før du bekræfter.</value>
+  </data>
+  <data name="ImportChooseFile" xml:space="preserve">
+    <value>Vælg fil</value>
+  </data>
+  <data name="ImportShowChanges" xml:space="preserve">
+    <value>Vis ændringer</value>
+  </data>
+  <data name="ImportNew" xml:space="preserve">
+    <value>Nye</value>
+  </data>
+  <data name="ImportChanged" xml:space="preserve">
+    <value>Ændrede</value>
+  </data>
+  <data name="ImportResigned" xml:space="preserve">
+    <value>Udmeldte</value>
+  </data>
+  <data name="ImportUnchanged" xml:space="preserve">
+    <value>Uændrede</value>
+  </data>
+  <data name="ImportSkipped" xml:space="preserve">
+    <value>Sprunget over</value>
+  </data>
+  <data name="ImportWarnings" xml:space="preserve">
+    <value>Advarsler</value>
+  </data>
+  <data name="ImportChanges" xml:space="preserve">
+    <value>Ændringer</value>
+  </data>
+  <data name="ImportReason" xml:space="preserve">
+    <value>Årsag</value>
+  </data>
+  <data name="ImportFetchedAt" xml:space="preserve">
+    <value>Hentet {0}</value>
+  </data>
+  <data name="ImportIncludeRow" xml:space="preserve">
+    <value>Medtag {0}</value>
+  </data>
+  <data name="ImportNothingToDo" xml:space="preserve">
+    <value>Alt er opdateret.</value>
+  </data>
+  <data name="ImportExpired" xml:space="preserve">
+    <value>Forhåndsvisningen er udløbet. Hent ændringerne igen.</value>
+  </data>
+  <data name="ImportRunning" xml:space="preserve">
+    <value>En import kører allerede. Prøv igen om lidt.</value>
+  </data>
+  <data name="ImportDone" xml:space="preserve">
+    <value>Import gennemført</value>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Import fejlede</value>
+  </data>
+  <data name="ImportFetchFailed" xml:space="preserve">
+    <value>Medlemmerne kunne ikke hentes fra {0}: {1}</value>
+  </data>
+  <data name="ImportCreated" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="ImportUpdated" xml:space="preserve">
+    <value>Opdateret</value>
+  </data>
+  <data name="ImportPermissionsAdded" xml:space="preserve">
+    <value>Tilladelser tilføjet</value>
+  </data>
+  <data name="ImportPermissionsRemoved" xml:space="preserve">
+    <value>Tilladelser fjernet</value>
+  </data>
+  <data name="ImportErrors" xml:space="preserve">
+    <value>Fejl</value>
+  </data>
+  <data name="ImportReason_Protected" xml:space="preserve">
+    <value>Beskyttet medlemsnummer</value>
+  </data>
+  <data name="ImportReason_MissingExternalId" xml:space="preserve">
+    <value>Mangler id i kilden</value>
+  </data>
+  <data name="ImportReason_DuplicateExternalId" xml:space="preserve">
+    <value>Samme id flere gange i kilden</value>
+  </data>
+  <data name="ImportReason_DuplicateMemberNumber" xml:space="preserve">
+    <value>Samme medlemsnummer flere gange i kilden</value>
+  </data>
+  <data name="ImportReason_AlreadyResigned" xml:space="preserve">
+    <value>Ikke længere medlem; intet at oprette</value>
+  </data>
+  <data name="ImportReason_FornavnMangler" xml:space="preserve">
+    <value>Fornavn mangler</value>
+  </data>
+  <data name="ImportReason_EfternavnMangler" xml:space="preserve">
+    <value>Efternavn mangler</value>
+  </data>
+  <data name="ImportReason_FornavnForLang" xml:space="preserve">
+    <value>Fornavn for langt</value>
+  </data>
+  <data name="ImportReason_EfternavnForLang" xml:space="preserve">
+    <value>Efternavn for langt</value>
+  </data>
+  <data name="ImportReason_MailForLang" xml:space="preserve">
+    <value>Mail for lang</value>
+  </data>
+  <data name="ImportReason_EPPLicensNummerForLang" xml:space="preserve">
+    <value>EPP-licensnummer for langt</value>
+  </data>
+  <data name="ExternalSource" xml:space="preserve">
+    <value>Importeret fra</value>
+  </data>
+  <data name="ExternalId" xml:space="preserve">
+    <value>Eksternt id</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="Auth_LoginIntro" xml:space="preserve">
+    <value>Administration af LogBook kræver login.</value>
+  </data>
+  <data name="Auth_Username" xml:space="preserve">
+    <value>Brugernavn, mail eller medlemsnr.</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Kodeord</value>
+  </data>
+  <data name="Auth_LoginButton" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="Auth_LoginFailed" xml:space="preserve">
+    <value>Brugernavn eller kodeord er forkert.</value>
+  </data>
+  <data name="Auth_LockedOut" xml:space="preserve">
+    <value>Kontoen er midlertidigt låst efter for mange forsøg. Prøv igen om lidt.</value>
+  </data>
+  <data name="Auth_LoginWith" xml:space="preserve">
+    <value>Log ind med {0}</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Glemt kodeord?</value>
+  </data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve">
+    <value>Glemt kodeord</value>
+  </data>
+  <data name="Auth_ForgotPasswordIntro" xml:space="preserve">
+    <value>Skriv din mailadresse, så sender vi et link, hvor du kan vælge et nyt kodeord.</value>
+  </data>
+  <data name="Auth_SendResetLink" xml:space="preserve">
+    <value>Send link</value>
+  </data>
+  <data name="Auth_ResetMailSent" xml:space="preserve">
+    <value>Hvis adressen hører til en administrator, er der sendt et link til den.</value>
+  </data>
+  <data name="Auth_ResetMailUnavailable" xml:space="preserve">
+    <value>Nulstilling pr. mail er ikke sat op endnu. Bed en administrator om et nyt kodeord.</value>
+  </data>
+  <data name="Auth_ResetMailSubject" xml:space="preserve">
+    <value>Nyt kodeord til LogBook</value>
+  </data>
+  <data name="Auth_ResetMailBody" xml:space="preserve">
+    <value>&lt;p&gt;Følg linket for at vælge et nyt kodeord til LogBook: &lt;a href="{0}"&gt;{0}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Linket virker i {1} timer.&lt;/p&gt;</value>
+  </data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve">
+    <value>Nyt kodeord</value>
+  </data>
+  <data name="Auth_NewPassword" xml:space="preserve">
+    <value>Nyt kodeord</value>
+  </data>
+  <data name="Auth_RepeatPassword" xml:space="preserve">
+    <value>Gentag kodeord</value>
+  </data>
+  <data name="Auth_PasswordsDiffer" xml:space="preserve">
+    <value>De to kodeord er ikke ens.</value>
+  </data>
+  <data name="Auth_ResetLinkInvalid" xml:space="preserve">
+    <value>Linket er ugyldigt eller udløbet.</value>
+  </data>
+  <data name="Auth_PasswordChanged" xml:space="preserve">
+    <value>Kodeordet er ændret. Log ind med det nye kodeord.</value>
+  </data>
+  <data name="Auth_SetPassword" xml:space="preserve">
+    <value>Gem kodeord</value>
+  </data>
+  <data name="Auth_Logout" xml:space="preserve">
+    <value>Log ud</value>
+  </data>
+  <data name="Auth_LogoutQuestion" xml:space="preserve">
+    <value>Vil du logge ud?</value>
+  </data>
+  <data name="Auth_BackToLogin" xml:space="preserve">
+    <value>Til login</value>
+  </data>
+  <data name="Auth_SignedInAs" xml:space="preserve">
+    <value>Logget ind som</value>
+  </data>
+  <data name="Auth_AccessDeniedIntro" xml:space="preserve">
+    <value>Du er logget ind, men har ikke adgang til administrationen.</value>
+  </data>
+  <data name="Auth_AccessDeniedAnonymous" xml:space="preserve">
+    <value>Siden kræver login som administrator.</value>
+  </data>
+  <data name="Auth_AccessDeniedEmail" xml:space="preserve">
+    <value>Login med {0} blev afvist: der er intet medlem med den mailadresse, eller medlemmet er ikke administrator. Bed en administrator om at tjekke medlemmets mail.</value>
+  </data>
+  <data name="Auth_AccessDeniedOidc" xml:space="preserve">
+    <value>Login kunne ikke knyttes til et medlem. Kontakt en administrator.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>Kodeordet skal være mindst {0} tegn.</value>
+  </data>
+  <data name="PasswordContainsName" xml:space="preserve">
+    <value>Kodeordet må ikke indeholde navn, brugernavn eller klubbens navn.</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>Mindst {0} tegn.</value>
+  </data>
+  <data name="NoPasswordHint" xml:space="preserve">
+    <value>Medlemmet har ikke noget kodeord.</value>
+  </data>
+  <data name="ClearPassword" xml:space="preserve">
+    <value>Fjern kodeordet</value>
+  </data>
+  <data name="Admins_Title" xml:space="preserve">
+    <value>Administratorer</value>
+  </data>
+  <data name="Admins_Intro" xml:space="preserve">
+    <value>Administratorer kan bruge alt i administrationen. SuperAdmin sættes i konfigurationen (Auth:SuperAdmins) og kan ikke ændres her; Admin gives og fjernes herunder og skrives i sitets log.</value>
+  </data>
+  <data name="Admins_Grant" xml:space="preserve">
+    <value>Giv adgang</value>
+  </data>
+  <data name="Admins_Revoke" xml:space="preserve">
+    <value>Fjern adgang</value>
+  </data>
+  <data name="Admins_ChooseMember" xml:space="preserve">
+    <value>Vælg medlem</value>
+  </data>
+  <data name="Admins_GrantedAt" xml:space="preserve">
+    <value>Givet</value>
+  </data>
+  <data name="Admins_Role" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="Admins_FromConfiguration" xml:space="preserve">
+    <value>konfiguration</value>
+  </data>
+  <data name="Admins_Redundant" xml:space="preserve">
+    <value>Har også en Admin-række, som ignoreres.</value>
+  </data>
+  <data name="Admins_MissingMember" xml:space="preserve">
+    <value>Medlemmet findes ikke.</value>
+  </data>
+  <data name="Admins_AlreadyAdmin" xml:space="preserve">
+    <value>Medlemmet er allerede administrator.</value>
+  </data>
+  <data name="Admins_CannotRevokeSelf" xml:space="preserve">
+    <value>Du kan ikke fjerne din egen adgang.</value>
+  </data>
+  <data name="Admins_None" xml:space="preserve">
+    <value>Ingen administratorer.</value>
+  </data>
+  <data name="Admins_NoSuperAdmins" xml:space="preserve">
+    <value>Der er ingen SuperAdmin i konfigurationen (Auth:SuperAdmins). Skriv driftsansvarliges medlemsnummer i appsettings.json.</value>
+  </data>
+  <data name="Admins_Granted" xml:space="preserve">
+    <value>Medlemmet er nu administrator.</value>
+  </data>
+  <data name="Admins_Revoked" xml:space="preserve">
+    <value>Administratoradgangen er fjernet.</value>
+  </data>
+  <data name="AdminRole_Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="AdminRole_SuperAdmin" xml:space="preserve">
+    <value>SuperAdmin</value>
+  </data>
+  <data name="SystemLog_Title" xml:space="preserve">
+    <value>Systemlog</value>
+  </data>
+  <data name="SystemLog_Search" xml:space="preserve">
+    <value>Søg i loggen</value>
+  </data>
+  <data name="SystemLog_SearchPlaceholder" xml:space="preserve">
+    <value>Tekst, klasse eller medlemsnr.</value>
+  </data>
+  <data name="SystemLog_Event" xml:space="preserve">
+    <value>Hændelse</value>
+  </data>
+  <data name="SystemLog_AllEvents" xml:space="preserve">
+    <value>Alle hændelser</value>
+  </data>
+  <data name="SystemLog_Filter" xml:space="preserve">
+    <value>Filtrér</value>
+  </data>
+  <data name="SystemLog_Time" xml:space="preserve">
+    <value>Tidspunkt</value>
+  </data>
+  <data name="SystemLog_Message" xml:space="preserve">
+    <value>Besked</value>
+  </data>
+  <data name="SystemLog_Level" xml:space="preserve">
+    <value>Niveau</value>
+  </data>
+  <data name="LogLevel_Trace" xml:space="preserve">
+    <value>Sporing</value>
+  </data>
+  <data name="LogLevel_Debug" xml:space="preserve">
+    <value>Fejlsøgning</value>
+  </data>
+  <data name="LogLevel_Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="LogLevel_Warning" xml:space="preserve">
+    <value>Advarsel</value>
+  </data>
+  <data name="LogLevel_Error" xml:space="preserve">
+    <value>Fejl</value>
+  </data>
+  <data name="LogLevel_Critical" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="SystemLog_None" xml:space="preserve">
+    <value>Ingen logbeskeder fundet.</value>
+  </data>
+  <data name="LogStatusKoder_UnKnown" xml:space="preserve">
+    <value>Ukendt</value>
+  </data>
+  <data name="LogStatusKoder_ForkertPWUSR" xml:space="preserve">
+    <value>Forkert brugernavn eller kodeord</value>
+  </data>
+  <data name="LogStatusKoder_Udmeldt" xml:space="preserve">
+    <value>Udmeldt</value>
+  </data>
+  <data name="LogStatusKoder_PWMail" xml:space="preserve">
+    <value>Kodeordsmail sendt</value>
+  </data>
+  <data name="LogStatusKoder_PWManglendeMail" xml:space="preserve">
+    <value>Kodeordsmail: mangler mail</value>
+  </data>
+  <data name="LogStatusKoder_PWDupletMail" xml:space="preserve">
+    <value>Kodeordsmail: dobbelt mail</value>
+  </data>
+  <data name="LogStatusKoder_NytMedlem" xml:space="preserve">
+    <value>Nyt medlem</value>
+  </data>
+  <data name="LogStatusKoder_StatusSkift" xml:space="preserve">
+    <value>Statusskift</value>
+  </data>
+  <data name="LogStatusKoder_NytBillede" xml:space="preserve">
+    <value>Nyt billede</value>
+  </data>
+  <data name="LogStatusKoder_DataRedigeret" xml:space="preserve">
+    <value>Data redigeret</value>
+  </data>
+  <data name="LogStatusKoder_OptagelsesAnsogning" xml:space="preserve">
+    <value>Optagelsesansøgning</value>
+  </data>
+  <data name="LogStatusKoder_Indmeldelse" xml:space="preserve">
+    <value>Indmeldelse</value>
+  </data>
+  <data name="LogStatusKoder_StatusMail" xml:space="preserve">
+    <value>Statusmail</value>
+  </data>
+  <data name="LogStatusKoder_NyhedsbrevSendt" xml:space="preserve">
+    <value>Nyhedsbrev sendt</value>
+  </data>
+  <data name="LogStatusKoder_EksternMailSendt" xml:space="preserve">
+    <value>Ekstern mail sendt</value>
+  </data>
+  <data name="LogStatusKoder_EventOprettet" xml:space="preserve">
+    <value>Begivenhed oprettet</value>
+  </data>
+  <data name="LogStatusKoder_EventRedigeret" xml:space="preserve">
+    <value>Begivenhed redigeret</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingOprettet" xml:space="preserve">
+    <value>Saunabooking oprettet</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingRedigeret" xml:space="preserve">
+    <value>Saunabooking redigeret</value>
+  </data>
+  <data name="LogStatusKoder_SaunaBookingSlettet" xml:space="preserve">
+    <value>Saunabooking slettet</value>
+  </data>
+  <data name="LogStatusKoder_NyKommentar" xml:space="preserve">
+    <value>Ny kommentar</value>
+  </data>
+  <data name="LogStatusKoder_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="LogStatusKoder_NyFil" xml:space="preserve">
+    <value>Ny fil</value>
+  </data>
+  <data name="LogStatusKoder_FilHentet" xml:space="preserve">
+    <value>Fil hentet</value>
+  </data>
+  <data name="LogStatusKoder_FilHentningFejlede" xml:space="preserve">
+    <value>Filhentning fejlede</value>
+  </data>
+  <data name="LogStatusKoder_FilSlettet" xml:space="preserve">
+    <value>Fil slettet</value>
+  </data>
+  <data name="LogStatusKoder_NyMappe" xml:space="preserve">
+    <value>Ny mappe</value>
+  </data>
+  <data name="LogStatusKoder_MappeSlettet" xml:space="preserve">
+    <value>Mappe slettet</value>
+  </data>
+  <data name="LogStatusKoder_PasswordReset" xml:space="preserve">
+    <value>Kodeord nulstillet</value>
+  </data>
+  <data name="LogStatusKoder_FacebookLogin" xml:space="preserve">
+    <value>Facebook-login</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportStartet" xml:space="preserve">
+    <value>Medlemsimport startet</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportAfsluttet" xml:space="preserve">
+    <value>Medlemsimport afsluttet</value>
+  </data>
+  <data name="LogStatusKoder_MedlemsImportFejlede" xml:space="preserve">
+    <value>Medlemsimport fejlede</value>
+  </data>
+  <data name="LogStatusKoder_LoginSucceeded" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LogStatusKoder_LoginFailed" xml:space="preserve">
+    <value>Login fejlede</value>
+  </data>
+  <data name="LogStatusKoder_LoginRejected" xml:space="preserve">
+    <value>Login afvist</value>
+  </data>
+  <data name="LogStatusKoder_LoginLockedOut" xml:space="preserve">
+    <value>Låst ude</value>
+  </data>
+  <data name="LogStatusKoder_Logout" xml:space="preserve">
+    <value>Log ud</value>
+  </data>
+  <data name="LogStatusKoder_AdminChanged" xml:space="preserve">
+    <value>Administratorer ændret</value>
+  </data>
+  <data name="BoatCategories" xml:space="preserve">
+    <value>Bådkategorier</value>
+  </data>
+  <data name="NewBoatCategory" xml:space="preserve">
+    <value>Ny bådkategori</value>
+  </data>
+  <data name="EditBoatCategory" xml:space="preserve">
+    <value>Rediger bådkategori</value>
+  </data>
+  <data name="DeleteBoatCategory" xml:space="preserve">
+    <value>Slet bådkategori</value>
+  </data>
+  <data name="DeleteBoatCategoryQuestion" xml:space="preserve">
+    <value>Slet bådkategori?</value>
+  </data>
+  <data name="SearchBoatCategory" xml:space="preserve">
+    <value>Søg bådkategori</value>
+  </data>
+  <data name="SearchBoatCategoryPlaceholder" xml:space="preserve">
+    <value>Søg titel</value>
+  </data>
+  <data name="NoBoatCategoriesFound" xml:space="preserve">
+    <value>Ingen bådkategorier fundet.</value>
+  </data>
+  <data name="BoatTypesInCategory" xml:space="preserve">
+    <value>{0} bådtyper</value>
+  </data>
+  <data name="BoatCategoryDeleteBlocked" xml:space="preserve">
+    <value>Bådkategorien kan ikke slettes, fordi der stadig findes bådtyper i den.</value>
+  </data>
+</root>

@@ -1,0 +1,23 @@
+@model LogBook.Core.Data.BoatTypes
+<div class="field">
+    <label asp-for="Title">@L["Title"] *</label>
+    <input asp-for="Title" maxlength="50" required>
+    <span asp-validation-for="Title" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="BoatCategoryId">@L["Category"]</label>
+    <select asp-for="BoatCategoryId" asp-items="@(ViewData["BoatCategories"] as IEnumerable<SelectListItem>)">
+        <option value="">@L["NonePlaceholder"]</option>
+    </select>
+    <span asp-validation-for="BoatCategoryId" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="SortOrder">@L["Order"]</label>
+    <input asp-for="SortOrder" type="number">
+    <span asp-validation-for="SortOrder" class="field-error"></span>
+</div>
+<div class="field field--full">
+    <label asp-for="Description">@L["Description"]</label>
+    <textarea asp-for="Description" rows="4" maxlength="255"></textarea>
+    <span asp-validation-for="Description" class="field-error"></span>
+</div>

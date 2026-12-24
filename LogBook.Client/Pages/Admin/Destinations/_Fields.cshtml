@@ -1,0 +1,11 @@
+@model LogBook.Core.Data.Destinations
+<div class="field">
+    <label asp-for="Name">@L["Name"] *</label>
+    <input asp-for="Name" maxlength="255" required>
+    <span asp-validation-for="Name" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="DistanceKm">@L["DistanceKm"] *</label>
+    <input asp-for="DistanceKm" type="number" min="0" required>
+    <span asp-validation-for="DistanceKm" class="field-error"></span>
+</div>

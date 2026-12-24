@@ -1,0 +1,39 @@
+@page
+@model LogBook.Client.Pages.Admin.Reservations.IndexModel
+@{
+    ViewData["Title"] = L["Reservations"];
+}
+<div class="titlebar">
+    <h1>@L["Reservations"]</h1>
+    <div class="spacer"></div>
+    <form method="get" class="search" role="search">
+        <partial name="_Icon" model="@("search")" />
+        <label for="q" class="visually-hidden">@L["SearchReservation"]</label>
+        <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SearchReservationPlaceholder"]">
+    </form>
+    <a asp-page="Create" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewReservation"]</a>
+</div>
+
+<div class="list-wrap" style="--cols: 1.2fr 1fr 1fr 1.4fr 104px">
+    <div class="list-head">
+        <div>@L["Boat"]</div><div>@L["Start"]</div><div>@L["End"]</div><div>@L["Title"]</div><div class="t-right">@L["Action"]</div>
+    </div>
+    <div class="list">
+        @foreach (var r in Model.Reservations.Items)
+        {
+            <div class="row">
+                <div class="row__name"><button type="button" class="row__link" data-modal-url="@Url.Page("Index", "Details", new { id = r.ReservationId })">@Fmt.Text(r.Boats?.Name)</button></div>
+                <div class="row__muted">@Fmt.DateTime(r.StartTime)</div>
+                <div class="row__muted">@Fmt.DateTime(r.EndTime)</div>
+                <div class="row__muted">@Fmt.Text(r.Title)</div>
+                <partial name="_RowActions" model="@r.ReservationId" />
+            </div>
+        }
+        @if (Model.Reservations.Total == 0)
+        {
+            <div class="empty">@L["NoReservationsFound"]</div>
+        }
+    </div>
+</div>
+
+<partial name="_Pager" model="Model.Reservations" />

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="LogBook.API/LogBook.API.csproj" />
+  <Project Path="LogBook.Core/LogBook.Core.csproj" />
+  <Project Path="LogBook.Tests/LogBook.Tests.csproj" />
+  <Project Path="LogBook.Client/LogBook.Client.csproj">
+    <BuildType Project="Debug" />
+  </Project>
+</Solution>

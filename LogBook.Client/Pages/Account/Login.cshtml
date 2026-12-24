@@ -1,0 +1,50 @@
+@page
+@model LogBook.Client.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = L["Auth_Login"];
+}
+<section class="dialog account__card" aria-labelledby="loginTitle">
+    <div class="dialog__head">
+        <div>
+            <h2 id="loginTitle">@L["Auth_Login"]</h2>
+            <div class="dialog__sub">@L["Auth_LoginIntro"]</div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="notice">@Model.Message</div>
+    }
+
+    @if (Model.IsLocal)
+    {
+        <form method="post" class="account__form" autocomplete="on">
+            <input type="hidden" asp-for="ReturnUrl">
+            <div asp-validation-summary="ModelOnly" class="error"></div>
+            <div class="field">
+                <label asp-for="Login">@L["Auth_Username"]</label>
+                <input asp-for="Login" autocomplete="username" autofocus required maxlength="50">
+            </div>
+            <div class="field">
+                <label asp-for="Password">@L["Auth_Password"]</label>
+                <input asp-for="Password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn--teal">@L["Auth_LoginButton"]</button>
+                @if (Model.ShowForgotPassword)
+                {
+                    <a asp-page="ForgotPassword" class="account__link">@L["Auth_ForgotPassword"]</a>
+                }
+            </div>
+        </form>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="Oidc" class="account__form">
+            <input type="hidden" asp-for="ReturnUrl">
+            <div class="actions">
+                <button type="submit" class="btn btn--teal">@L["Auth_LoginWith", Model.ProviderDisplayName]</button>
+            </div>
+        </form>
+    }
+</section>

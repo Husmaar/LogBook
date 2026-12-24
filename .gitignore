@@ -1,16 +1,23 @@
+# Visual Studio
 .vs/
-LogBook.Client/bin/
-LogBook.Client/obj/
-LogBook.Client/node_modules/
-LogBook.Core/bin/
-LogBook.Core/obj/
-LogBook/bin/
-LogBook/obj/
-LogBook.Tests/bin/
-LogBook.Tests/obj/
-LogBook.API/bin/
-LogBook.API/obj/
+*.user
 
+# Http files for testing api
+*.http
+
+# Build output
+bin/
+obj/
 packages/
-LogBook/appsettings.Development.json
-LogBook/wwwroot/Frontend/Scripts/dk/
+
+# Node
+node_modules/
+
+# Temporary files
+*.tmp
+
+# Local settings (may contain secrets)
+LogBook.Client/appsettings.Development.json
+
+# Compiled TypeScript
+LogBook.Client/wwwroot/Frontend/Scripts/dk/

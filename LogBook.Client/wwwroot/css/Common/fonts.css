@@ -1,0 +1,48 @@
+@font-face {
+    font-family: 'futura_cn_bold';
+    src: url('/Frontend/Fonts/futurabc-webfont.eot');
+    src: url('/Frontend/Fonts/futurabc-webfont.eot?#iefix') format('embedded-opentype'),
+         url('/Frontend/Fonts/futurabc-webfont.woff') format('woff'),
+         url('/Frontend/Fonts/futurabc-webfont.ttf') format('truetype'),
+         url('/Frontend/Fonts/futurabc-webfont.svg#futura_bdcn_btbold') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'futura_cn_light';
+    src: url('/Frontend/Fonts/futuralc-webfont.eot');
+    src: url('/Frontend/Fonts/futuralc-webfont.eot?#iefix') format('embedded-opentype'),
+         url('/Frontend/Fonts/futuralc-webfont.woff') format('woff'),
+         url('/Frontend/Fonts/futuralc-webfont.ttf') format('truetype'),
+         url('/Frontend/Fonts/futuralc-webfont.svg#futura_ltcn_btlight') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'futura_cn_extrablack';
+    src: url('/Frontend/Fonts/futurxkc-webfont.eot');
+    src: url('/Frontend/Fonts/futurxkc-webfont.eot?#iefix') format('embedded-opentype'),
+         url('/Frontend/Fonts/futurxkc-webfont.woff') format('woff'),
+         url('/Frontend/Fonts/futurxkc-webfont.ttf') format('truetype'),
+         url('/Frontend/Fonts/futurxkc-webfont.svg#futura_xblkcn_btextra_black') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: 'futura_mdcn_btmedium';
+    src: url('/Frontend/Fonts/futuramc-webfont.eot');
+    src: url('/Frontend/Fonts/futuramc-webfont.eot?#iefix') format('embedded-opentype'),
+         url('/Frontend/Fonts/futuramc-webfont.woff') format('woff'),
+         url('/Frontend/Fonts/futuramc-webfont.ttf') format('truetype'),
+         url('/Frontend/Fonts/futuramc-webfont.svg#futura_mdcn_btmedium') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "LogBook",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "LogBook.Client/LogBook.Client.csproj", "--no-build", "--launch-profile", "LogBook.Client"],
+      "port": 60441,
+      "url": "http://localhost:60441"
+    }
+  ]
+}

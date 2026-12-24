@@ -1,0 +1,706 @@
+:root {
+    --BgTransition: background-color 0.2s;
+    --AccentColorDark: #147d70;
+    --AccentColor: #105c53;
+    --InputFocusBgColor: #e9cfd1;
+    --InputBgColor: #ced2de;
+    --LysTekst: #FFFFFF;
+    --ListeBgColor: #e6eaf0;
+    --StartTidBgColor: #d4d9e0;
+    --ElementStreg: #b6bcc6;
+    --ElementHoverColor: #FFFFFF;
+    --ElementColor: #000000;
+    --ElementDetailColor: #999;
+    --Level1BgColor: #540500;
+    --Level2BgColor: #6B0700;
+    --Level3BgColor: #820800;
+    --HeaderBgColor: #990A00;
+    --KategoriBgColor: #B00B00;
+    --ValgBorder: 1px solid var(--HeaderBgColor);
+    --HeaderBorder: 0px solid #505872;
+    --TurBgColor: var(--HeaderBgColor);
+    --TurListeBgColor: #ecf1f7;
+    --TurDistanceBgColor: var(--KategoriBgColor);
+    --TurDistanceFocusBgColor: #cc1221;
+    --TurDistanceColor: #FFFFFF;
+    --TurDestinationColor: #FFF;
+    --ValgLevelHeight: 21px;
+    --ValgHeaderHeight: 36px;
+    --ValgHeaderPadding: 11px 20px;
+    --ListeKategoriHeight: 32px;
+    --ListeKateogriPadding: 9px 20px;
+    --ListeElementPadding: 5px 20px 4px 20px;
+    --TurHeight: 76px;
+}
+
+/*#region FARVER*/
+/*    
+*/
+
+/*#endregion */
+
+/*#region GENERELT*/
+
+
+
+#NyTur {
+    input {
+        height: var(--ListeKategoriHeight);
+        box-sizing: border-box;
+        padding: var(--ListeKateogriPadding);
+        width: 100%;
+        background-color: var(--InputBgColor);
+    }
+
+    input:focus {
+        background-color: var(--InputFocusBgColor);
+    }
+}
+
+::selection {
+    color: #FFF;
+}
+
+
+#Logbog {
+    
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+
+    input {
+        transition: var(--BgTransition);
+    }
+}
+
+/*#endregion */
+
+/*#region VALG LISTER*/
+
+#NyTur {
+    position: absolute;
+    overflow: hidden;
+}
+
+.valgElement {
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    width: 100%;
+    transition: left 0.5s;
+}
+
+#DeltagereListe,
+#DestinationListe,
+#TidListe,
+#BaadListe {
+    position: absolute;
+    top: var(--ValgHeaderHeight);
+    left: 0px;
+    right: 0px;
+    overflow: hidden;
+}
+
+#DeltagereListe,
+#DestinationListe,
+#BaadListe {
+    bottom: 0px;
+}
+
+#BaadValg {
+    z-index: 11;
+}
+/*#endregion */
+
+
+/*#region PLACERING AF VALG DIVS*/
+#Logbog .next {
+    left: 300px;
+}
+
+#Logbog .current {
+    left: 0px;
+}
+
+#Logbog .previous {
+    left: -300px;
+}
+/*#endregion */
+
+/*#region TOGGLELISTE*/
+.listeKategori {
+    background-color: var(--KategoriBgColor);
+    box-sizing: border-box;
+    padding: var(--ListeKateogriPadding);
+    height: var(--ListeKategoriHeight);
+    border-top: var(--ValgBorder);
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    color: var(--LysTekst);
+    font-size: 17px;
+}
+
+
+.listeKategori:first-child {
+    border-top: none;
+}
+
+.filterText,
+.gruppeListe,
+.toggleListe,
+.listeKategori {
+    position: absolute;
+    width: 100%;
+}
+
+.filterText {
+    top: 0px;
+}
+
+.toggleListe {
+    top: var(--ListeKategoriHeight);
+    bottom: 0px;
+    background-color: var(--ListeBgColor);
+    overflow: auto;
+}
+
+.listeElement {
+    font-size: 11px;
+    line-height: 18px;
+    padding: var(--ListeElementPadding);
+    padding-right: 10px;
+    background-color: var(--ListeBgColor);
+    color: var(--ElementColor);
+    transition: var(--BgTransition);
+    border-bottom: 1px solid var(--ElementStreg);
+}
+
+.listeElement:active,
+.listeElement:hover {
+    background-color: var(--AccentColor);
+    color: var(--ElementHoverColor);
+}
+
+.listeKategori,
+.listeElement {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    cursor: pointer;
+}
+
+
+
+
+/*#endregion */
+
+/*#region HEADER DEL AF VALG DIVS*/
+.valgLevel1,
+.valgLevel2,
+.valgLevel3 {
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 12px;
+    padding-left: 20px;
+    padding: 0px 20px;
+    height: var(--ValgLevelHeight);
+    width: 300px;
+    box-sizing: border-box;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-bottom: var(--HeaderBorder);
+    color: var(--LysTekst);
+}
+
+.valgLevel1 {
+    background-color: var(--Level1BgColor);
+}
+
+.valgLevel2 {
+    background-color: var(--Level2BgColor);
+}
+
+.valgLevel3 {
+    background-color: var(--Level3BgColor);
+}
+
+.valgHeader {
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 21px;
+    color: var(--LysTekst);
+    padding: var(--ValgHeaderPadding);
+    background-color: var(--HeaderBgColor);
+    height: var(--ValgHeaderHeight);
+    box-sizing: border-box;
+}
+/*#endregion */
+
+/*#region BAAD-VALG*/
+.tilstand_3 {
+    color: #999;
+}
+/*#endregion */
+
+/*#region DELTAGER-VALG*/
+
+#DeltagereValg {
+    z-index: 0;
+}
+
+
+
+#DeltagereListe {
+    top: calc(var(--ValgLevelHeight) + var(--ValgHeaderHeight));
+}
+
+#DeltagereListe .toggleListe {
+    overflow: hidden;
+}
+
+#DeltagereListe .toggleListe .senesteRoer {
+    font-weight: bold;
+}
+
+#DeltagereListe .toggleListe .medlemsnr {
+    font-size: 10px;
+    color: var(--ElementDetailColor);
+}
+/*#endregion */
+
+/*#region DESTINATIONS-VALG*/
+
+#DestinationValg {
+    z-index: 0;
+}
+
+#DestinationListe {
+    top: calc(var(--ValgLevelHeight)*2 + var(--ValgHeaderHeight));
+}
+
+#DestinationListe .input-ok {
+    box-sizing: border-box;
+    position: absolute;
+    right: 8px;
+    top: 9px;
+}
+
+#DestinationListe .input-ok:hover {
+    fill: var(--AccentColorDark);
+}
+
+#DestinationListe .gruppeListe {
+    top: 0px;
+    bottom: 0px;
+}
+
+/*#endregion */
+
+
+/*#region STARTTIDS-VALG */
+
+#StartTidValg {
+    z-index: 10;
+    background-color: var(--Level3BgColor);
+}
+
+
+
+
+#TidListe {
+    top: calc(var(--ValgLevelHeight)*3 + var(--ValgHeaderHeight));
+    background-color: var(--ListeBgColor);
+}
+
+#DateTimePicker table tr,
+#DateTimePicker table {
+    border: none;
+    border-spacing: 0px;
+    border-top: 1px solid var(--ListeBgColor);
+}
+
+
+#DateTimePicker table td {
+    text-align: right;
+    padding: 3px;
+    padding-left: 0px;
+    padding-right: 9px;
+    background-color: #d7dde4;
+    border: 1px solid var(--ListeBgColor);
+}
+
+#DateTimePicker table td:first-child {
+    border-left: none;
+}
+
+#DateTimePicker table td:last-child {
+    border-right: none;
+}
+
+
+#DateTimePicker table td.erIkkeValgbar {
+    color: #bbb;
+}
+
+#DateTimePicker table td.erValgbar {
+    cursor: pointer;
+    background-color: #afb8c3;
+    color: #333;
+}
+
+#DateTimePicker table,
+#DateTimePicker {
+    width: 100%;
+}
+
+#DateTimePicker table td.erIkkeMaaned {
+    color: #999;
+    background-color: #afb8c3;
+}
+
+#DateTimePicker table td.erValgbar:hover {
+    background-color: var(--AccentColorDark);
+    color: #FFF;
+}
+
+#DateTimePicker table td.erValgt {
+    background-color: var(--AccentColor);
+    color: #FFF;
+}
+
+#DateTimePicker .top {
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 17px;
+    padding: 10px 20px;
+    color: var(--LysTekst);
+    height: var(--ListeKategoriHeight);
+    text-align: center;
+    background-color: var(--KategoriBgColor);
+    box-sizing: border-box;
+}
+
+#DateTimePicker .top span {
+    padding: 10px;
+    padding-top: 15px;
+}
+
+#DateTimePicker .top svg rect {
+    fill: var(--LysTekst);
+}
+
+#DateTimePicker .top svg:hover rect {
+    fill: var(--AccentColor);
+}
+
+.tid,
+.startTur {
+    margin-top: 6px;
+}
+
+
+.startTur {
+    height: var(--ValgHeaderHeight);
+    box-sizing: border-box;
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 26px;
+    padding: 10px 20px;
+    background-color: var(--AccentColor);
+    text-align: right;
+    transition: var(--BgTransition);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.startTur:hover {
+    background-color: var(--AccentColorDark);
+}
+
+.startTur svg {
+    padding-left: 6px;
+}
+
+.startTur svg rect {
+    fill: #FFFFFF;
+}
+
+.tid * {
+    font-family: var(--HeaderFont);
+    color: #333;
+    font-size: 20px;
+    padding: 4px;
+}
+
+.tid #Hour {
+    width: 47%;
+    text-align: right;
+    background-color: var(--StartTidBgColor);
+}
+
+.tid #Minute {
+    width: 47%;
+    text-align: left;
+    float: right;
+    background-color: var(--StartTidBgColor);
+}
+
+/*#endregion */
+
+/*#region TURLISTEN*/
+
+#Logbog #TurListe {
+    position: absolute;
+    overflow: auto;
+    background-color: var(--TurListeBgColor);
+}
+
+
+.tur {
+    position: relative;
+    background-color: var(--TurBgColor);
+    color: var(--LysTekst);
+    min-width: 550px;
+    height: var(--TurHeight);
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+
+
+.tur.afsendt {
+    height: 0px;
+    margin-bottom: 0px;
+}
+
+#Logbog .turHeader {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    right: 220px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: none;
+}
+
+#Logbog .turDestination,
+#Logbog .turHeader {
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+}
+
+#Logbog .turHeader * {
+    float: none;
+}
+
+#Logbog .turDestination {
+    padding-left: 3px;
+    background-color: var(--TurBgColor);
+    color: var(--TurDestinationColor);
+    width: 100%;
+}
+
+
+#TurListe .turDestination:focus {
+    background-color: var(--TurDistanceBgColor);
+}
+
+.turDeltager {
+    position: absolute;
+    top: 42px;
+    left: 20px;
+    right: 220px;
+    line-height: 17px;
+}
+
+#Logbog .turDistance {
+    position: absolute;
+    top: 0px;
+    right: calc(var(--TurHeight) + (var(--TurHeight) / 2) );
+    width: var(--TurHeight);
+    height: var(--TurHeight);
+    padding: 0px;
+    padding-right: 15px;
+    padding-top: 10px;
+    box-sizing: border-box;
+    background-color: var(--TurDistanceBgColor);
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 50px;
+    line-height: 50px;
+    color: var(--TurDistanceColor);
+    text-align: right;
+}
+
+#Logbog .turDistance:focus {
+    background-color: var(--TurDistanceFocusBgColor);
+}
+
+.afslutTur {
+    position: absolute;
+    top: 0px;
+    right: calc(var(--TurHeight) / 2);
+    height: var(--TurHeight);
+    width: var(--TurHeight);
+    overflow: hidden;
+    background-color: var(--AccentColor);
+    transition: var(--BgTransition);
+}
+
+.afslutTur:hover {
+    background-color: var(--AccentColorDark);
+}
+
+
+.sletTur {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    height: calc(var(--TurHeight) / 2);
+    width: calc(var(--TurHeight) / 2);
+    overflow: hidden;
+    background-color: var(--Level2BgColor);
+    transition: var(--BgTransition);
+}
+
+.sletTur:hover {
+    background-color: var(--Level3BgColor);
+}
+
+.skade {
+    position: absolute;
+    right: 0px;
+    top: calc(var(--TurHeight) / 2);
+    height: calc(var(--TurHeight) / 2);
+    width: calc(var(--TurHeight) / 2);
+    overflow: hidden;
+    background-color: var(--Level1BgColor);
+    transition: var(--BgTransition);
+}
+
+.skade:hover {
+    background-color: var(--Level3BgColor);
+}
+
+/*#endregion */
+
+
+/*#region LOADER*/
+.spinner-loader {
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100000;
+}
+
+.spinner-text {
+    position: relative;
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+}
+
+.spinner-percent {
+    position: relative;
+    font-family: var(--HeaderFont);
+    text-transform: uppercase;
+    font-size: 18px;
+    width: 200px;
+}
+
+/*#endregion */
+
+/*#region TURLISTEN*/
+
+
+#DialogBox .logbog-dialogbox select {
+    width: 100%;
+    padding: 3px;
+}
+
+#DialogBox .logbog-dialogbox select,
+#DialogBox .logbog-dialogbox textarea,
+#DialogBox .logbog-dialogbox {
+    font-size: 11px;
+}
+
+
+#DialogBox .logbog-dialogbox textarea {
+    height: 80px;
+}
+
+#DialogBox .logbog-dialogbox h2 {
+    margin-top: 10px;
+    color: #333;
+    font-family: var(--HeaderFont);
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: normal;
+    padding-top: 4px;
+}
+
+/*#endregion */
+
+.badperformance .sletTur,
+.badperformance .skade,
+.badperformance .afslutTur,
+.badperformance .listeElement {
+    transition: none !important;
+}
+
+
+
+.list-pic {
+    display: inline-block;
+    margin-top: 3px;
+    float: right;
+    width: 18px;
+    height: 12px;
+}
+
+
+#tooltip {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    border: solid 1px var(--AccentColor);
+    background-color: var(--AccentColor);
+}
+
+
+#tooltip .cover {
+    width: 200px;
+    height: 200px;
+    background-size: cover;
+    background-position: center center;
+}
+
+

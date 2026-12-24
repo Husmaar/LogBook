@@ -1,0 +1,32 @@
+@page
+@model LogBook.Client.Pages.Admin.Members.CreateModel
+@{
+    ViewData["Title"] = L["NewMember"];
+}
+<div class="titlebar">
+    <a asp-page="Index" class="crumb">@L["Members"]</a>
+    <span class="crumb-sep">/</span>
+    <h1>@L["NewMember"]</h1>
+</div>
+
+<form method="post" class="panel" autocomplete="off">
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <div class="grid2">
+        <div class="field">
+            <label for="nr">@L["MemberNumber"]</label>
+            <input id="nr" type="number" value="@Model.NextMemberNumber" readonly>
+            <div class="hint">@L["AssignedNextFreeNumber"]</div>
+        </div>
+        <partial name="_Fields" for="Item" />
+        <div class="field">
+            <label asp-for="NewPassword">@L["Password"]</label>
+            <input asp-for="NewPassword" type="password" autocomplete="new-password">
+            <div class="hint">@L["PasswordHint", LogBook.Core.Validation.PasswordValidation.MinLength]</div>
+            <span asp-validation-for="NewPassword" class="field-error"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn--teal">@L["Save"]</button>
+        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+    </div>
+</form>

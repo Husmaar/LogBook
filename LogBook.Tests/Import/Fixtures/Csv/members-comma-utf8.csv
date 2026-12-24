@@ -1,0 +1,8 @@
+Medlemsnr,Fornavn,Efternavn,Mail,Foedselsdag,Status,Grupper,EPPLicensNummer,Telefon
+1001,Søren,Kjær,Soeren@Example.dk,1980-05-17,Aktiv,368439|999,EPP-1,12345678
+1002,Åse,Østergaard,,24-07-1972,Passiv,"368439, 123",,
+1003,Peter,"Hansen, Jensen",peter@example.dk,31-13-1980,Udmeldt,,,
+1004,Mette,Nielsen,mette@example.dk,,Æresmedlem,,,
+
+1005,,Jensen,,,Aktiv,,,
+abc,Ole,Olsen,ole@example.dk,05.03.1999,aktiv,,,

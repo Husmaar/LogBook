@@ -1,0 +1,21 @@
+@* The content of the list page's details modal. Index?handler=Details&id=… (IndexModel.OnGetDetailsAsync) renders it
+   and TypeScript/dk/arok/logbog/admin/Modal.ts shows it in the layout's <dialog>; data-modal-close closes it. *@
+@model LogBook.Client.Pages.Admin.BoatCategories.BoatCategoryDetails
+@{
+    var k = Model.Item;
+}
+<section class="dialog">
+    <div class="dialog__head">
+        <div>
+            <h2 id="dlgTitle">@Model.DisplayName</h2>
+            <div class="dialog__sub">@L["BoatTypesInCategory", Model.BoatTypes.Count]</div>
+        </div>
+        <button type="button" class="icon-btn icon-btn--plain" aria-label="@L["Close"]" data-modal-close><partial name="_Icon" model="@("close-lg")" /></button>
+    </div>
+
+    <dl class="dl">
+        <div><dt>@L["Title"]</dt><dd class="strong">@Fmt.Text(k.Title)</dd></div>
+        <div><dt>@L["Id"]</dt><dd>@k.BoatCategoryId</dd></div>
+        <div class="dl--full"><dt>@L["BoatTypes"]</dt><dd>@Fmt.Text(string.Join(", ", Model.BoatTypes))</dd></div>
+    </dl>
+</section>

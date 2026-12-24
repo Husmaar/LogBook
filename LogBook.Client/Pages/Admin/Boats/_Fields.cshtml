@@ -1,0 +1,111 @@
+@model LogBook.Core.Data.Boats
+<div class="field">
+    <label asp-for="Name">@L["Name"] *</label>
+    <input asp-for="Name" maxlength="50" required>
+    <span asp-validation-for="Name" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="BoatTypeId">@L["BoatType"] *</label>
+    <select asp-for="BoatTypeId" asp-items="@(ViewData["BoatTypes"] as IEnumerable<SelectListItem>)"></select>
+    <span asp-validation-for="BoatTypeId" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="DifficultyId">@L["Difficulty"] *</label>
+    <select asp-for="DifficultyId" asp-items="@(ViewData["BoatDifficulties"] as IEnumerable<SelectListItem>)"></select>
+    <span asp-validation-for="DifficultyId" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="OwnerMemberNumber">@L["Owner"] *</label>
+    <select asp-for="OwnerMemberNumber" asp-items="@(ViewData["Members"] as IEnumerable<SelectListItem>)">
+        <option value="">@L["SelectPlaceholder"]</option>
+    </select>
+    <span asp-validation-for="OwnerMemberNumber" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="State">@L["State"]</label>
+    <select asp-for="State" asp-items="EnumText.Options<BaadTilstand>(L)"></select>
+</div>
+<div class="field">
+    <label asp-for="Seats">@L["Persons"]</label>
+    <input asp-for="Seats" type="number" min="0">
+    <span asp-validation-for="Seats" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Coxswain">@L["Coxswain"]</label>
+    <input asp-for="Coxswain" type="number" min="0">
+    <span asp-validation-for="Coxswain" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Permission">@L["Permission"]</label>
+    <input asp-for="Permission" type="number" min="0">
+    <span asp-validation-for="Permission" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="SortOrder">@L["Order"]</label>
+    <input asp-for="SortOrder" type="number">
+    <span asp-validation-for="SortOrder" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Location">@L["Location"]</label>
+    <input asp-for="Location" maxlength="45">
+    <span asp-validation-for="Location" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="LengthM">@L["LengthM"]</label>
+    <input asp-for="LengthM" type="number" step="0.01" min="0">
+    <span asp-validation-for="LengthM" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="MinWeightKg">@L["MinWeightKg"]</label>
+    <input asp-for="MinWeightKg" type="number" min="0">
+    <span asp-validation-for="MinWeightKg" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="MaxWeightKg">@L["MaxWeightKg"]</label>
+    <input asp-for="MaxWeightKg" type="number" min="0">
+    <span asp-validation-for="MaxWeightKg" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="AcquisitionYear">@L["AcquisitionYear"]</label>
+    <input asp-for="AcquisitionYear" type="number" min="1800" max="2100">
+    <span asp-validation-for="AcquisitionYear" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="LifetimeYears">@L["LifetimeYears"]</label>
+    <input asp-for="LifetimeYears" type="number" min="0">
+    <span asp-validation-for="LifetimeYears" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Price">@L["PriceCurrency"]</label>
+    <input asp-for="Price" type="number" step="0.01" min="0">
+    <span asp-validation-for="Price" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Supplier">@L["Supplier"]</label>
+    <input asp-for="Supplier" maxlength="255">
+</div>
+<div class="field">
+    <label asp-for="Manufacturer">@L["Manufacturer"]</label>
+    <input asp-for="Manufacturer" maxlength="255">
+</div>
+<div class="field">
+    <label asp-for="Product">@L["Product"]</label>
+    <input asp-for="Product" maxlength="255">
+</div>
+<div class="field field--full">
+    <label asp-for="Message">@L["Message"]</label>
+    <input asp-for="Message" maxlength="255" placeholder="@L["BoatMessagePlaceholder"]">
+    <span asp-validation-for="Message" class="field-error"></span>
+</div>
+<div class="field field--full">
+    <label asp-for="Description">@L["Description"]</label>
+    <textarea asp-for="Description" rows="4"></textarea>
+</div>
+<div class="field field--full">
+    <label asp-for="Comment">@L["Comment"]</label>
+    <textarea asp-for="Comment" rows="4"></textarea>
+</div>
+<div class="field field--full">
+    <label asp-for="History">@L["History"]</label>
+    <textarea asp-for="History" rows="4"></textarea>
+</div>

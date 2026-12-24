@@ -1,0 +1,8 @@
+:root {
+    --ARKDarkRed: #a31b00;
+    --ARKMedlemGreyAlt: #F0F1F4;
+    --TextFont: 'Lucida Sans','Lucida Grande',Verdana,sans-serif;
+    --HeaderFont: 'futura_mdcn_btmedium','Lucida Sans','Lucida Grande',Verdana,sans-serif;
+    --KnapTransition: background-color 0.1s;
+}
+

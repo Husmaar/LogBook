@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>LogBook.Client</RootNamespace>
+		<AssemblyName>LogBook.Client</AssemblyName>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<OutputPath>bin\</OutputPath>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\LogBook.Core\LogBook.Core.csproj" />
+		<ProjectReference Include="..\LogBook.API\LogBook.API.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.13">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.13" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	</ItemGroup>
+	<ItemGroup Label="Compile items now included by globbing that were not in the original project file">
+		<Compile Remove="wwwroot\Frontend\Scripts\com\**" />
+		<Compile Remove="wwwroot\Frontend\Scripts\dk\marten\forms\**" />
+		<Compile Remove="wwwroot\Frontend\Scripts\org\**" />
+		<Compile Remove="wwwroot\Frontend\Templates\**" />
+		<Content Remove="node_modules\**" />
+		<None Remove="node_modules\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="favicon.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<TypeScriptSource Include="TypeScript\**\*.ts" />
+	</ItemGroup>
+
+</Project>

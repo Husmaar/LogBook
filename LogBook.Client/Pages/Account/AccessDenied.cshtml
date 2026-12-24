@@ -1,0 +1,48 @@
+@page
+@using LogBook.Core.Auth.Oidc
+@model LogBook.Client.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = L["AccessDenied"];
+}
+<section class="dialog account__card" aria-labelledby="deniedTitle">
+    <div class="dialog__head">
+        <div>
+            <h2 id="deniedTitle">@L["AccessDenied"]</h2>
+            @if (Model.IsSignedIn)
+            {
+                <div class="dialog__sub">@L["Auth_SignedInAs"] @User.Identity?.Name</div>
+            }
+        </div>
+    </div>
+
+    @switch (Model.Rejection)
+    {
+        case OidcRejection.UnknownMember:
+        case OidcRejection.NoRole:
+        case OidcRejection.UnverifiedEmail:
+        case OidcRejection.DomainNotAllowed:
+            <p>@L["Auth_AccessDeniedEmail", Fmt.Text(Model.Email)]</p>
+            break;
+        case OidcRejection.MissingEmail:
+        case OidcRejection.MissingSubject:
+            <p>@L["Auth_AccessDeniedOidc"]</p>
+            break;
+        default:
+            <p>@(Model.IsSignedIn ? L["Auth_AccessDeniedIntro"] : L["Auth_AccessDeniedAnonymous"])</p>
+            break;
+    }
+
+    <div class="actions">
+        @if (Model.IsSignedIn)
+        {
+            <form method="post" asp-page="Logout">
+                <button type="submit" class="btn btn--red">@L["Auth_Logout"]</button>
+            </form>
+        }
+        else
+        {
+            <a asp-page="Login" class="btn btn--teal">@L["Auth_Login"]</a>
+        }
+        <a asp-page="/Logbook/Client" class="btn btn--outline">@L["Logbook"]</a>
+    </div>
+</section>

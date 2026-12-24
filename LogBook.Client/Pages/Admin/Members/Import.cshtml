@@ -1,0 +1,210 @@
+@page
+@using LogBook.Core.Import
+@model LogBook.Client.Pages.Admin.Members.ImportModel
+@{
+    ViewData["Title"] = L["ImportTitle"];
+    var plan = Model.Plan;
+    var result = Model.Result;
+}
+<div class="titlebar">
+    <a asp-page="Index" class="crumb">@L["Members"]</a>
+    <span class="crumb-sep">/</span>
+    <h1>@L["ImportTitle"] <span class="title-sub">· @Model.SourceName</span></h1>
+</div>
+
+@if (result is not null)
+{
+    @* Step 3: what the apply did. *@
+    <div class="overlay">
+        <section class="dialog dialog--narrow" role="dialog" aria-labelledby="dlgTitle">
+            <div class="dialog__head">
+                <div>
+                    <h2 id="dlgTitle">@(result.Failed ? L["ImportFailedTitle"] : L["ImportDone"])</h2>
+                    <div class="dialog__sub">@Model.SourceName · @Fmt.DateTime(DateTime.Now)</div>
+                </div>
+                <a asp-page="Index" class="icon-btn icon-btn--plain" aria-label="@L["Close"]"><partial name="_Icon" model="@("close-lg")" /></a>
+            </div>
+            @if (!result.Failed)
+            {
+                <dl class="dl">
+                    <div><dt>@L["ImportCreated"]</dt><dd>@result.Created</dd></div>
+                    <div><dt>@L["ImportUpdated"]</dt><dd>@result.Updated</dd></div>
+                    <div><dt>@L["ImportResigned"]</dt><dd>@result.Resigned</dd></div>
+                    <div><dt>@L["ImportPermissionsAdded"]</dt><dd>@result.PermissionsAdded</dd></div>
+                    <div><dt>@L["ImportPermissionsRemoved"]</dt><dd>@result.PermissionsRemoved</dd></div>
+                </dl>
+            }
+            @if (result.Errors.Count > 0)
+            {
+                <div class="error">
+                    <strong>@L["ImportErrors"]</strong>
+                    <ul>
+                        @foreach (var error in result.Errors)
+                        {
+                            <li>@error</li>
+                        }
+                    </ul>
+                </div>
+            }
+            <div class="actions">
+                <a asp-page="Index" class="btn btn--teal">@L["Members"]</a>
+                <a asp-page="Import" class="btn btn--outline">@L["ImportTitle"]</a>
+            </div>
+        </section>
+    </div>
+}
+else if (plan is not null)
+{
+    @* Step 2: the plan. Every create/update/resign row has a checkbox; unticked rows are not applied. *@
+    <form method="post" asp-page-handler="Apply" class="import">
+        <input type="hidden" asp-for="Token">
+
+        <div class="summary">
+            <div class="stat"><span class="stat__n">@plan.Count(ImportChangeKind.Create)</span><span class="stat__l">@L["ImportNew"]</span></div>
+            <div class="stat"><span class="stat__n">@plan.Count(ImportChangeKind.Update)</span><span class="stat__l">@L["ImportChanged"]</span></div>
+            <div class="stat"><span class="stat__n">@plan.Count(ImportChangeKind.Resign)</span><span class="stat__l">@L["ImportResigned"]</span></div>
+            <div class="stat"><span class="stat__n">@plan.Count(ImportChangeKind.Unchanged)</span><span class="stat__l">@L["ImportUnchanged"]</span></div>
+            <div class="stat"><span class="stat__n">@plan.Count(ImportChangeKind.Skipped)</span><span class="stat__l">@L["ImportSkipped"]</span></div>
+            <div class="spacer"></div>
+            <div class="meta">@L["ImportFetchedAt", Fmt.DateTime(plan.FetchedAt)]</div>
+        </div>
+
+        @if (Model.Error is not null)
+        {
+            <div class="error">@Model.Error</div>
+        }
+        @if (plan.Warnings.Count > 0)
+        {
+            <div class="notice">
+                <strong>@L["ImportWarnings"]</strong>
+                <ul>
+                    @foreach (var warning in plan.Warnings)
+                    {
+                        <li>@warning.Message</li>
+                    }
+                </ul>
+            </div>
+        }
+        @if (!plan.HasWork)
+        {
+            <div class="empty">@L["ImportNothingToDo"]</div>
+        }
+
+        @foreach (var kind in new[] { ImportChangeKind.Create, ImportChangeKind.Update, ImportChangeKind.Resign })
+        {
+            var items = plan.Changes.Where(c => c.Kind == kind).ToList();
+            if (items.Count == 0)
+            {
+                continue;
+            }
+            <div class="list-wrap" style="--cols: 36px 110px 1.2fr 2fr">
+                <div class="list-head">
+                    <div></div><div>@L["MemberNumber"]</div><div>@Model.KindLabel(kind)</div><div>@L["ImportChanges"]</div>
+                </div>
+                <div class="list">
+                    @foreach (var change in items)
+                    {
+                        var id = "chk-" + change.Key;
+                        <div class="row row--import">
+                            <div><input type="checkbox" name="Include" value="@change.Key" id="@id" checked aria-label="@L["ImportIncludeRow", change.DisplayName]"></div>
+                            <div class="row__id">@change.MemberNumber</div>
+                            <div class="row__name"><label for="@id">@change.DisplayName</label></div>
+                            <div class="row__diff">
+                                @foreach (var field in change.Fields)
+                                {
+                                    if (kind == ImportChangeKind.Create && !ImportModel.ShowOnCreate(field.Field))
+                                    {
+                                        continue;
+                                    }
+                                    <span class="diff">
+                                        <span class="diff__label">@Model.FieldLabel(field.Field):</span>
+                                        @if (kind == ImportChangeKind.Create)
+                                        {
+                                            @Model.ValueText(field.Field, field.After)
+                                        }
+                                        else if (string.IsNullOrEmpty(field.Before))
+                                        {
+                                            @Model.ValueText(field.Field, field.After)
+                                        }
+                                        else
+                                        {
+                                            <s>@Model.ValueText(field.Field, field.Before)</s> @Model.ValueText(field.Field, field.After)
+                                        }
+                                    </span>
+                                }
+                                @foreach (var permission in change.Permissions)
+                                {
+                                    <span class="diff @(permission.Add ? "diff--add" : "diff--remove")">@(permission.Add ? "+" : "−") @permission.Name</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @{
+            var skipped = plan.Changes.Where(c => c.Kind == ImportChangeKind.Skipped).ToList();
+        }
+        @if (skipped.Count > 0)
+        {
+            <div class="list-wrap" style="--cols: 36px 110px 1.2fr 2fr">
+                <div class="list-head">
+                    <div></div><div>@L["MemberNumber"]</div><div>@L["ImportSkipped"]</div><div>@L["ImportReason"]</div>
+                </div>
+                <div class="list">
+                    @foreach (var change in skipped)
+                    {
+                        <div class="row row--import">
+                            <div></div>
+                            <div class="row__id">@change.MemberNumber</div>
+                            <div class="row__name">@change.DisplayName</div>
+                            <div class="row__muted">@Model.ReasonText(change.Reason)</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="actions">
+            <button type="submit" class="btn btn--teal" disabled="@(!plan.HasWork)"><partial name="_Icon" model="@("import")" /> @L["Import"]</button>
+            <a asp-page="Import" class="btn btn--outline">@L["Cancel"]</a>
+        </div>
+    </form>
+}
+else
+{
+    @* Step 1: where the members come from and when they were last imported. *@
+    <form method="post" asp-page-handler="Preview" enctype="multipart/form-data" class="panel">
+        @if (Model.Error is not null)
+        {
+            <div class="error">@Model.Error</div>
+        }
+        <p class="intro">@(Model.IsConfigured ? L["ImportIntro", Model.SourceName] : L["ImportNotConfigured"])</p>
+        <div class="grid2">
+            <div class="field">
+                <label for="src">@L["ImportSource"]</label>
+                <input id="src" value="@Model.SourceName" readonly>
+            </div>
+            <div class="field">
+                <label for="last">@L["ImportLastRun"]</label>
+                <input id="last" value="@(Model.LastImport is { } last ? Fmt.DateTime(last.CreatedAt) : L["ImportNever"].Value)" readonly>
+                @if (Model.LastImport?.Message is { } status)
+                {
+                    <div class="hint">@status</div>
+                }
+            </div>
+            @if (Model.NeedsUpload)
+            {
+                <div class="field field--full">
+                    <label asp-for="Upload">@L["ImportChooseFile"]</label>
+                    <input asp-for="Upload" type="file">
+                </div>
+            }
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn--teal" disabled="@(!Model.IsConfigured)"><partial name="_Icon" model="@("import")" /> @L["ImportShowChanges"]</button>
+            <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+        </div>
+    </form>
+}

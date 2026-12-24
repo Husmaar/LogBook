@@ -1,0 +1,110 @@
+body {
+    font-variant-ligatures:common-ligatures;
+     text-rendering: optimizeLegibility;
+    -ms-font-feature-settings: "liga", "dlig";
+    height:100vh;
+}
+
+p {
+  -webkit-hyphens: auto;
+  -moz-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+}
+
+.clear {
+    clear:both;
+}
+
+::selection{
+    background-color: var(--ARKDarkRed);
+    color:#FFF;
+}
+
+/****   F O R M U L A R E R    *****/
+*:focus {
+    outline: 0;
+}
+
+textarea:focus, input:focus{
+    outline: 0;
+}
+
+/****   D I A L O G    *****/
+
+#DialogBox {
+	position: fixed;
+	width: 402px;
+    left:50%;
+    margin-left:-201px;
+	padding: 20px 25px;
+	top: 50px;
+	z-index: 100000;
+	border: 1px solid #999;
+	background: var(--ARKMedlemGreyAlt);
+	color: #333;
+    font-family: var(--TextFont);
+    font-size: 12px;
+    line-height: 21px;
+}
+
+#DialogBox .content {
+	position: relative;
+	margin-bottom: 14px;
+	color: #333;
+
+}
+#DialogBox .content h4 {
+	color: #bb0c00;
+    font-size: 21px; 
+    line-height: 30px; 
+    margin-bottom: 4px;
+    font-family:futura_mdcn_btmedium;
+    text-transform: uppercase;
+	font-weight: normal; 
+}
+
+#DialogBox .dialogKnapper div{
+    float:left;
+    margin-top:10px;
+    margin-right:10px;
+    width:80px;
+    background-color:#bb0c00;
+    text-align:center;
+    padding: 6px;
+    cursor:pointer;
+    font-weight:bold;  
+    color:#FFF;  
+transition:var(--KnapTransition);
+}
+
+#DialogBox .dialogKnapper div:hover {
+    background-color: var(--ARKDarkRed);    
+}
+
+#DialogBox .dialogTekst{
+    margin-bottom:10px;    
+}
+
+#DialogBox .dialogInputFelter textarea{
+    width:100%;
+    border: 1px solid #999;
+    background: #FFF;
+    margin: 0 10px 0 0;
+    color: #333;
+    font-family: var(--TextFont);
+    font-size: 12px;
+    box-sizing:border-box;
+    padding:5px;
+}
+
+#DialogBox .dialogInputFelter textarea:focus{
+    border: 1px solid #bb0c00;
+    outline: 0;
+}
+
+#DialogBox textarea {
+    width:100%;
+    height:120px;
+}
+

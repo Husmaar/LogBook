@@ -1,0 +1,36 @@
+@page
+@model LogBook.Client.Pages.Admin.Boats.IndexModel
+@{
+    ViewData["Title"] = L["Boats"];
+}
+<div class="titlebar">
+    <h1>@L["Boats"]</h1>
+    <div class="spacer"></div>
+    <form method="get" class="search" role="search">
+        <partial name="_Icon" model="@("search")" />
+        <label for="q" class="visually-hidden">@L["SearchBoat"]</label>
+        <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SearchBoatPlaceholder"]">
+    </form>
+    <a asp-page="Create" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewBoat"]</a>
+</div>
+
+<div class="list-wrap" style="--cols: 1.5fr 1.2fr 1fr 104px">
+   
+    <div class="list">
+        @foreach (var b in Model.Boats.Items)
+        {
+            <div class="row">
+                <div class="row__name"><button type="button" class="row__link" data-modal-url="@Url.Page("Index", "Details", new { id = b.BoatId })">@Fmt.Text(b.Name)</button></div>
+                <div class="row__muted">@Fmt.Text(b.BoatTypes?.Title)</div>
+                <div class="row__muted">@EnumText.Name(L, b.State)</div>
+                <partial name="_RowActions" model="@b.BoatId" />
+            </div>
+        }
+        @if (Model.Boats.Total == 0)
+        {
+            <div class="empty">@L["NoBoatsFound"]</div>
+        }
+    </div>
+</div>
+
+<partial name="_Pager" model="Model.Boats" />

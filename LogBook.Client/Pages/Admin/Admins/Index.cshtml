@@ -1,0 +1,96 @@
+@page
+@using LogBook.Core.Auth
+@model LogBook.Client.Pages.Admin.Admins.IndexModel
+@{
+    ViewData["Title"] = L["Admins_Title"];
+}
+<div class="titlebar">
+    <h1>@L["Admins_Title"]</h1>
+</div>
+
+<p class="intro">@L["Admins_Intro"]</p>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="notice">@Model.Message</div>
+}
+@if (!Model.HasSuperAdmins)
+{
+    <div class="notice">@L["Admins_NoSuperAdmins"]</div>
+}
+<div asp-validation-summary="ModelOnly" class="error"></div>
+
+<form method="post" asp-page-handler="Grant" class="grant">
+    <div class="field grant__field">
+        <label asp-for="MemberNumber">@L["Member"]</label>
+        <select asp-for="MemberNumber" asp-items="Model.Candidates">
+            <option value="">@L["Admins_ChooseMember"]</option>
+        </select>
+        <span asp-validation-for="MemberNumber" class="field-error"></span>
+    </div>
+    <button type="submit" class="btn btn--teal"><partial name="_Icon" model="@("plus")" /> @L["Admins_Grant"]</button>
+</form>
+
+<div class="list-wrap" style="--cols: 100px 1.3fr 1.6fr 1fr 1.3fr 56px">
+    <div class="list-head">
+        <div>@L["MemberNumber"]</div>
+        <div>@L["Name"]</div>
+        <div>@L["Mail"]</div>
+        <div>@L["Admins_Role"]</div>
+        <div>@L["Admins_GrantedAt"]</div>
+        <div></div>
+    </div>
+    <div class="list">
+        @foreach (var a in Model.Administrators)
+        {
+            <div class="row">
+                <div class="row__id">@a.MemberNumber</div>
+                <div class="row__name">
+                    @if (a.MemberExists)
+                    {
+                        <a asp-page="/Admin/Members/Edit" asp-route-id="@a.MemberNumber" class="row__link">@a.Name</a>
+                    }
+                    else
+                    {
+                        <span class="error">@L["Admins_MissingMember"]</span>
+                    }
+                </div>
+                <div class="row__muted">@Fmt.Text(a.Mail)</div>
+                <div class="row__wrap">
+                    @EnumText.Name(L, a.Role)
+                    @if (a.Role == AdminRole.SuperAdmin)
+                    {
+                        <div class="hint">@L["Admins_FromConfiguration"]</div>
+                    }
+                </div>
+                <div class="row__wrap">
+                    @if (a.GrantedAt is { } at)
+                    {
+                        @Fmt.DateTime(at)
+                        <div class="hint">@Fmt.Text(a.GrantedBy)</div>
+                    }
+                    else
+                    {
+                        @Fmt.Dash
+                    }
+                    @if (a.RedundantRow)
+                    {
+                        <div class="hint">@L["Admins_Redundant"]</div>
+                    }
+                </div>
+                <div class="row__actions">
+                    @if (a.Role == AdminRole.Admin || a.RedundantRow)
+                    {
+                        <form method="post" asp-page-handler="Revoke" asp-route-memberNumber="@a.MemberNumber">
+                            <button type="submit" class="icon-btn icon-btn--white" aria-label="@L["Admins_Revoke"]" title="@L["Admins_Revoke"]"><partial name="_Icon" model="@("close")" /></button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+        @if (Model.Administrators.Count == 0)
+        {
+            <div class="empty">@L["Admins_None"]</div>
+        }
+    </div>
+</div>

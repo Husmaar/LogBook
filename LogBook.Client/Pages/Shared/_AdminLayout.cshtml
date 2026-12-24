@@ -1,0 +1,61 @@
+@using LogBook.Core.Auth
+@inject Microsoft.Extensions.Options.IOptions<AdminOptions> AdminOptions
+@functions {
+    private string Current => ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    private bool IsActive(string folder) => Current.StartsWith("/Admin/" + folder + "/", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] – @L["AdminTitle"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="~/css/Admin/Main.css" asp-append-version="true">
+</head>
+<body>
+<div class="shell">
+    <nav class="menu" aria-label="@L["Administration"]">
+        <div class="menu__head">@L["Administration"]</div>
+        @if (AdminOptions.Value.ShowMembersMenu)
+        {
+            <a asp-page="/Admin/Members/Index" aria-current="@(IsActive("Members") ? "page" : null)">@L["Members"]</a>
+        }
+        <a asp-page="/Admin/Admins/Index" aria-current="@(IsActive("Admins") ? "page" : null)">@L["Admins_Title"]</a>
+        <a asp-page="/Admin/Boats/Index" aria-current="@(IsActive("Boats") ? "page" : null)">@L["Boats"]</a>
+        <a asp-page="/Admin/BoatTypes/Index" aria-current="@(IsActive("BoatTypes") ? "page" : null)">@L["BoatTypes"]</a>
+        <a asp-page="/Admin/BoatCategories/Index" aria-current="@(IsActive("BoatCategories") ? "page" : null)">@L["BoatCategories"]</a>
+        <a asp-page="/Admin/Destinations/Index" aria-current="@(IsActive("Destinations") ? "page" : null)">@L["Destinations"]</a>
+        <a asp-page="/Admin/Reservations/Index" aria-current="@(IsActive("Reservations") ? "page" : null)">@L["Reservations"]</a>
+        @if (AdminPrincipal.Role(User) == AdminRole.SuperAdmin)
+        {
+            <a asp-page="/Admin/Site/Log" aria-current="@(IsActive("Site") ? "page" : null)">@L["SystemLog_Title"]</a>
+        }
+        @* The signed-in administrator (Docs/Concepts/Authorization.md, section 2). Logout is a POST so it is anti-forgery protected. *@
+        <div class="menu__user">
+            <div class="menu__user-name">@User.Identity?.Name</div>
+            <div class="menu__user-role">@(AdminPrincipal.Role(User) is { } role ? EnumText.Name(L, role) : string.Empty)</div>
+            <form method="post" asp-page="/Account/Logout">
+                <button type="submit" class="btn btn--outline btn--sm menu__logout">@L["Auth_Logout"]</button>
+            </form>
+        </div>
+    </nav>
+    <main class="content">
+        @RenderBody()
+    </main>
+</div>
+@* Row details open here as a native modal: TypeScript/dk/arok/logbog/admin/Modal.ts fetches the list page's
+   Details handler (Index?handler=Details&id=…) into the dialog, or shows modalError if that fails. *@
+<dialog id="modal" class="modal" aria-labelledby="dlgTitle"></dialog>
+<template id="modalError">
+    <section class="dialog dialog--narrow">
+        <div class="dialog__head">
+            <div><h2 id="dlgTitle">@L["Details"]</h2></div>
+            <button type="button" class="icon-btn icon-btn--plain" aria-label="@L["Close"]" data-modal-close><partial name="_Icon" model="@("close-lg")" /></button>
+        </div>
+        <p class="error">@L["DetailsLoadFailed"]</p>
+    </section>
+</template>
+<script type="module" src="~/Frontend/Scripts/dk/arok/logbog/admin/admin-entry.js" asp-append-version="true"></script>
+</body>
+</html>

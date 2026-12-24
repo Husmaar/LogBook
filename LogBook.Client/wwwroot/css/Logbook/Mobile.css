@@ -1,0 +1,137 @@
+/* Mobile layout for the logbook client. The breakpoint matches Environment.isMobile (767px). */
+
+:root {
+    --TurKnapMobile: 38px;
+}
+
+#NyTurKnap {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    /*#region NY TUR KNAP*/
+    #NyTurKnap {
+        display: block;
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        height: var(--ValgHeaderHeight);
+        padding: var(--ValgHeaderPadding);
+        box-sizing: border-box;
+        z-index: 100;
+        background-color: var(--AccentColor);
+        color: var(--LysTekst);
+        font-family: var(--HeaderFont);
+        text-transform: uppercase;
+        font-weight: normal;
+        font-size: 20px;
+        line-height: 16px;
+        cursor: pointer;
+        transition: var(--BgTransition);
+    }
+
+    #NyTurKnap:hover,
+    #NyTurKnap:active {
+        background-color: var(--AccentColorDark);
+    }
+    /*#endregion */
+
+    /*#region PLACERING*/
+    #Logbog {
+        height: 100dvh;
+    }
+
+    #NyTur {
+        display: none;
+        top: var(--ValgHeaderHeight);
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        width: auto;
+    }
+
+    #Logbog #TurListe {
+        top: calc(var(--ValgHeaderHeight) + 8px);
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+    }
+
+    #Logbog.visNyTur #NyTur {
+        display: block;
+    }
+
+    #Logbog.visNyTur #TurListe {
+        display: none;
+    }
+
+    #Logbog .next {
+        left: 100%;
+    }
+
+    #Logbog .previous {
+        left: -100%;
+    }
+    /*#endregion */
+
+    /*#region VALG LISTER*/
+    /* The toggle button above takes the place of the step header */
+    .valgHeader {
+        display: none;
+    }
+
+    .valgLevel1,
+    .valgLevel2,
+    .valgLevel3 {
+        width: 100%;
+    }
+
+    #BaadListe {
+        top: 0px;
+    }
+
+    #DeltagereListe {
+        top: var(--ValgLevelHeight);
+    }
+
+    #DestinationListe {
+        top: calc(var(--ValgLevelHeight) * 2);
+    }
+
+    #TidListe {
+        top: calc(var(--ValgLevelHeight) * 3);
+    }
+
+    /* 16px keeps iOS from zooming in when a field gets focus */
+    #NyTur input {
+        font-size: 16px;
+        line-height: var(--ListeKategoriHeight);
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+    /*#endregion */
+
+    /*#region DIALOG*/
+    #DialogBox {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        margin-left: 0px;
+        box-sizing: border-box;
+    }
+    /*#endregion */
+
+    /*#region TURLISTEN*/
+    .tur {
+        min-width: 0px;
+        width: 100%;
+    }
+
+    #Logbog .turDestination {
+        display: none;
+    }
+
+    /*#endregion */
+}

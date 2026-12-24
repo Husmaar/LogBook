@@ -1,0 +1,49 @@
+@* Shared create/edit fields. Rendered with <partial for="Item"> so names become Item.*; the key field is rendered by the page. *@
+@model LogBook.Core.Data.Rowers
+<div class="field">
+    <label asp-for="EppLicenseNumber">@L["EppLicenseNumber"]</label>
+    <input asp-for="EppLicenseNumber" maxlength="45" placeholder="@L["EppLicensePlaceholder"]">
+    <span asp-validation-for="EppLicenseNumber" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="FirstName">@L["FirstName"] *</label>
+    <input asp-for="FirstName" maxlength="100" required>
+    <span asp-validation-for="FirstName" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="LastName">@L["LastName"] *</label>
+    <input asp-for="LastName" maxlength="50" required>
+    <span asp-validation-for="LastName" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Email">@L["Mail"]</label>
+    <input asp-for="Email" type="email" maxlength="50" placeholder="@L["MailPlaceholder"]">
+    <span asp-validation-for="Email" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="BirthDate">@L["Birthday"]</label>
+    <input asp-for="BirthDate" type="date">
+    <span asp-validation-for="BirthDate" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="MemberStatus">@L["Status"]</label>
+    <select asp-for="MemberStatus" asp-items="EnumText.Options<MedlemsStatus>(L)"></select>
+</div>
+<div class="field">
+    <label asp-for="PrivacyLevel">@L["PrivacyLevel"]</label>
+    <select asp-for="PrivacyLevel" asp-items="EnumText.Options<PrivatlivsNiveau>(L)"></select>
+</div>
+<div class="field">
+    <label asp-for="EmailOptInLevel">@L["MailReceptionLevel"]</label>
+    <input asp-for="EmailOptInLevel" type="number" min="0">
+    <span asp-validation-for="EmailOptInLevel" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Username">@L["Username"]</label>
+    <input asp-for="Username" maxlength="45" autocomplete="off">
+    <span asp-validation-for="Username" class="field-error"></span>
+</div>
+<div class="field field--full">
+    <label asp-for="Comment">@L["Comment"]</label>
+    <textarea asp-for="Comment" rows="5" placeholder="@L["MemberCommentPlaceholder"]"></textarea>
+</div>

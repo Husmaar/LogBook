@@ -1,0 +1,38 @@
+@import url('./reset.css');
+@import url('../Common/fonts.css');
+@import url('./constants.css');
+@import url('./generelt.css');
+@import url('./LogbogKlientGenerelt.css');
+
+
+/*#region GENERELT*/
+body {
+    background-color: var(--TurListeBgColor);
+    font-family: var(--TextFont);
+    font-size: 11px;
+    line-height: 18px;
+    color: #FFF;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+#NyTur {
+    bottom: 8px;
+    top: 8px;
+    left: 8px;
+    width: 292px;
+}
+
+#TurListe {
+    bottom: 8px;
+    right: 8px;
+    left: 308px;
+    top: 8px;
+    background-image: url('/Frontend/Images/TurListeBg.gif');
+}
+
+
+/*#endregion */
+
+

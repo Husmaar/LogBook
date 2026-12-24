@@ -1,0 +1,41 @@
+@* The content of the list page's details modal. Index?handler=Details&id=… (IndexModel.OnGetDetailsAsync) renders it
+   and TypeScript/dk/arok/logbog/admin/Modal.ts shows it in the layout's <dialog>; data-modal-close closes it. *@
+@model LogBook.Client.Pages.Admin.Boats.BoatDetails
+@{
+    var b = Model.Item;
+}
+<section class="dialog">
+    <div class="dialog__head">
+        <div>
+            <h2 id="dlgTitle">@Model.DisplayName</h2>
+            <div class="dialog__sub">@Fmt.Text(b.BoatTypes?.Title) · @EnumText.Name(L, b.State) · @L["TripsInLogbook", Model.TripCount]</div>
+        </div>
+        <button type="button" class="icon-btn icon-btn--plain" aria-label="@L["Close"]" data-modal-close><partial name="_Icon" model="@("close-lg")" /></button>
+    </div>
+
+    <dl class="dl">
+        <div><dt>@L["Name"]</dt><dd class="strong">@Fmt.Text(b.Name)</dd></div>
+        <div><dt>@L["BoatType"]</dt><dd>@Fmt.Text(b.BoatTypes?.Title)</dd></div>
+        <div><dt>@L["Difficulty"]</dt><dd>@Fmt.Text(b.BoatDifficulties?.Title)</dd></div>
+        <div><dt>@L["Owner"]</dt><dd>@(b.Rowers is null ? Fmt.Dash : $"{b.Rowers.MemberNumber} – {b.Rowers.FirstName} {b.Rowers.LastName}")</dd></div>
+        <div><dt>@L["State"]</dt><dd>@EnumText.Name(L, b.State)</dd></div>
+        <div><dt>@L["Persons"]</dt><dd>@Fmt.Num(b.Seats)</dd></div>
+        <div><dt>@L["Coxswain"]</dt><dd>@b.Coxswain</dd></div>
+        <div><dt>@L["Permission"]</dt><dd>@b.Permission</dd></div>
+        <div><dt>@L["Order"]</dt><dd>@Fmt.Num(b.SortOrder)</dd></div>
+        <div><dt>@L["Location"]</dt><dd>@Fmt.Text(b.Location)</dd></div>
+        <div><dt>@L["Length"]</dt><dd>@(b.LengthM is null ? Fmt.Dash : Fmt.Num(b.LengthM) + " m")</dd></div>
+        <div><dt>@L["Weight"]</dt><dd>@Fmt.Num(b.MinWeightKg) – @Fmt.Num(b.MaxWeightKg) kg</dd></div>
+        <div><dt>@L["AcquisitionYear"]</dt><dd>@Fmt.Num(b.AcquisitionYear)</dd></div>
+        <div><dt>@L["Lifetime"]</dt><dd>@(b.LifetimeYears is null ? Fmt.Dash : L["YearsOld", b.LifetimeYears].Value)</dd></div>
+        <div><dt>@L["Price"]</dt><dd>@(b.Price is null ? Fmt.Dash : Fmt.Money(b.Price) + " " + L["CurrencySuffix"])</dd></div>
+        <div><dt>@L["Reservations"]</dt><dd>@Model.ReservationCount</dd></div>
+        <div><dt>@L["Supplier"]</dt><dd>@Fmt.Text(b.Supplier)</dd></div>
+        <div><dt>@L["Manufacturer"]</dt><dd>@Fmt.Text(b.Manufacturer)</dd></div>
+        <div><dt>@L["Product"]</dt><dd>@Fmt.Text(b.Product)</dd></div>
+        <div><dt>@L["Message"]</dt><dd>@Fmt.Text(b.Message)</dd></div>
+        <div class="dl--full"><dt>@L["Description"]</dt><dd class="pre">@Fmt.Text(b.Description)</dd></div>
+        <div class="dl--full"><dt>@L["Comment"]</dt><dd class="pre">@Fmt.Text(b.Comment)</dd></div>
+        <div class="dl--full"><dt>@L["History"]</dt><dd class="pre">@Fmt.Text(b.History)</dd></div>
+    </dl>
+</section>

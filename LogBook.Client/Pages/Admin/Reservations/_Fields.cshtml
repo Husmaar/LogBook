@@ -1,0 +1,32 @@
+@model LogBook.Core.Data.BoatReservations
+<div class="field">
+    <label asp-for="BoatId">@L["Boat"] *</label>
+    <select asp-for="BoatId" asp-items="@(ViewData["Boats"] as IEnumerable<SelectListItem>)">
+        <option value="">@L["SelectPlaceholder"]</option>
+    </select>
+    <span asp-validation-for="BoatId" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Title">@L["Title"]</label>
+    <input asp-for="Title" maxlength="255" placeholder="@L["ReservationTitlePlaceholder"]">
+    <span asp-validation-for="Title" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="StartTime">@L["Start"] *</label>
+    <input asp-for="StartTime" type="datetime-local" required>
+    <span asp-validation-for="StartTime" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="EndTime">@L["End"] *</label>
+    <input asp-for="EndTime" type="datetime-local" required>
+    <span asp-validation-for="EndTime" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="Display">@L["Display"]</label>
+    <input asp-for="Display" type="number" min="0">
+    <span asp-validation-for="Display" class="field-error"></span>
+</div>
+<div class="field field--full">
+    <label asp-for="Message">@L["Message"]</label>
+    <textarea asp-for="Message" rows="4"></textarea>
+</div>

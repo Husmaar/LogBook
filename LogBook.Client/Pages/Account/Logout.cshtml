@@ -1,0 +1,18 @@
+@page
+@model LogBook.Client.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = L["Auth_Logout"];
+}
+<form method="post" class="dialog account__card" role="dialog" aria-labelledby="logoutTitle">
+    <div class="dialog__head">
+        <div>
+            <h2 id="logoutTitle">@L["Auth_Logout"]</h2>
+            <div class="dialog__sub">@L["Auth_SignedInAs"] @User.Identity?.Name</div>
+        </div>
+    </div>
+    <p>@L["Auth_LogoutQuestion"]</p>
+    <div class="actions">
+        <button type="submit" class="btn btn--red">@L["Auth_Logout"]</button>
+        <a asp-page="/Admin/Index" class="btn btn--outline">@L["Cancel"]</a>
+    </div>
+</form>
