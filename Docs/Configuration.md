@@ -37,7 +37,7 @@ in the publish folder or on the server, not in the repository.
 | `AppSettings:ApiBaseUrl` | Base URL the kiosk fetches its data from, normally `/api`. Not in the committed file, and the kiosk needs it. |
 | `AppSettings:LogbogSocketUrl` | The kiosk's websocket address, ending in `/ws/logbog`. Use `wss://` on an HTTPS site. |
 | `Localization:UICulture` | Language of the whole site: `da-DK` (default) or `en-US` |
-| `Admin:ShowMembersMenu` | `false` hides the members entry in the admin menu, for clubs that maintain members through the import |
+| `Features:Admin:Menu:Members` | `false` hides the members entry in the admin menu, for clubs that maintain members through the import |
 
 ## Login
 

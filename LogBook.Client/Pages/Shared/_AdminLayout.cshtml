@@ -1,5 +1,5 @@
 @using LogBook.Core.Auth
-@inject Microsoft.Extensions.Options.IOptions<AdminOptions> AdminOptions
+@inject Microsoft.Extensions.Options.IOptions<FeaturesOptions> Features
 @functions {
     private string Current => ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
     private bool IsActive(string folder) => Current.StartsWith("/Admin/" + folder + "/", StringComparison.OrdinalIgnoreCase);
@@ -17,7 +17,7 @@
 <div class="shell">
     <nav class="menu" aria-label="@L["Administration"]">
         <div class="menu__head">@L["Administration"]</div>
-        @if (AdminOptions.Value.ShowMembersMenu)
+        @if (Features.Value.Admin.Menu.Members)
         {
             <a asp-page="/Admin/Members/Index" aria-current="@(IsActive("Members") ? "page" : null)">@L["Members"]</a>
         }

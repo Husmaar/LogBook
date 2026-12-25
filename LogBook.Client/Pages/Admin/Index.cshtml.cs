@@ -9,13 +9,13 @@ namespace LogBook.Client.Pages.Admin;
 
 public class IndexModel : AdminPageModel
 {
-    private readonly AdminOptions _options;
+    private readonly AdminFeatures _features;
 
-    public IndexModel(LogBookContext db, IStringLocalizer<SharedResource> localizer, IOptions<AdminOptions> options) : base(db, localizer)
+    public IndexModel(LogBookContext db, IStringLocalizer<SharedResource> localizer, IOptions<FeaturesOptions> options) : base(db, localizer)
     {
-        _options = options.Value;
+        _features = options.Value.Admin;
     }
 
-    /// <summary>Admin landing page: Members, or Boats when Admin:ShowMembersMenu hides the Members entry.</summary>
-    public IActionResult OnGet() => RedirectToPage(_options.ShowMembersMenu ? "/Admin/Members/Index" : "/Admin/Boats/Index");
+    /// <summary>Admin landing page: Members, or Boats when Features:Admin:Menu:Members hides the Members entry.</summary>
+    public IActionResult OnGet() => RedirectToPage(_features.Menu.Members ? "/Admin/Members/Index" : "/Admin/Boats/Index");
 }

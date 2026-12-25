@@ -38,8 +38,8 @@ var uiCulture = supportedUICultures.FirstOrDefault(c => c.Name.Equals(uiCultureN
     ?? throw new InvalidOperationException(
         $"Unsupported Localization:UICulture '{uiCultureName}'. Supported values are 'da-DK' and 'en-US'.");
 
-// Admin:ShowMembersMenu hides "Medlemmer" in the admin menu (Pages/Shared/_AdminLayout.cshtml).
-builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection(AdminOptions.SectionName));
+// Features:Admin:Menu:Members hides "Medlemmer" in the admin menu (Pages/Shared/_AdminLayout.cshtml).
+builder.Services.Configure<FeaturesOptions>(builder.Configuration.GetSection(FeaturesOptions.SectionName));
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.Configure<RequestLocalizationOptions>(options =>

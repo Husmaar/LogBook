@@ -54,7 +54,7 @@ dotnet ef migrations add <Name> --project ./LogBook.Core --startup-project ./Log
 
 Behaviour is chosen by config, not code: `Database:Provider` (SqlServer by default, MySQL package
 present), `Auth:Provider` (`Local` or OIDC SSO), `Auth:SuperAdmins` (member numbers; always admin),
-`Admin:ShowMembersMenu` (false hides Medlemmer in the admin menu), `Import:Source` (Conventus). `Import:ProtectedMemberNumbers` are never touched by the import.
+`Features:Admin:Menu:Members` (false hides Medlemmer in the admin menu), `Import:Source` (Conventus). `Import:ProtectedMemberNumbers` are never touched by the import.
 `StatisticsApi:ApiKeys` (secret, empty in git; the dev settings file holds a dev key) and
 `StatisticsApi:CacheSeconds` configure the statistics API.
 

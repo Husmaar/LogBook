@@ -48,6 +48,8 @@ namespace LogBook.Controllers.Client
                     var typer = _db.BoatTypes
                         .AsNoTracking()
                         .Where(bt => bt.Boats.Any(b => b.State != BaadTilstand.Afskaffet))
+                        .OrderBy(bt => bt.SortOrder)
+                        .ThenBy(bt => bt.Title)
                         .ToList();
 
                     List<APIBoatType> data;
