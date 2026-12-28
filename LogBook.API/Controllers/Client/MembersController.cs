@@ -112,10 +112,11 @@ namespace LogBook.Controllers.Client
 
             var rankingCounts = _db.TripParticipants
                 .AsNoTracking()
+                // Current members are picked below, not here: with Rowers in this join the database may start from the
+                // members and read all their trips of all years, which is ten times slower than starting from the year's trips.
                 .Where(td => td.Trips.StartTime >= yearStart
                     && td.Trips.StartTime < end
-                    && td.MemberNumber > 0
-                    && td.Rowers.MemberStatus == MedlemsStatus.Medlem)
+                    && td.MemberNumber > 0)
                 .GroupBy(td => td.MemberNumber)
                 .Select(group => new
                 {
@@ -128,7 +129,7 @@ namespace LogBook.Controllers.Client
             var medlemsnumre = rankingCounts.Select(count => count.Medlemsnr).ToList();
             var medlemmerByMedlemsnr = _db.Rowers
                 .AsNoTracking()
-                .Where(medlem => medlemsnumre.Contains(medlem.MemberNumber))
+                .Where(medlem => medlemsnumre.Contains(medlem.MemberNumber) && medlem.MemberStatus == MedlemsStatus.Medlem)
                 .ToDictionary(medlem => medlem.MemberNumber);
 
             var rankedMembers = rankingCounts

@@ -231,6 +231,22 @@ their names. `ExternalGroup` is the import's external group key (the Conventus g
 | `Permissions` | `tilladelsesTypeID_idx` | `IDX_PermissionTypeId` |
 | `Permissions` | `medlemsNr_idx` | `IDX_MemberNumber` |
 
+## Indexes
+
+Migration `ImprovePerformanceIndexes` (December 2026) changed the indexes after measuring the kiosk and statistics
+queries on a database with 130,000 trips. It creates the new indexes before it drops the old ones, because MySQL
+refuses to drop an index that a foreign key needs until another index starts with the same column.
+
+| Table | Index | Why |
+|---|---|---|
+| `TripParticipants` | `IDX_TripId_MemberNumber`, `IDX_MemberNumber_TripId` (new) | Replace `IDX_TripId` and `IDX_MemberNumber`. They cover the join between trips and rowers in both directions |
+| `Trips` | `IDX_State_StartTime` (new) | Trips under way (the websocket's list scanned the whole table before) and completed trips in a period (statistics API) |
+| `Rowers` | `IDX_MemberStatus` (new) | Current members only, and the query planner learns how many rowers that is |
+| `SystemLog` | `IDX_EventName` (new) | The log viewer's event filter and "last import" |
+| `Rowers`, `Boats`, `BoatTypes`, `BoatCategories` | `IDX_MemberNumber`, `IDX_BoatId`, `IDX_BoatTypeId`, `IDX_BoatCategoryId` (dropped) | Duplicates of the primary key |
+
+`Trips.IDX_DistanceKm` is not used by any query in LogBook. It is kept because other systems read the same database.
+
 ## MySQL
 
 The migrations are generated for SQL Server and cannot be run against MySQL.

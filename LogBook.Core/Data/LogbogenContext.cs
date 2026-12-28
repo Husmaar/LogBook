@@ -53,9 +53,6 @@ namespace LogBook.Core.Data
                 entity.Property(e => e.Title)
                     .HasColumnName("Title")
                     .HasMaxLength(50);
-
-                entity.HasIndex(e => e.BoatCategoryId)
-                    .HasDatabaseName("IDX_BoatCategoryId");
             });
 
             modelBuilder.Entity<BoatTypes>(entity =>
@@ -83,9 +80,6 @@ namespace LogBook.Core.Data
                 entity.Property(e => e.SortOrder)
                     .HasColumnName("SortOrder")
                     .HasDefaultValue(0);
-
-                entity.HasIndex(e => e.BoatTypeId)
-                    .HasDatabaseName("IDX_BoatTypeId");
 
                 entity.HasIndex(e => e.BoatCategoryId)
                     .HasDatabaseName("IDX_BoatCategoryId");
@@ -203,8 +197,10 @@ namespace LogBook.Core.Data
                     .HasColumnName("EppLicenseNumber")
                     .HasMaxLength(45);
 
-                entity.HasIndex(e => e.MemberNumber)
-                    .HasDatabaseName("IDX_MemberNumber");
+                // Nearly every kiosk query asks for current members only. The index also tells the query planner how
+                // many rowers that is, which keeps the ranking in api/medlemmer off a member-by-member plan.
+                entity.HasIndex(e => e.MemberStatus)
+                    .HasDatabaseName("IDX_MemberStatus");
 
                 entity.Property(e => e.ExternalSource)
                     .HasColumnName("ExternalSource")
@@ -380,9 +376,6 @@ namespace LogBook.Core.Data
                     .HasColumnName("LengthM")
                     .HasDefaultValue(5.25f);
 
-                entity.HasIndex(e => e.BoatId)
-                    .HasDatabaseName("IDX_BoatId");
-
                 entity.HasIndex(e => e.BoatTypeId)
                     .HasDatabaseName("IDX_BoatTypeId");
 
@@ -525,6 +518,10 @@ namespace LogBook.Core.Data
                 entity.HasIndex(e => e.StartTime)
                     .HasDatabaseName("IDX_StartTime");
 
+                // Trips under way (the websocket's list) and completed trips in a period (the statistics API).
+                entity.HasIndex(e => new { e.State, e.StartTime })
+                    .HasDatabaseName("IDX_State_StartTime");
+
                 entity.HasIndex(e => e.DistanceKm)
                     .HasDatabaseName("IDX_DistanceKm");
 
@@ -559,11 +556,12 @@ namespace LogBook.Core.Data
                     .HasColumnName("MemberNumber")
                     .HasDefaultValue(0L);
 
-                entity.HasIndex(e => e.TripId)
-                    .HasDatabaseName("IDX_TripId");
+                // Both directions cover the join between trips and rowers, so it never reads the table itself.
+                entity.HasIndex(e => new { e.TripId, e.MemberNumber })
+                    .HasDatabaseName("IDX_TripId_MemberNumber");
 
-                entity.HasIndex(e => e.MemberNumber)
-                    .HasDatabaseName("IDX_MemberNumber");
+                entity.HasIndex(e => new { e.MemberNumber, e.TripId })
+                    .HasDatabaseName("IDX_MemberNumber_TripId");
 
                 entity.HasOne(e => e.Rowers)
                     .WithMany(e => e.TripParticipants)
@@ -620,6 +618,10 @@ namespace LogBook.Core.Data
 
                 entity.Property(e => e.Exception)
                     .HasColumnName("Exception");
+
+                // The log viewer's event filter and "last import" on the import page.
+                entity.HasIndex(e => e.EventName)
+                    .HasDatabaseName("IDX_EventName");
             });
 
             modelBuilder.Entity<PermissionTypes>(entity =>
