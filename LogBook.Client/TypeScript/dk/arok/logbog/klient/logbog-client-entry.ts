@@ -25,6 +25,7 @@ function bindDomEvents() {
         BoatSelectionCtrl.filter();
     });
     DOM.addDelegatedEvent("body", "click", ".js-baad-select", (_, element) => {
+        ToolTip.hide();
         BoatSelectionCtrl.selected(Number(element.dataset.baadId));
     });
     DOM.addDelegatedEvent("body", "click", ".js-deltagere-toggle", (_, element) => {
@@ -86,6 +87,13 @@ function bindDomEvents() {
             return;
         }
 
+        ToolTip.hide();
+    });
+    DOM.addDelegatedEvent("body", "mouseover", ".js-tooltip-text", (_, element) => {
+        const rect = element.getBoundingClientRect();
+        ToolTip.setText(element.dataset.tooltipText, { x: rect.right + 22, leftSideX: rect.left - 12, y: rect.top + rect.height / 2 }, element.dataset.tooltipDescription);
+    });
+    DOM.addDelegatedEvent("body", "mouseout", ".js-tooltip-text", () => {
         ToolTip.hide();
     });
 }

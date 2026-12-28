@@ -17,7 +17,7 @@ Everything is served by one web app, `LogBook.Client`:
 
 | Path | What it serves | Access |
 |---|---|---|
-| `/` | Kiosk client | Anonymous |
+| `/Client` | Kiosk client; `/` redirects here | Anonymous |
 | `/api/...` | Data for the kiosk: boats, boat types, destinations and members | Anonymous |
 | `/ws/logbog` | Websocket that creates, finishes and deletes trips, and sends the trips in progress to every open kiosk | Anonymous |
 | `/Admin` | Administration | Login |

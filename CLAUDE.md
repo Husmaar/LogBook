@@ -1,8 +1,8 @@
 # LogBook
 
 Danish rowing/kayak club logbook (ASP.NET Core Razor Pages, .NET 11, EF Core). Two faces: a kiosk
-client at the site root for registering trips, and a login-protected admin area under `/Admin` for
-members, boats, boat types, destinations and reservations. Philosophy (see README): easy to use, hard to
+client at `/Client` for registering trips, and a login-protected admin area under `/Admin` for
+members, boats, boat types, difficulties, destinations and reservations. Philosophy (see README): easy to use, hard to
 make mistakes, no features that are not indispensable.
 
 ## UI

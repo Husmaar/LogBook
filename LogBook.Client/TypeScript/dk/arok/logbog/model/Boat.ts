@@ -112,7 +112,19 @@ export default class Boat {
     		* 
     		* @property {Number} DifficultyId
     		*/
-    		  this.DifficultyId = 0;
+    		  this.DifficultyId = null;
+
+        /**
+    		* Title of the difficulty, null when no difficulty is set
+    		* @property {String} DifficultyTitle
+    		*/
+    		  this.DifficultyTitle = null;
+
+        /**
+    		* Description of the difficulty, null when there is none
+    		* @property {String} DifficultyDescription
+    		*/
+    		  this.DifficultyDescription = null;
 
         /**
     		* 

@@ -44,7 +44,7 @@ no shadows except on modals, no gradients, no emoji.
   - Top: 48px tall header bar in red-dark, futura 20px uppercase, `padding: 0 20px`, `border-bottom: 1px solid #a01212`.
   - Items: red background, futura 17px uppercase white, `padding: 8px 20px`, `border-bottom: 1px solid #b51c1c` — including the last item.
   - Active item: background red-active, white text, `aria-current="page"`.
-  - Admin menu entries: Bådliste, Bådtype, Medlemmer, Destination, Reservation. No sub-items, no "back" link — list/create/import actions live in the content area.
+  - Admin menu entries: Bådliste, Bådtype, Sværhedsgrader, Medlemmer, Destination, Reservation. No sub-items, no "back" link — list/create/import actions live in the content area.
 - **Content column**: `flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 6px`.
   - **Title row**: white, `min-height: 48px` (same as the menu header so the rule lines up with its bottom edge), `padding: 0 16px`, `border-bottom: 3px solid #a41515`. Title in futura 22px uppercase red. Breadcrumb before it in futura 14px uppercase text-muted with a `/` separator ("MEDLEMMER / NYT MEDLEM"). Search and action buttons sit inside the band at 36px height.
 

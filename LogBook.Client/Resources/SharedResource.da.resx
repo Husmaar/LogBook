@@ -1243,4 +1243,37 @@
   <data name="DamageMail_Body" xml:space="preserve">
     <value>&lt;p&gt;{0} har meldt {1} skadet. Tilstand: {2}.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Beskrivelse af skaden&lt;/strong&gt;&lt;br/&gt;{3}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Besked til kommende brugere&lt;/strong&gt;&lt;br/&gt;{4}&lt;/p&gt;</value>
   </data>
+  <data name="NewDifficulty" xml:space="preserve">
+    <value>Ny sværhedsgrad</value>
+  </data>
+  <data name="EditDifficulty" xml:space="preserve">
+    <value>Rediger sværhedsgrad</value>
+  </data>
+  <data name="DeleteDifficulty" xml:space="preserve">
+    <value>Slet sværhedsgrad</value>
+  </data>
+  <data name="DeleteDifficultyQuestion" xml:space="preserve">
+    <value>Slet sværhedsgrad?</value>
+  </data>
+  <data name="SearchDifficulty" xml:space="preserve">
+    <value>Søg sværhedsgrad</value>
+  </data>
+  <data name="SearchDifficultyPlaceholder" xml:space="preserve">
+    <value>Søg titel eller bådtype</value>
+  </data>
+  <data name="NoDifficultiesFound" xml:space="preserve">
+    <value>Ingen sværhedsgrader fundet.</value>
+  </data>
+  <data name="BoatsWithThisDifficulty" xml:space="preserve">
+    <value>{0} både med denne sværhedsgrad</value>
+  </data>
+  <data name="DifficultyDeleteClearsBoats" xml:space="preserve">
+    <value>Både med denne sværhedsgrad: {0}. De bliver ikke slettet, men står derefter uden sværhedsgrad.</value>
+  </data>
+  <data name="DifficultyTitleHint" xml:space="preserve">
+    <value>Start med et tal, fx "9 - Rimeligt stabil". Tallet vises ud for båden i logbogen.</value>
+  </data>
+  <data name="ExampleBoats" xml:space="preserve">
+    <value>Eksempler på både</value>
+  </data>
 </root>

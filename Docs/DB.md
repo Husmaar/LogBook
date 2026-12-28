@@ -30,7 +30,7 @@ Migration `RenameTablesToEnglish` gave the tables English names; indexes and for
 C# entity classes and `DbSet` properties carry the table names too (`Rowers`, `db.Rowers`), and so do the
 navigation properties named after an entity (`Boats.Rowers`, `Rowers.Permissions`, `Trips.Destinations`).
 Entity classes are plural like the tables. In the admin pages under `Pages/Admin/Boats`, `BoatTypes`,
-`BoatCategories` and `Destinations` the folder namespace has the same name as the entity, so those files put
+`BoatCategories`, `BoatDifficulties` and `Destinations` the folder namespace has the same name as the entity, so those files put
 `using Logbogen.Core.Data;` inside the namespace. The kiosk API DTOs (`LogMedlem.BaadTyper`, `.Destinationer`,
 `LogTur.Destination`) keep their names: the TypeScript client reads them.
 
@@ -206,6 +206,9 @@ client reads them.
 | `baadTypeID` | `IDX_BoatTypeId` |
 | `fk_ejer_idx` | `IDX_OwnerMemberNumber` |
 | `idx_bl_SvaerhedID` | `IDX_DifficultyId` |
+
+Migration `MakeBoatDifficultyNullable` made `Boats.DifficultyId` nullable without a default. `NULL` means that the
+boat has no difficulty; the migration changed the old default `0` to `NULL`.
 
 ## PermissionTypes and Permissions column names
 

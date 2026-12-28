@@ -32,7 +32,7 @@ internal static class BoatRules
         // Ids are checked for existence rather than "> 0": id 0 is a real row in BoatTypes/BoatDifficulties.
         if (!await db.BoatTypes.AnyAsync(t => t.BoatTypeId == b.BoatTypeId))
             modelState.SetError($"{Prefix}.{nameof(b.BoatTypeId)}", L["ChooseBoatType"]);
-        if (!await db.BoatDifficulties.AnyAsync(s => s.DifficultyId == b.DifficultyId))
+        if (b.DifficultyId is not null && !await db.BoatDifficulties.AnyAsync(s => s.DifficultyId == b.DifficultyId))
             modelState.SetError($"{Prefix}.{nameof(b.DifficultyId)}", L["ChooseDifficulty"]);
         if (!await db.Rowers.AnyAsync(m => m.MemberNumber == b.OwnerMemberNumber))
             modelState.SetError($"{Prefix}.{nameof(b.OwnerMemberNumber)}", L["ChooseOwner"]);

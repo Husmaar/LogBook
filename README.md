@@ -8,7 +8,7 @@ LogBook is built on the idea that it should be easy to use and hard to make mist
 
 ## Kiosk client
 
-The client lives at the site root and is intended to run on a shared screen at the club. It requires no login, and it also adapts to small screens such as phones.
+The client lives at `/Client` (the site root redirects there) and is intended to run on a shared screen at the club. It requires no login, and it also adapts to small screens such as phones.
 
 ### Start a trip
 
@@ -43,7 +43,7 @@ The admin area lives under `/Admin` and requires a login, either with member num
 
 - **Members**: contact details, status and password
 - **Boats**: type, difficulty, seats, owner, condition, location, purchase details, message to members and damage history
-- **Boat types and categories**: how boats are grouped
+- **Boat types, categories and difficulty levels**: how boats are grouped, and how hard they are to handle
 - **Destinations**: name and distance
 - **Reservations**: boat, period and message
 

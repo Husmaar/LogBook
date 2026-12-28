@@ -10,8 +10,10 @@
     <span asp-validation-for="BoatTypeId" class="field-error"></span>
 </div>
 <div class="field">
-    <label asp-for="DifficultyId">@L["Difficulty"] *</label>
-    <select asp-for="DifficultyId" asp-items="@(ViewData["BoatDifficulties"] as IEnumerable<SelectListItem>)"></select>
+    <label asp-for="DifficultyId">@L["Difficulty"]</label>
+    <select asp-for="DifficultyId" asp-items="@(ViewData["BoatDifficulties"] as IEnumerable<SelectListItem>)">
+        <option value="">@L["NonePlaceholder"]</option>
+    </select>
     <span asp-validation-for="DifficultyId" class="field-error"></span>
 </div>
 <div class="field">

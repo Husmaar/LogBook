@@ -25,7 +25,7 @@ parentheses.
 
 | Part | What it does |
 |---|---|
-| **The kiosk** (`/`) | The screen members use to register trips. No login required. |
+| **The kiosk** (`/Client`) | The screen members use to register trips. No login required. |
 | **The admin area** (`/Admin`) | Members, boats, destinations and reservations. Login required. |
 | **The database** | Holds all the data. This is what you need to back up. |
 
@@ -150,7 +150,7 @@ dotnet run --no-build --project LogBook.Client
 
 | Address | What you should see |
 |---|---|
-| http://localhost:60441 | The kiosk |
+| http://localhost:60441/Client | The kiosk |
 | http://localhost:60441/Admin | Login. Use the member number `1001` and your password. |
 
 The test data contains no boats. Create one under **Bådliste** (boats) with any member as the owner, and then
@@ -244,13 +244,13 @@ then.
 
    Use your real member number from the club's member system, so that a later import recognises you.
 
-5. Create basic data, not all of which can be created in the admin area. Every boat must have a **difficulty**,
-   and a difficulty belongs to a boat type:
+5. Create basic data, not all of which can be created in the admin area. A **difficulty** is optional
+   for a boat and belongs to a boat type:
 
    ```sql
    INSERT INTO BoatCategories (BoatCategoryId, Title) VALUES (1, N'Ikke angivet');
    INSERT INTO BoatTypes (BoatTypeId, Title, BoatCategoryId, SortOrder) VALUES (1, N'Ukendt', 1, 0);
-   INSERT INTO BoatDifficulties (DifficultyId, Title, BoatTypeId) VALUES (0, N'Ukendt', 1);
+   INSERT INTO BoatDifficulties (DifficultyId, Title, BoatTypeId) VALUES (1, N'1 - Let', 1);
 
    SET IDENTITY_INSERT PermissionTypes ON;
    INSERT INTO PermissionTypes (PermissionTypeId, Name) VALUES (1, N'Korttursstyrmand'), (2, N'Langtursstyrmand');
@@ -258,8 +258,9 @@ then.
    ```
 
    The names are in Danish because they are shown in the user interface (*Ikke angivet*: not specified, *Ukendt*:
-   unknown, *Korttursstyrmand* and *Langtursstyrmand*: coxswain for short and long trips). The kiosk treats
-   members with permission type `1` or `2` as coxswains. Add more difficulties and permissions in the same way.
+   unknown, *Let*: easy, *Korttursstyrmand* and *Langtursstyrmand*: coxswain for short and long trips). The kiosk treats
+   members with permission type `1` or `2` as coxswains. Add more permissions in the same way; more
+   difficulties can be added under **Sværhedsgrader** in the admin area.
 
 > Do **not** run `TestDatabaseData.sql` here. It creates fictitious members with a known password.
 
@@ -352,11 +353,12 @@ Follow the order, since later steps use the earlier ones:
 
 1. **Bådkategorier** (boat categories), for example kayak and inrigger.
 2. **Bådtyper** (boat types), for example sea kayak. Each type belongs to a category.
+   **Sværhedsgrader** (difficulty levels) are optional and belong to a boat type.
 3. **Destinationer** (destinations) with the distance in km.
 4. **Medlemmer** (members): create them by hand or import them. Set `Import:Source` to `Conventus` (requires an
    association number and API key) or `Csv`. See [Import_architecture.md](Concepts/Import_architecture.md).
 5. **Bådliste** (boats): the club's boats. Every boat must have an owner, so create a member with the club's name
-   for the club's own boats. Choose the difficulty *Ukendt* (unknown) if you do not use difficulties.
+   for the club's own boats. Leave the difficulty at *– ingen –* (none) if you do not use difficulties.
 6. **Administratorer** (administrators): give the right people access.
 
 If you want to log in with Microsoft 365 or similar, see [Authorization.md](Concepts/Authorization.md).
@@ -378,7 +380,7 @@ Use a PC or tablet in the boathouse with an up-to-date browser. With Edge on Win
 screen:
 
 ```powershell
-Start-Process msedge "--kiosk https://logbook.yourdomain.dk --edge-kiosk-type=fullscreen"
+Start-Process msedge "--kiosk https://logbook.yourdomain.dk/Client --edge-kiosk-type=fullscreen"
 ```
 
 Close it with `Alt+F4`. Give the kiosk its own Windows user without administrator rights.

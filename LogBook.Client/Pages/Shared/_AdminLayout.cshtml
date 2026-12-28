@@ -25,6 +25,7 @@
         <a asp-page="/Admin/Boats/Index" aria-current="@(IsActive("Boats") ? "page" : null)">@L["Boats"]</a>
         <a asp-page="/Admin/BoatTypes/Index" aria-current="@(IsActive("BoatTypes") ? "page" : null)">@L["BoatTypes"]</a>
         <a asp-page="/Admin/BoatCategories/Index" aria-current="@(IsActive("BoatCategories") ? "page" : null)">@L["BoatCategories"]</a>
+        <a asp-page="/Admin/BoatDifficulties/Index" aria-current="@(IsActive("BoatDifficulties") ? "page" : null)">@L["Difficulties"]</a>
         <a asp-page="/Admin/Destinations/Index" aria-current="@(IsActive("Destinations") ? "page" : null)">@L["Destinations"]</a>
         <a asp-page="/Admin/Reservations/Index" aria-current="@(IsActive("Reservations") ? "page" : null)">@L["Reservations"]</a>
         @if (AdminPrincipal.Role(User) == AdminRole.SuperAdmin)

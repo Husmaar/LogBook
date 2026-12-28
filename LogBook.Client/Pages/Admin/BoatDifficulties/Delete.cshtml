@@ -1,0 +1,27 @@
+@page "{id:long}"
+@model LogBook.Client.Pages.Admin.BoatDifficulties.DeleteModel
+@{
+    ViewData["Title"] = L["DeleteDifficulty"];
+}
+<div class="titlebar">
+    <a asp-page="Index" class="crumb">@L["Difficulties"]</a>
+    <span class="crumb-sep">/</span>
+    <a asp-page="Edit" asp-route-id="@Model.Item.DifficultyId" class="crumb">@L["EditDifficulty"]</a>
+    <span class="crumb-sep">/</span>
+    <h1>@L["Delete"]</h1>
+</div>
+
+<div class="overlay">
+    <form method="post" class="dialog dialog--narrow" role="alertdialog" aria-labelledby="delTitle">
+        <h2 id="delTitle">@L["DeleteDifficultyQuestion"]</h2>
+        <p>@L["AboutToDelete"] <strong>@Model.Item.DifficultyId – @Model.DisplayName</strong>. @L["CannotBeUndone"]</p>
+        @if (Model.BoatCount > 0)
+        {
+            <p>@L["DifficultyDeleteClearsBoats", Model.BoatCount]</p>
+        }
+        <div class="actions">
+            <button type="submit" class="btn btn--red">@L["YesDelete"]</button>
+            <a asp-page="Edit" asp-route-id="@Model.Item.DifficultyId" class="btn btn--outline">@L["Cancel"]</a>
+        </div>
+    </form>
+</div>

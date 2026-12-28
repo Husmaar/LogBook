@@ -32,11 +32,11 @@ namespace LogBook.Core.Data
         public int? MinWeightKg { get; set; }
         public int? MaxWeightKg { get; set; }
         public string? Location { get; set; }
-        public long DifficultyId { get; set; }
+        public long? DifficultyId { get; set; }
         public float? LengthM { get; set; }
 
         public virtual Rowers Rowers { get; set; } = null!;
-        public virtual BoatDifficulties BoatDifficulties { get; set; } = null!;
+        public virtual BoatDifficulties? BoatDifficulties { get; set; }
         public virtual ICollection<Trips> Trips { get; set; }
         public virtual BoatTypes BoatTypes { get; set; } = null!;
         public virtual ICollection<BoatReservations> BoatReservations { get; set; }

@@ -1243,4 +1243,37 @@
   <data name="DamageMail_Body" xml:space="preserve">
     <value>&lt;p&gt;{0} has reported {1} damaged. State: {2}.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Description of the damage&lt;/strong&gt;&lt;br/&gt;{3}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Message to other users&lt;/strong&gt;&lt;br/&gt;{4}&lt;/p&gt;</value>
   </data>
+  <data name="NewDifficulty" xml:space="preserve">
+    <value>New difficulty level</value>
+  </data>
+  <data name="EditDifficulty" xml:space="preserve">
+    <value>Edit difficulty level</value>
+  </data>
+  <data name="DeleteDifficulty" xml:space="preserve">
+    <value>Delete difficulty level</value>
+  </data>
+  <data name="DeleteDifficultyQuestion" xml:space="preserve">
+    <value>Delete difficulty level?</value>
+  </data>
+  <data name="SearchDifficulty" xml:space="preserve">
+    <value>Search difficulty level</value>
+  </data>
+  <data name="SearchDifficultyPlaceholder" xml:space="preserve">
+    <value>Search title or boat type</value>
+  </data>
+  <data name="NoDifficultiesFound" xml:space="preserve">
+    <value>No difficulty levels found.</value>
+  </data>
+  <data name="BoatsWithThisDifficulty" xml:space="preserve">
+    <value>{0} boats with this difficulty level</value>
+  </data>
+  <data name="DifficultyDeleteClearsBoats" xml:space="preserve">
+    <value>Boats with this difficulty level: {0}. They are kept, but will no longer have a difficulty level.</value>
+  </data>
+  <data name="DifficultyTitleHint" xml:space="preserve">
+    <value>Start with a number, e.g. "9 - Fairly stable". The number is shown next to the boat in the logbook.</value>
+  </data>
+  <data name="ExampleBoats" xml:space="preserve">
+    <value>Example boats</value>
+  </data>
 </root>

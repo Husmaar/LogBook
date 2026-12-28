@@ -72,6 +72,9 @@ namespace LogBook.Controllers.Client
                         .GroupBy(r => r.BoatId)
                         .ToDictionary(group => group.Key, group => group.Select(r => r.Reservation).ToList());
 
+                    var difficulties = _db.BoatDifficulties.AsNoTracking()
+                        .ToDictionary(d => d.DifficultyId);
+
                     foreach (var b in baadList)
                     {
                         var baadMedlemmer = new List<APIRower>();
@@ -97,8 +100,9 @@ namespace LogBook.Controllers.Client
                         }
 
                         reservationerByBaad.TryGetValue(b.BoatId, out var reservationer);
+                        var difficulty = b.DifficultyId is long difficultyId ? difficulties.GetValueOrDefault(difficultyId) : null;
                         var typeId = b.BoatTypeId == 6 || b.BoatTypeId == 8 ? 7 : b.BoatTypeId;
-                        data.Add(new APIBoat { Name = b.Name, BoatId = b.BoatId, BoatTypeId = typeId, Seats = b.Seats, Coxswain = b.Coxswain, Message = b.Message, Rowers = baadMedlemmer, LastRower = seneste, State = (int)b.State, Deletable = false, Permission = b.Permission, Location = b.Location, Reservations = reservationer ?? new List<APIReservation>() });
+                        data.Add(new APIBoat { Name = b.Name, BoatId = b.BoatId, BoatTypeId = typeId, Seats = b.Seats, DifficultyId = b.DifficultyId, DifficultyTitle = difficulty?.Title, DifficultyDescription = difficulty?.Description, Coxswain = b.Coxswain, Message = b.Message, Rowers = baadMedlemmer, LastRower = seneste, State = (int)b.State, Deletable = false, Permission = b.Permission, Location = b.Location, Reservations = reservationer ?? new List<APIReservation>() });
                     }
                
 

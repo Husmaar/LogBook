@@ -110,10 +110,22 @@ namespace LogBook.Tests.Auth
         public async Task PublicPagesAndApiReads_StayAnonymous()
         {
             var client = Client();
-            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/")).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Client")).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/medlemmer")).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Account/Login")).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Logbog/AccessDenied")).StatusCode);
+        }
+
+        [Fact]
+        public async Task LogbookClient_LivesAtClient_AndOldUrlsStillWork()
+        {
+            var client = Client();
+
+            var root = await client.GetAsync("/");
+            Assert.Equal(HttpStatusCode.Redirect, root.StatusCode);
+            Assert.Equal("/Client", Path(root));
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Logbog/Klient")).StatusCode);
+            Assert.Contains("href=\"/Client\"", await client.GetStringAsync("/Account/Login"));
         }
 
         [Fact]

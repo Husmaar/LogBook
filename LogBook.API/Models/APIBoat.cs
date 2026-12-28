@@ -9,6 +9,8 @@ namespace LogBook.Models
         public string Name { get; set; }
         public long? Seats { get; set; }
         public long? DifficultyId { get; set; }
+        public string DifficultyTitle { get; set; }
+        public string DifficultyDescription { get; set; }
         public long BoatTypeId { get; set; }
 
         public int Coxswain { get; set; }

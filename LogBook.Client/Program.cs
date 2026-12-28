@@ -52,9 +52,10 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 
 builder.Services.AddRazorPages(options =>
     {
-        // The log book client is the site root; the old /Logbog/Klient URL stays valid for existing links.
-        options.Conventions.AddPageRoute("/Logbook/Client", "");
+        // The log book client lives at /Client; the old /Logbog/Klient URL stays valid for existing links.
+        // The route added last is the one asp-page links use.
         options.Conventions.AddPageRoute("/Logbook/Client", "Logbog/Klient/{id?}");
+        options.Conventions.AddPageRoute("/Logbook/Client", "Client/{id?}");
         // AccessDenied moved to Pages/Account; the old URLs keep working.
         options.Conventions.AddPageRoute("/Account/AccessDenied", "Logbog/AccessDenied");
         options.Conventions.AddPageRoute("/Account/AccessDenied", "Logbook/AccessDenied");
@@ -71,6 +72,10 @@ builder.Services.AddRazorPages(options =>
 builder.Services.AddOptions<MvcOptions>()
     .Configure<IStringLocalizer<SharedResource>>((options, localizer) =>
     {
+        // The admin forms bind entities. Without this, MVC demands their non-nullable navigation properties (Boats.Rowers,
+        // BoatDifficulties.BoatTypes), which no form posts, and rejects every save. The *Rules classes check what is required.
+        options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+
         var messages = options.ModelBindingMessageProvider;
         messages.SetAttemptedValueIsInvalidAccessor((value, field) => localizer["Binding_AttemptedValueIsInvalid", value, field]);
         messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => localizer["Binding_ValueIsInvalid", value]);
@@ -159,6 +164,9 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapRazorPages();
+
+// The log book client used to be the site root; existing kiosks and bookmarks are sent on to it.
+app.MapGet("/", () => Results.LocalRedirect("~/Client"));
 
 app.MapLogbookWebSockets();
 

@@ -176,7 +176,20 @@ class RenderModule extends EventDispatcher {
         return this.baadTemplate.element
             .replace(/{{Navn}}/g, item.Name)
             .replace(/{{Tilstand}}/g, item.State)
-            .replace(/{{BaadId}}/g, item.BoatId);
+            .replace(/{{BaadId}}/g, item.BoatId)
+            .replace(/{{DifficultyHtml}}/g, () => this.createDifficultyHtml(item.DifficultyTitle, item.DifficultyDescription));
+    }
+
+    createDifficultyHtml(title, description) {
+        if (!title) {
+            return "";
+        }
+        // Titles like "9 - Rimeligt stabil turkajak" start with the level, which is shown in the circle.
+        const level = /^\s*(\d{1,2})(?!\d)/.exec(title)?.[1] ?? "";
+        const text = Html.escape(title);
+        const details = Html.escape(description?.trim());
+        const label = details ? `${text}. ${details}` : text;
+        return `<span class="difficulty js-tooltip-text" role="img" aria-label="${label}" data-tooltip-text="${text}" data-tooltip-description="${details}">${level}</span>`;
     }
 
     createParticipantList() {

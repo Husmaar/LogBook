@@ -360,8 +360,7 @@ namespace LogBook.Core.Data
                     .HasColumnType("nvarchar(max)");
 
                 entity.Property(e => e.DifficultyId)
-                    .HasColumnName("DifficultyId")
-                    .HasDefaultValue(0L);
+                    .HasColumnName("DifficultyId");
 
                 entity.Property(e => e.OwnerMemberNumber)
                     .HasColumnName("OwnerMemberNumber")

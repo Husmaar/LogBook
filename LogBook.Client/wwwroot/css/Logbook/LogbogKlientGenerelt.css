@@ -249,6 +249,20 @@
 .tilstand_3 {
     color: #999;
 }
+
+.difficulty {
+    float: right;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0px 1px 8px;
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 9px;
+    line-height: 15px;
+    text-align: center;
+    opacity: 0.4;
+}
 /*#endregion */
 
 /*#region DELTAGER-VALG*/
@@ -688,13 +702,49 @@
 
 #tooltip {
     position: absolute;
-    width: 200px;
-    height: 200px;
-    overflow: hidden;
+    width: max-content;
+    pointer-events: none;
     border: solid 1px var(--AccentColor);
     background-color: var(--AccentColor);
 }
 
+
+#tooltip .text {
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 18px;
+    max-width: 260px;
+    box-sizing: border-box;
+    color: var(--LysTekst);
+}
+
+#tooltip .description {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Arrow pointing at the element the tooltip belongs to */
+#tooltip .text::before {
+    content: "";
+    position: absolute;
+    top: var(--arrow-top, 50%);
+    right: 100%;
+    margin-top: -8px;
+    border: 8px solid transparent;
+    border-left-width: 0px;
+    border-right-color: var(--AccentColor);
+}
+
+#tooltip.left-side .text::before {
+    right: auto;
+    left: 100%;
+    border-width: 8px 0px 8px 8px;
+    border-right-color: transparent;
+    border-left-color: var(--AccentColor);
+}
 
 #tooltip .cover {
     width: 200px;

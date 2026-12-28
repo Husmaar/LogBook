@@ -224,10 +224,8 @@ namespace LogBook.Core.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Description");
 
-                    b.Property<long>("DifficultyId")
-                        .ValueGeneratedOnAdd()
+                    b.Property<long?>("DifficultyId")
                         .HasColumnType("bigint")
-                        .HasDefaultValue(0L)
                         .HasColumnName("DifficultyId");
 
                     b.Property<string>("History")
@@ -759,7 +757,6 @@ namespace LogBook.Core.Migrations
                         .WithMany("Boats")
                         .HasForeignKey("DifficultyId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_bl_SvaerhedID");
 
                     b.HasOne("LogBook.Core.Data.Rowers", "Rowers")

@@ -27,7 +27,7 @@ the new names (`Medlemmer` is now `Rowers`, `Medlemsnr` is `MemberNumber`; mappi
 
 ## Introduction
 
-Logbogen has two faces. The log book client at the site root is a kiosk in the boathouse: members walk
+Logbogen has two faces. The log book client at `/Client` is a kiosk in the boathouse: members walk
 up, pick their name and a boat, and go rowing. It must never ask for a password. The admin area under
 `Logbogen/Pages/Admin` (Razor Pages on `AdminPageModel`; "Admin.Logbogen" in this document means that
 folder) is where a handful of board members maintain members, boats, destinations, reservations and run

@@ -1,4 +1,5 @@
 ﻿import DOM from "../utils/DOM.js";
+import Html from "../utils/Html.js";
 
 class ToolTipModule {
     constructor() {
@@ -22,20 +23,24 @@ class ToolTipModule {
         };
 
         if (position.x + w > dw) {
-            position.x = position.x - w - this.xMargin;
+            // leftSideX: where the tooltip ends when there is no room to the right.
+            position.x = (event.leftSideX ?? event.x) - w;
             DOM.addClass(toolTipSelector, "left-side");
         } else {
             DOM.removeClass(toolTipSelector, "left-side");
         }
 
-        if (position.y + h / 2 > dh) {
-            position.y = dh - h / 2;
+        const pointAt = position.y + h / 2;
+        if (position.y + h > dh) {
+            position.y = dh - h;
             DOM.addClass(toolTipSelector, "down");
         } else {
             DOM.removeClass(toolTipSelector, "down");
         }
 
-        DOM.css(toolTipSelector, { top: position.y, left: position.x });
+        // The arrow keeps pointing at the element when the tooltip is moved up to stay on the page.
+        DOM.css(toolTipSelector, "--arrow-top", `${pointAt - position.y}px`);
+        DOM.css(toolTipSelector, { top: `${position.y}px`, left: `${position.x}px` });
         DOM.stop(toolTipSelector, true);
         DOM.fadeIn(toolTipSelector);
     }
@@ -52,8 +57,9 @@ class ToolTipModule {
         DOM.fadeOut(toolTipSelector);
     }
 
-    setText(text, event) {
-        this.setRawHtml(text, event);
+    setText(text, event, description = "") {
+        const details = description ? `<div class="description">${Html.escape(description)}</div>` : "";
+        this.setRawHtml(`<div class="text">${Html.escape(text)}${details}</div>`, event);
     }
 
     setImage(url, event) {
