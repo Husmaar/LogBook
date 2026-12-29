@@ -2,10 +2,9 @@
 @model LogBook.Client.Pages.Admin.Members.CreateModel
 @{
     ViewData["Title"] = L["NewMember"];
+    ViewData["IsNew"] = true; // _Fields leaves out the status: a new member is always active
 }
 <div class="titlebar">
-    <a asp-page="Index" class="crumb">@L["Members"]</a>
-    <span class="crumb-sep">/</span>
     <h1>@L["NewMember"]</h1>
 </div>
 
@@ -26,7 +25,8 @@
         </div>
     </div>
     <div class="actions">
+        <div class="spacer"></div>
+        <a href="@Url.ListPage("Index")" class="btn btn--outline">@L["Cancel"]</a>
         <button type="submit" class="btn btn--teal">@L["Save"]</button>
-        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
     </div>
 </form>

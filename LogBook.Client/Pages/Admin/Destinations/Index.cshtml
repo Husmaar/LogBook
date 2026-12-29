@@ -11,7 +11,7 @@
         <label for="q" class="visually-hidden">@L["SearchDestination"]</label>
         <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SearchDestinationPlaceholder"]">
     </form>
-    <a asp-page="Create" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewDestination"]</a>
+    <a href="@Url.ListPage("Create")" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewDestination"]</a>
 </div>
 
 <div class="list-wrap" style="--cols: 2fr 1fr 104px">

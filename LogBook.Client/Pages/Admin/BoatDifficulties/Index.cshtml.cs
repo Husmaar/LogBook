@@ -14,28 +14,13 @@ public class IndexModel : AdminPageModel
     {
     }
 
-    [BindProperty(SupportsGet = true)]
-    public string? Q { get; set; }
+    public IReadOnlyList<BoatDifficulties> BoatDifficulties { get; private set; } = [];
 
-    public Paged<BoatDifficulties> BoatDifficulties { get; private set; } = Paged<BoatDifficulties>.Empty;
-
-    public async Task OnGetAsync(int? p)
+    public async Task OnGetAsync()
     {
-        var query = Db.BoatDifficulties.AsNoTracking().Include(d => d.BoatTypes).AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(Q))
-        {
-            var q = Q.Trim();
-            query = query.Where(d =>
-                (d.Title != null && d.Title.Contains(q))
-                || (d.Example != null && d.Example.Contains(q))
-                || (d.Description != null && d.Description.Contains(q))
-                || (d.BoatTypes.Title != null && d.BoatTypes.Title.Contains(q)));
-        }
-
-        BoatDifficulties = await query
+        BoatDifficulties = await Db.BoatDifficulties.AsNoTracking().Include(d => d.BoatTypes)
             .OrderBy(d => d.BoatTypes.SortOrder).ThenBy(d => d.BoatTypes.Title).ThenBy(d => d.Title).ThenBy(d => d.DifficultyId)
-            .ToPagedAsync(NormalizePage(p), PageSize);
+            .ToListAsync();
     }
 
     /// <summary>Index?handler=Details&amp;id=…: the content of the details modal (fetched by Modal.ts).</summary>

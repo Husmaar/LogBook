@@ -1,12 +1,12 @@
 @model LogBook.Client.Infrastructure.IPaged
 @{
-    // Keep the page's filters (q, code, …) when paging.
+    // Keep the page's filters (q, code, status, …) when paging.
     Microsoft.AspNetCore.Routing.RouteValueDictionary PageRoute(int page)
     {
         var values = new Microsoft.AspNetCore.Routing.RouteValueDictionary();
         foreach (var (key, value) in Context.Request.Query)
         {
-            if (!string.Equals(key, "p", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(value)) values[key] = value.ToString();
+            if (!string.Equals(key, "p", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(value)) values[key] = value.Count == 1 ? value.ToString() : value.ToArray();
         }
         values["p"] = page;
         return values;

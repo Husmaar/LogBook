@@ -7,6 +7,7 @@ using Microsoft.Extensions.Localization;
 namespace LogBook.Client.Pages.Admin.Boats;
 
 using LogBook.Core.Data;
+using LogBook.Core.Enums;
 
 public class IndexModel : AdminPageModel
 {
@@ -17,11 +18,16 @@ public class IndexModel : AdminPageModel
     [BindProperty(SupportsGet = true)]
     public string? Q { get; set; }
 
+    /// <summary>States to show; all but retired boats when none is chosen.</summary>
+    [BindProperty(SupportsGet = true)]
+    public List<BaadTilstand> Status { get; set; } = [];
+
     public Paged<Boats> Boats { get; private set; } = Paged<Boats>.Empty;
 
     public async Task OnGetAsync(int? p)
     {
-        var query = Db.Boats.AsNoTracking().Include(b => b.BoatTypes).AsQueryable();
+        Status = StatusFilter.Selected(Status, Enum.GetValues<BaadTilstand>().Where(s => s != BaadTilstand.Afskaffet).ToArray());
+        var query = Db.Boats.AsNoTracking().Include(b => b.BoatTypes).Where(b => Status.Contains(b.State));
 
         if (!string.IsNullOrWhiteSpace(Q))
         {

@@ -4,9 +4,9 @@
     ViewData["Title"] = L["DeleteReservation"];
 }
 <div class="titlebar">
-    <a asp-page="Index" class="crumb">@L["Reservations"]</a>
+    <a href="@Url.ListPage("Index")" class="crumb">@L["Reservations"]</a>
     <span class="crumb-sep">/</span>
-    <a asp-page="Edit" asp-route-id="@Model.Item.ReservationId" class="crumb">@L["EditReservation"]</a>
+    <a href="@Url.ListPage("Edit", Model.Item.ReservationId)" class="crumb">@L["EditReservation"]</a>
     <span class="crumb-sep">/</span>
     <h1>@L["Delete"]</h1>
 </div>
@@ -18,7 +18,7 @@
         <div asp-validation-summary="ModelOnly" class="error"></div>
         <div class="actions">
             <button type="submit" class="btn btn--red">@L["YesDelete"]</button>
-            <a asp-page="Edit" asp-route-id="@Model.Item.ReservationId" class="btn btn--outline">@L["Cancel"]</a>
+            <a href="@Url.ListPage("Edit", Model.Item.ReservationId)" class="btn btn--outline">@L["Cancel"]</a>
         </div>
     </form>
 </div>

@@ -33,7 +33,7 @@ public class CreateModel : AdminPageModel
 
         Db.BoatReservations.Add(item);
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 
     private static BoatReservations NewDefault()

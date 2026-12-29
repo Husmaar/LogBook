@@ -63,6 +63,6 @@ public class EditModel : AdminPageModel
         item.UpdatedAt = DateTime.Now;
 
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 }

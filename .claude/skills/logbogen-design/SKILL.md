@@ -46,7 +46,7 @@ no shadows except on modals, no gradients, no emoji.
   - Active item: background red-active, white text, `aria-current="page"`.
   - Admin menu entries: Bådliste, Bådtype, Sværhedsgrader, Medlemmer, Destination, Reservation. No sub-items, no "back" link — list/create/import actions live in the content area.
 - **Content column**: `flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 6px`.
-  - **Title row**: white, `min-height: 48px` (same as the menu header so the rule lines up with its bottom edge), `padding: 0 16px`, `border-bottom: 3px solid #a41515`. Title in futura 22px uppercase red. Breadcrumb before it in futura 14px uppercase text-muted with a `/` separator ("MEDLEMMER / NYT MEDLEM"). Search and action buttons sit inside the band at 36px height.
+  - **Title row**: white, `min-height: 48px` (same as the menu header so the rule lines up with its bottom edge), `padding: 0 16px`, `border-bottom: 3px solid #a41515`. Title in futura 22px uppercase red. No breadcrumb on create and edit pages; delete and import pages have one before the title in futura 14px uppercase text-muted with a `/` separator. Search and action buttons sit inside the band at 36px height.
 
 ## Components
 
@@ -56,14 +56,14 @@ no shadows except on modals, no gradients, no emoji.
 - Keep lists lean: id, name and the one or two most identifying fields. Dates, licence numbers etc. belong in details.
 - Row actions, right-aligned, 44×44: Vis (white square, teal eye icon) and Rediger (teal square, white pencil). No delete in lists.
 - Title row actions: Importér (outline button) and Nyt medlem (teal with + icon). No record count in the title.
-- Pagination: "Viser 1–8 af 25" left; Forrige (outline) and Næste (red) right, 36px.
+- Pagination: "Viser 1–8 af 25" left; Forrige (outline) and Næste (red) right, 36px. Boat categories, boat types and difficulties are short lists: no search and no pagination.
 
 **Forms (create / edit are identical full-page forms)**
 - Panel: grey-panel, `padding: 28px 32px`, `flex: 1 1 auto`, two-column grid `repeat(2, minmax(0,1fr))`, `gap: 18px 28px`; textarea spans full width.
 - Labels above fields: futura 13px uppercase red-darker; required marked with ` *`.
 - Inputs: 40px tall, 1px border `#c9ced8`, white, Source Sans 15px. Read-only/system fields (e.g. Medlemsnr) use grey-input-ro with a 12px muted helper line. Focus: `outline: 2px solid teal`.
 - Meta line ("Sidst ændret … af …") in 12px muted above the buttons.
-- Button row: **Gem** (teal, filled) then **Cancel** (outline) on the left; **Slet** (red, filled, × icon) pushed to the far right on edit forms only. Buttons 44px tall, futura 16px uppercase, `padding: 0 28px`.
+- Button row: **Slet** (red, filled, × icon) on the far left on edit forms only; **Cancel** (outline) then **Gem** (teal, filled) pushed to the right, so Gem is always the rightmost button. Buttons 44px tall, futura 16px uppercase, `padding: 0 28px`.
 
 **Buttons**
 - Primary positive: teal fill, white text.

@@ -25,10 +25,13 @@
     <input asp-for="BirthDate" type="date">
     <span asp-validation-for="BirthDate" class="field-error"></span>
 </div>
-<div class="field">
-    <label asp-for="MemberStatus">@L["Status"]</label>
-    <select asp-for="MemberStatus" asp-items="EnumText.Options<MedlemsStatus>(L)"></select>
-</div>
+@if (ViewData["IsNew"] is not true)
+{
+    <div class="field">
+        <label asp-for="MemberStatus">@L["Status"]</label>
+        <select asp-for="MemberStatus" asp-items="EnumText.Options<MedlemsStatus>(L)"></select>
+    </div>
+}
 <div class="field">
     <label asp-for="PrivacyLevel">@L["PrivacyLevel"]</label>
     <select asp-for="PrivacyLevel" asp-items="EnumText.Options<PrivatlivsNiveau>(L)"></select>

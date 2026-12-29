@@ -14,24 +14,13 @@ public class IndexModel : AdminPageModel
     {
     }
 
-    [BindProperty(SupportsGet = true)]
-    public string? Q { get; set; }
+    public IReadOnlyList<BoatCategoryRow> Categories { get; private set; } = [];
 
-    public Paged<BoatCategoryRow> Categories { get; private set; } = Paged<BoatCategoryRow>.Empty;
-
-    public async Task OnGetAsync(int? p)
+    public async Task OnGetAsync()
     {
-        var query = Db.BoatCategories.AsNoTracking().AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(Q))
-        {
-            var q = Q.Trim();
-            query = query.Where(k => k.Title != null && k.Title.Contains(q));
-        }
-
-        Categories = await query.OrderBy(k => k.Title)
+        Categories = await Db.BoatCategories.AsNoTracking().OrderBy(k => k.Title)
             .Select(k => new BoatCategoryRow(k.BoatCategoryId, k.Title, k.BoatTypes.Count))
-            .ToPagedAsync(NormalizePage(p), PageSize);
+            .ToListAsync();
     }
 
     /// <summary>Index?handler=Details&amp;id=…: the content of the details modal (fetched by Modal.ts).</summary>

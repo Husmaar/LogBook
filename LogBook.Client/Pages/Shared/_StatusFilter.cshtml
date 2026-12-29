@@ -1,0 +1,10 @@
+@model LogBook.Client.Infrastructure.StatusFilter
+<fieldset class="status-filter">
+    <legend class="visually-hidden">@Model.Label</legend>
+    <span class="status-filter__label" aria-hidden="true">@Model.Label</span>
+    @foreach (var o in Model.Options)
+    {
+        <label class="check"><input type="checkbox" name="status" value="@o.Value" checked="@o.Selected" form="@Model.FormId"> @o.Text</label>
+    }
+    <button type="submit" class="btn btn--outline btn--sm" form="@Model.FormId">@L["Filter"]</button>
+</fieldset>

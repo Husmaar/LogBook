@@ -6,13 +6,15 @@
 <div class="titlebar">
     <h1>@L["Boats"]</h1>
     <div class="spacer"></div>
-    <form method="get" class="search" role="search">
+    <form id="list-filter" method="get" class="search" role="search">
         <partial name="_Icon" model="@("search")" />
         <label for="q" class="visually-hidden">@L["SearchBoat"]</label>
         <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SearchBoatPlaceholder"]">
     </form>
-    <a asp-page="Create" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewBoat"]</a>
+    <a href="@Url.ListPage("Create")" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewBoat"]</a>
 </div>
+
+<partial name="_StatusFilter" model="@StatusFilter.Create(L, "list-filter", L["State"], Model.Status)" />
 
 <div class="list-wrap" style="--cols: 1.5fr 1.2fr 1fr 104px">
    

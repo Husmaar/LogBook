@@ -139,6 +139,9 @@
   <data name="State" xml:space="preserve">
     <value>State</value>
   </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -459,12 +462,6 @@
   </data>
   <data name="DeleteBoatTypeQuestion" xml:space="preserve">
     <value>Delete boat type?</value>
-  </data>
-  <data name="SearchBoatType" xml:space="preserve">
-    <value>Search boat type</value>
-  </data>
-  <data name="SearchBoatTypePlaceholder" xml:space="preserve">
-    <value>Search title or category</value>
   </data>
   <data name="NoBoatTypesFound" xml:space="preserve">
     <value>No boat types found.</value>
@@ -1222,12 +1219,6 @@
   <data name="DeleteBoatCategoryQuestion" xml:space="preserve">
     <value>Delete boat category?</value>
   </data>
-  <data name="SearchBoatCategory" xml:space="preserve">
-    <value>Search boat category</value>
-  </data>
-  <data name="SearchBoatCategoryPlaceholder" xml:space="preserve">
-    <value>Search title</value>
-  </data>
   <data name="NoBoatCategoriesFound" xml:space="preserve">
     <value>No boat categories found.</value>
   </data>
@@ -1254,12 +1245,6 @@
   </data>
   <data name="DeleteDifficultyQuestion" xml:space="preserve">
     <value>Delete difficulty level?</value>
-  </data>
-  <data name="SearchDifficulty" xml:space="preserve">
-    <value>Search difficulty level</value>
-  </data>
-  <data name="SearchDifficultyPlaceholder" xml:space="preserve">
-    <value>Search title or boat type</value>
   </data>
   <data name="NoDifficultiesFound" xml:space="preserve">
     <value>No difficulty levels found.</value>

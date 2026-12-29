@@ -6,15 +6,17 @@
 <div class="titlebar">
     <h1>@L["Members"]</h1>
     <div class="spacer"></div>
-    <form method="get" class="search" role="search">
+    <form id="list-filter" method="get" class="search" role="search">
         <partial name="_Icon" model="@("search")" />
         <label for="q" class="visually-hidden">@L["SearchMember"]</label>
         <input id="q" name="q" type="search" value="@Model.Q" placeholder="@L["SearchMemberPlaceholder"]">
     </form>
     @* Import from the member system configured under Import:Source in appsettings.json. *@
     <a asp-page="Import" class="btn btn--outline btn--sm"><partial name="_Icon" model="@("import")" /> @L["Import"]</a>
-    <a asp-page="Create" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewMember"]</a>
+    <a href="@Url.ListPage("Create")" class="btn btn--teal btn--sm"><partial name="_Icon" model="@("plus")" /> @L["NewMember"]</a>
 </div>
+
+<partial name="_StatusFilter" model="@StatusFilter.Create(L, "list-filter", L["Status"], Model.Status)" />
 
 <div class="list-wrap" style="--cols: 110px 1.4fr 1.6fr 104px">
 

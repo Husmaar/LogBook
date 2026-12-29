@@ -41,6 +41,6 @@ public class EditModel : AdminPageModel
         }
 
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 }

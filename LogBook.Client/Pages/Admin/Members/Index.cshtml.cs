@@ -1,5 +1,6 @@
 using LogBook.Client.Infrastructure;
 using LogBook.Core.Data;
+using LogBook.Core.Enums;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -16,11 +17,16 @@ public class IndexModel : AdminPageModel
     [BindProperty(SupportsGet = true)]
     public string? Q { get; set; }
 
+    /// <summary>Statuses to show; active members only when none is chosen.</summary>
+    [BindProperty(SupportsGet = true)]
+    public List<MedlemsStatus> Status { get; set; } = [];
+
     public Paged<Rowers> Members { get; private set; } = Paged<Rowers>.Empty;
 
     public async Task OnGetAsync(int? p)
     {
-        var query = Db.Rowers.AsNoTracking();
+        Status = StatusFilter.Selected(Status, MedlemsStatus.Medlem);
+        var query = Db.Rowers.AsNoTracking().Where(m => Status.Contains(m.MemberStatus));
 
         if (!string.IsNullOrWhiteSpace(Q))
         {

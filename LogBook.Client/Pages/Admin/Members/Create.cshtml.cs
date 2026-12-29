@@ -40,6 +40,7 @@ public class CreateModel : AdminPageModel
     {
         var item = NewDefault();
         await TryUpdateModelAsync(item, MemberRules.Prefix, MemberRules.Bindable);
+        item.MemberStatus = MedlemsStatus.Medlem; // a new member is always active; the status is changed on the edit page
         MemberRules.Validate(item, this);
         MemberRules.ValidatePassword(NewPassword, item, _auth.Value.ClubName, this, nameof(NewPassword));
 
@@ -58,7 +59,7 @@ public class CreateModel : AdminPageModel
 
         Db.Rowers.Add(item);
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 
     private static Rowers NewDefault() => new()

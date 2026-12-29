@@ -79,9 +79,9 @@ namespace LogBook.Tests.Admin
             var row = Rows().Single(d => d.DifficultyId == 5);
             Assert.Equal(("7 - Stabil", 0L, "Tracer"), (row.Title, row.BoatTypeId, row.Example));
 
-            var list = await _client.GetStringAsync("/Admin/BoatDifficulties?q=Tracer");
+            var list = await _client.GetStringAsync("/Admin/BoatDifficulties");
             Assert.Contains("7 - Stabil", list);
-            Assert.DoesNotContain("8 - Hurtig", list);
+            Assert.Contains("8 - Hurtig", list);
             Assert.Contains("Tracer", await _client.GetStringAsync("/Admin/BoatDifficulties?handler=Details&id=5"));
 
             var edited = await PostAsync("/Admin/BoatDifficulties/Edit/5", ("Item.Title", "6 - Stabil"), ("Item.BoatTypeId", "2"));

@@ -43,6 +43,6 @@ public class DeleteModel : AdminPageModel
             return Page();
         }
 
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 }

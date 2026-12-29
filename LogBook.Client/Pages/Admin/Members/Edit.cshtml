@@ -4,8 +4,6 @@
     ViewData["Title"] = L["EditMember"];
 }
 <div class="titlebar">
-    <a asp-page="Index" class="crumb">@L["Members"]</a>
-    <span class="crumb-sep">/</span>
     <h1>@L["EditMember"] <span class="title-sub">· @Model.Item.MemberNumber @Model.DisplayName</span></h1>
 </div>
 
@@ -30,9 +28,9 @@
     </div>
     <div class="meta">@L["Created"] @Fmt.DateTime(Model.Item.CreatedAt) · @L["LastModified"] @Fmt.DateTime(Model.Item.UpdatedAt)</div>
     <div class="actions">
-        <button type="submit" class="btn btn--teal">@L["Save"]</button>
-        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+        <a href="@Url.ListPage("Delete", Model.Item.MemberNumber)" class="btn btn--red"><partial name="_Icon" model="@("close")" /> @L["Delete"]</a>
         <div class="spacer"></div>
-        <a asp-page="Delete" asp-route-id="@Model.Item.MemberNumber" class="btn btn--red"><partial name="_Icon" model="@("close")" /> @L["Delete"]</a>
+        <a href="@Url.ListPage("Index")" class="btn btn--outline">@L["Cancel"]</a>
+        <button type="submit" class="btn btn--teal">@L["Save"]</button>
     </div>
 </form>

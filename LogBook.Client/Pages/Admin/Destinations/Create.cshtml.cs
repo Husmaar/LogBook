@@ -32,6 +32,6 @@ public class CreateModel : AdminPageModel
 
         Db.Destinations.Add(item);
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 }

@@ -37,6 +37,6 @@ public class EditModel : AdminPageModel
         if (!ModelState.IsValid) return Page();
 
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 }

@@ -14,25 +14,11 @@ public class IndexModel : AdminPageModel
     {
     }
 
-    [BindProperty(SupportsGet = true)]
-    public string? Q { get; set; }
+    public IReadOnlyList<BoatTypes> BoatTypes { get; private set; } = [];
 
-    public Paged<BoatTypes> BoatTypes { get; private set; } = Paged<BoatTypes>.Empty;
-
-    public async Task OnGetAsync(int? p)
+    public async Task OnGetAsync()
     {
-        var query = Db.BoatTypes.AsNoTracking().Include(t => t.BoatCategories).AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(Q))
-        {
-            var q = Q.Trim();
-            query = query.Where(t =>
-                (t.Title != null && t.Title.Contains(q))
-                || (t.Description != null && t.Description.Contains(q))
-                || (t.BoatCategories != null && t.BoatCategories.Title != null && t.BoatCategories.Title.Contains(q)));
-        }
-
-        BoatTypes = await query.OrderBy(t => t.SortOrder).ThenBy(t => t.Title).ToPagedAsync(NormalizePage(p), PageSize);
+        BoatTypes = await Db.BoatTypes.AsNoTracking().Include(t => t.BoatCategories).OrderBy(t => t.SortOrder).ThenBy(t => t.Title).ToListAsync();
     }
 
     /// <summary>Index?handler=Details&amp;id=…: the content of the details modal (fetched by Modal.ts).</summary>

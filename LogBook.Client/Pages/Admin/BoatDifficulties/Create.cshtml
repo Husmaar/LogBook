@@ -4,8 +4,6 @@
     ViewData["Title"] = L["NewDifficulty"];
 }
 <div class="titlebar">
-    <a asp-page="Index" class="crumb">@L["Difficulties"]</a>
-    <span class="crumb-sep">/</span>
     <h1>@L["NewDifficulty"]</h1>
 </div>
 
@@ -20,7 +18,8 @@
         <partial name="_Fields" for="Item" />
     </div>
     <div class="actions">
-        <button type="submit" class="btn btn--teal">@L["Save"]</button>
+        <div class="spacer"></div>
         <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
+        <button type="submit" class="btn btn--teal">@L["Save"]</button>
     </div>
 </form>

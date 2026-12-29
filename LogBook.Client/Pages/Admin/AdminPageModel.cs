@@ -1,7 +1,9 @@
+using LogBook.Client.Infrastructure;
 using LogBook.Core.Auth;
 using LogBook.Core.Data;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 
@@ -30,6 +32,9 @@ public abstract class AdminPageModel : PageModel
 
     /// <summary>"FirstName LastName" of the signed-in administrator, for audit columns.</summary>
     protected string ActingUserName => User.Identity?.Name ?? "admin";
+
+    /// <summary>Back to the folder's list with the search, filter and page it was left with.</summary>
+    protected RedirectToPageResult RedirectToList() => RedirectToPage("Index", ListQuery.Values(Request));
 
     protected static int NormalizePage(int? p) => p is > 0 ? p.Value : 1;
 

@@ -4,8 +4,6 @@
     ViewData["Title"] = L["NewReservation"];
 }
 <div class="titlebar">
-    <a asp-page="Index" class="crumb">@L["Reservations"]</a>
-    <span class="crumb-sep">/</span>
     <h1>@L["NewReservation"]</h1>
 </div>
 
@@ -21,7 +19,8 @@
         <partial name="_Fields" for="Item" />
     </div>
     <div class="actions">
+        <div class="spacer"></div>
+        <a href="@Url.ListPage("Index")" class="btn btn--outline">@L["Cancel"]</a>
         <button type="submit" class="btn btn--teal">@L["Save"]</button>
-        <a asp-page="Index" class="btn btn--outline">@L["Cancel"]</a>
     </div>
 </form>

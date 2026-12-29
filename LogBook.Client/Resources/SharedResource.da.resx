@@ -139,6 +139,9 @@
   <data name="State" xml:space="preserve">
     <value>Tilstand</value>
   </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filtrér</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -459,12 +462,6 @@
   </data>
   <data name="DeleteBoatTypeQuestion" xml:space="preserve">
     <value>Slet bådtype?</value>
-  </data>
-  <data name="SearchBoatType" xml:space="preserve">
-    <value>Søg bådtype</value>
-  </data>
-  <data name="SearchBoatTypePlaceholder" xml:space="preserve">
-    <value>Søg titel eller kategori</value>
   </data>
   <data name="NoBoatTypesFound" xml:space="preserve">
     <value>Ingen bådtyper fundet.</value>
@@ -1222,12 +1219,6 @@
   <data name="DeleteBoatCategoryQuestion" xml:space="preserve">
     <value>Slet bådkategori?</value>
   </data>
-  <data name="SearchBoatCategory" xml:space="preserve">
-    <value>Søg bådkategori</value>
-  </data>
-  <data name="SearchBoatCategoryPlaceholder" xml:space="preserve">
-    <value>Søg titel</value>
-  </data>
   <data name="NoBoatCategoriesFound" xml:space="preserve">
     <value>Ingen bådkategorier fundet.</value>
   </data>
@@ -1254,12 +1245,6 @@
   </data>
   <data name="DeleteDifficultyQuestion" xml:space="preserve">
     <value>Slet sværhedsgrad?</value>
-  </data>
-  <data name="SearchDifficulty" xml:space="preserve">
-    <value>Søg sværhedsgrad</value>
-  </data>
-  <data name="SearchDifficultyPlaceholder" xml:space="preserve">
-    <value>Søg titel eller bådtype</value>
   </data>
   <data name="NoDifficultiesFound" xml:space="preserve">
     <value>Ingen sværhedsgrader fundet.</value>

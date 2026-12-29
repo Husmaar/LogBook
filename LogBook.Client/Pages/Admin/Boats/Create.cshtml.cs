@@ -35,7 +35,7 @@ public class CreateModel : AdminPageModel
 
         Db.Boats.Add(item);
         await Db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToList();
     }
 
     private static Boats NewDefault() => new()

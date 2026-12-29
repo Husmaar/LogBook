@@ -156,6 +156,28 @@ h1, h2 { margin: 0; font-family: var(--futura); font-weight: 500; text-transform
     white-space: nowrap;
 }
 
+/* Status checkboxes above a list (_StatusFilter) */
+.status-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+}
+
+.status-filter__label {
+    font-family: var(--futura);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--red-darker);
+}
+
+.status-filter .check { min-height: 44px; }
+
 /* Buttons ------------------------------------------------------------ */
 .btn {
     height: 44px;
@@ -498,6 +520,7 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 
 .account__card { max-width: 440px; background: var(--white); }
+.account__card--plain { background: none; box-shadow: none; }
 .account__form { display: flex; flex-direction: column; gap: 18px; }
 .account__link { font-family: var(--futura); font-size: 14px; text-transform: uppercase; margin-left: auto; }
 
